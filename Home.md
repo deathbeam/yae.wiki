@@ -1,4 +1,5 @@
 # Table of Contents
-* [[Introduction|Introduction]]
+* [[Introduction]]
   * [[Goals & Features]]
   * [[Contributing]]
+* [[Building game using Gradle]]
