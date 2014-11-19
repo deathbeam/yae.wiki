@@ -33,6 +33,7 @@ Alternatively you can create a file called "local.properties" with the following
 
 ## Building assets
 `gradlew buildAssets`
+
 Before you can package or run your project, you need to rebuild game assets from `assets/` folder. This small task will distribute them to correct folder across different projects.
 
 ## Running the project
