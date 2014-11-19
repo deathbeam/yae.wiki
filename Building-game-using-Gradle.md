@@ -4,6 +4,7 @@ This article will show you how you can run your application from the command lin
 ## Contents
 * [**Prerequisites**](#setting-up-android_home) 
  * [Setting the ANDROID_HOME variable] (#setting-up-android_home)
+ * [Building assets] (#building-assets)
 * [**Running**](#running-the-project)
  * [Running on Desktop] (#running-the-desktop-project)
  * [Running on Android] (#running-the-android-project)
@@ -29,6 +30,10 @@ Windows: `set ANDROID_HOME=C:/Path/To/Your/Android/Sdk`
 Linux, Mac OS X: `export ANDROID_HOME=/Path/To/Your/Android/Sdk`
 
 Alternatively you can create a file called "local.properties" with the following content: `sdk.dir /Path/To/Your/Android/Sdk`
+
+## Building assets
+`gradlew buildAssets`
+Before you can package or run your project, you need to rebuild game assets from `assets/` folder. This small task will distribute them to correct folder across different projects.
 
 ## Running the project
 Gradle let's you easily run a project from the commandline. Just use the gradlew command specify your target platform and the run command for that platform.
