@@ -29,7 +29,7 @@ This article will show you how you can run your application from the command lin
 **Windows:**
 ```
 set ANDROID_HOME=C:/Path/To/Your/Android/Sdk`
-set APP_NAME=non
+set APP_NAME=YourGameName
 ```
 
 **Linux, Mac OS X:**
