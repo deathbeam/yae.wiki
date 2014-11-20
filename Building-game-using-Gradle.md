@@ -3,7 +3,7 @@ Original source: https://github.com/libgdx/libgdx/wiki/Gradle-on-the-Commandline
 This article will show you how you can run your application from the command line and package it for distribution for the different platforms!
 ## Contents
 * [**Prerequisites**](#setting-up-android_home) 
- * [Setting the ANDROID_HOME variable] (#setting-up-android_home)
+ * [Setting up important variables] (#setting-up-important-variables)
  * [Building assets] (#building-assets)
 * [**Running**](#running-the-project)
  * [Running on Desktop] (#running-the-desktop-project)
@@ -22,14 +22,27 @@ This article will show you how you can run your application from the command lin
 
 ***
 
-## Setting up ANDROID_HOME
-The ANDROID_HOME environment variable needs to be pointing to a valid android SDK before you do any command line wizardry.
+## Setting up important variables
+ * The ANDROID_HOME environment variable needs to be pointing to a valid android SDK before you do any command line wizardry.
+ * The APP_NAME environment variable needs to be set to your game name before building or running project.
 
-Windows: `set ANDROID_HOME=C:/Path/To/Your/Android/Sdk`
+**Windows:**
+```
+set ANDROID_HOME=C:/Path/To/Your/Android/Sdk`
+set APP_NAME=non
+```
 
-Linux, Mac OS X: `export ANDROID_HOME=/Path/To/Your/Android/Sdk`
+**Linux, Mac OS X:**
+```
+export ANDROID_HOME=/Path/To/Your/Android/Sdk
+export APP_NAME=YourGameName
+```
 
-Alternatively you can create a file called "local.properties" with the following content: `sdk.dir /Path/To/Your/Android/Sdk`
+Alternatively you can create a file called "local.properties" with the following content: 
+```
+sdk.dir /Path/To/Your/Android/Sdk
+app.name YourGameName
+```
 
 ## Building assets
 `gradlew buildAssets`
