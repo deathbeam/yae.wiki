@@ -38,10 +38,12 @@ export ANDROID_HOME=/Path/To/Your/Android/Sdk
 export APP_NAME=YourGameName
 ```
 
-Alternatively you can create a file called "local.properties" with the following content: 
-```
-sdk.dir /Path/To/Your/Android/Sdk
-app.name YourGameName
+Alternatively you can create a file called "non.cfg" in assets directory with the following content: 
+```json
+{
+    title: "YourGameName"
+    sdk: "/Path/To/Your/Android/Sdk"
+}
 ```
 
 ## Building assets
