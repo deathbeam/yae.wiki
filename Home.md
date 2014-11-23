@@ -2,4 +2,4 @@
 * [[Introduction]]
   * [[Goals & Features]]
   * [[Contributing]]
-* [[Building game using Gradle]]
+* [[Building game from command line]]
