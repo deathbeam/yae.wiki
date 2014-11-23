@@ -4,7 +4,12 @@ This article will show you how you can run your application from the command lin
 ## Contents
 * [**Prerequisites**](#setting-up-android_home) 
  * [Setting up important variables] (#setting-up-important-variables)
- * [Building assets] (#building-assets)
+ * [Generating Hello World! project] (#generating-project)
+* [**Updating**] (#updating-project-data)
+ * [Updating Desktop](#updating-for-the-desktop)
+ * [Updating Android](#updating-for-android)
+ * [Updating iOS](#updating-for-ios)
+ * [Updating HTML](#updating-for-the-web) 
 * [**Running**](#running-the-project)
  * [Running on Desktop] (#running-the-desktop-project)
  * [Running on Android] (#running-the-android-project)
@@ -38,18 +43,19 @@ export ANDROID_HOME=/Path/To/Your/Android/Sdk
 export APP_NAME=YourGameName
 ```
 
-Alternatively you can create a file called "non.cfg" in assets directory with the following content: 
+Alternatively you can add them to 'non.cfg' 
 ```json
-{
-    title: "YourGameName"
-    sdk: "/Path/To/Your/Android/Sdk"
-}
+"title": "YourGameName"
+"sdk": "/Path/To/Your/Android/Sdk"
 ```
 
-## Building assets
-`gradlew buildAssets`
+## Generating project
+`non gen <lang>`
 
-Before you can package or run your project, you need to rebuild game assets from `assets/` folder. This small task will distribute them to correct folder across different projects.
+This task will generate "Hello World!" project to 'project/' folder. Replace '<lang>' with your desired language from supported languages by its file extension, f.e. 'non gen js' to generate hello world for JavaScript.
+
+## Updating project data
+Before you can package or run your project, you need to rebuild game data from `project/` folder. This small task will distribute them to correct folder across different projects.
 
 ## Running the project
 Gradle let's you easily run a project from the commandline. Just use the gradlew command specify your target platform and the run command for that platform.
