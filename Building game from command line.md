@@ -43,7 +43,7 @@ export ANDROID_HOME=/Path/To/Your/Android/Sdk
 export APP_NAME=YourGameName
 ```
 
-Alternatively you can add them to 'non.cfg' 
+Alternatively you can add them to non.cfg' 
 ```json
 "title": "YourGameName"
 "sdk": "/Path/To/Your/Android/Sdk"
@@ -52,7 +52,7 @@ Alternatively you can add them to 'non.cfg'
 ## Generating project
 `non gen <lang>`
 
-This task will generate "Hello World!" project to 'project/' folder. Replace '<lang>' with your desired language from supported languages by its file extension, f.e. 'non gen js' to generate hello world for JavaScript.
+This task will generate "Hello World!" project to `project/` folder. Replace `<lang>` with your desired language from supported languages by its file extension, f.e. use `non gen js` to generate "Hello World!" in JavaScript.
 
 ## Updating project data
 Before you can package or run your project, you need to rebuild game data from `project/` folder. This small task will distribute them to correct folder across different projects.
