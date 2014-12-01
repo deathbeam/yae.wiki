@@ -22,26 +22,16 @@ This article will show you how you can run your application from the command lin
  * [Packaging HTML](#packaging-for-the-web)
 
 ## Setting up important variables
- * The ANDROID_HOME environment variable needs to be pointing to a valid android SDK before you do any command line wizardry.
  * The APP_NAME environment variable needs to be set to your game name before building or running project.
 
 **Windows:**
-```
-set ANDROID_HOME=C:/Path/To/Your/Android/Sdk`
-set APP_NAME=YourGameName
-```
+`set APP_NAME=YourGameName`
 
 **Linux, Mac OS X:**
-```
-export ANDROID_HOME=/Path/To/Your/Android/Sdk
-export APP_NAME=YourGameName
-```
+`export APP_NAME=YourGameName`
 
 Alternatively you can add them to non.cfg' 
-```json
-"title": "YourGameName"
-"sdk": "/Path/To/Your/Android/Sdk"
-```
+`"title": "YourGameName"`
 
 ## Generating project
 `non gen <lang>`
