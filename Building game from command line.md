@@ -3,7 +3,6 @@ Original source: https://github.com/libgdx/libgdx/wiki/Gradle-on-the-Commandline
 This article will show you how you can run your application from the command line and package it for distribution for the different platforms!
 ## Contents
 * [**Prerequisites**](#setting-up-android_home) 
- * [Setting up important variables] (#setting-up-important-variables)
  * [Generating Hello World! project] (#generating-project)
 * [**Updating**] (#updating-project-data)
  * [Updating Desktop](#updating-for-the-desktop)
@@ -21,22 +20,10 @@ This article will show you how you can run your application from the command lin
  * [Packaging iOS](#packaging-for-ios)
  * [Packaging HTML](#packaging-for-the-web)
 
-## Setting up important variables
- * The APP_NAME environment variable needs to be set to your game name before building or running project.
-
-**Windows:**
-`set APP_NAME=YourGameName`
-
-**Linux, Mac OS X:**
-`export APP_NAME=YourGameName`
-
-Alternatively you can add them to non.cfg' 
-`"title": "YourGameName"`
-
 ## Generating project
-`non gen <lang>`
+`non gen:<lang>`
 
-This task will generate "Hello World!" project to `project/` folder. Replace `<lang>` with your desired language from supported languages by its file extension, f.e. use `non gen js` to generate "Hello World!" in JavaScript.
+This task will generate "Hello World!" project to `project/` folder. Replace `<lang>` with your desired language from supported languages, f.e. use `non gen:javascript` to generate "Hello World!" in JavaScript.
 
 ## Updating project data
 Before you can package or run your project, you need to rebuild game data from `project/` folder. This small task will distribute them to correct folder across different projects.
