@@ -8,17 +8,14 @@ This article will show you how you can run your application from the command lin
  * [Updating Desktop](#updating-for-the-desktop)
  * [Updating Android](#updating-for-android)
  * [Updating iOS](#updating-for-ios)
- * [Updating HTML](#updating-for-the-web) 
 * [**Running**](#running-the-project)
  * [Running on Desktop] (#running-the-desktop-project)
  * [Running on Android] (#running-the-android-project)
  * [Running on iOS] (#running-the-ios-project)
- * [Running HTML] (#running-the-html-project)
 * [**Packaging**](#packaging-the-project) 
  * [Packaging Desktop](#packaging-for-the-desktop)
  * [Packaging Android](#packaging-for-android)
  * [Packaging iOS](#packaging-for-ios)
- * [Packaging HTML](#packaging-for-the-web)
 
 ## Generating project
 `non gen:<lang>`
@@ -31,7 +28,7 @@ Before you can package or run your project, you need to rebuild game data from `
 ## Running the project
 Gradle let's you easily run a project from the commandline. Just use the gradlew command specify your target platform and the run command for that platform.
 
-[**Desktop**](#running-the-desktop-project) - [**Android**](#running-the-android-project) - [**iOS**](#running-the-ios-project) - [**HTML**](#running-the-html-project) 
+[**Desktop**](#running-the-desktop-project) - [**Android**](#running-the-android-project) - [**iOS**](#running-the-ios-project)
 
 ### Running the desktop project
 `non desktop:run`
@@ -48,15 +45,10 @@ This task will create a debug APK of your application, install it on the first c
 
 This commandswill launch your app on an iPhone simulator, the last command will launch your ios project on a connected iDevice, provided it is provisioned. Note that the first time you run your iOS project, the compilation will take a long time. Compilation time will decrease significantly on subsequent runs!
 
-### Running the HTML project
-`non html:run`
-
-This will start your application in [GWT Super Dev Mode](http://www.badlogicgames.com/wordpress/?p=3073), which compiles your Java code to Javascript, and allows you to debug your Java code directly in the browser. If you see the message `Next, visit: http://localhost:9876` in your shell, open the browser and navigate to that address. Drag the "Dev Mode On" bookmarklet do your browser bookmarks bar. Next open [http://localhost:8080/html](http://localhost:8080/html). This is your application running in the browser! If you change any of your Java code in the core project, just click the bookmarklet, then click "Compile". The changes will take effect in a few seconds. If you modify your assets, you have to restart the server with the above command.
-
 ## Packaging the project
 Every platform has a different kind of distribution format. In this section we'll see how we can generate those distributions via Gradle.
 
-[**Desktop**](#packaging-for-the-desktop) - [**Android**](#packaging-for-android) - [**iOS**](#packaging-for-ios) - [**HTML**](#packaging-for-the-web) 
+[**Desktop**](#packaging-for-the-desktop) - [**Android**](#packaging-for-android) - [**iOS**](#packaging-for-ios)
 
 ### Packaging for the desktop
 `non desktop:dist`
@@ -72,14 +64,3 @@ This will create an unsigned APK file in the `dist/android/build/apk` folder. Yo
 `non ios:dist`
 
 This will create an IPA in the `dist/ios/build/robovm` folder that you distribute to the Apple App Store. You can follow Apple's guide on [app store distribution](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/Introduction/Introduction.html)
-
-### Packaging for the Web
-`non html:dist`
-
-This will compile your your app to Javascript and place the resulting Javascript, HTML and asset files in the `dist/html/build/site` folder. The contents of this folder have to be served up by a web server, e.g. Apache or Nginx. Just treat the contents like you'd treat any other static HTML/Javascript site. There is no Java or Java Applets involved!
-
-If you have Python installed, you can test your distribution by executing the following in the `dist/html/build/site` folder:
-
-`python -m SimpleHTTPServer`
-
-You can then open a browser to [http://localhost:8000](http://localhost:8000) and see your project in action.
