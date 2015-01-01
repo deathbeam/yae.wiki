@@ -1,3 +1,5 @@
+## Sound effects ##
+
 Sound effects are small audio samples, usually no longer than a few seconds, that are played back on specific game events such as a character jumping or shooting a gun.
 
 Sound effects can be stored in various formats. Non supports MP3, OGG and WAV files.
@@ -72,6 +74,8 @@ sound:dispose()
 ```
 
 Accessing the sound after you disposed of it will result in undefined errors.
+
+## Music ##
 
 For any sound that's longer than a few seconds it is preferable to stream it from disk instead of fully loading it into RAM. Non provides a Music interface that lets you do that.
 
