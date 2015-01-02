@@ -92,10 +92,10 @@ When a texture is drawn, it can be tinted a color:
 texture = graphics.newTexture("image.png", true);
 sprite = graphics.newSprite(texture, 20, 20, 50, 50);
 sprite.setPosition(100, 10);
-sprite.setColor(0, 0, 1, 1);
+sprite.setColor(graphics.newColor("yellow"));
 ...
 graphics.begin();
-graphics.setColor(1, 0, 0, 1);
+graphics.setColor(graphics.newColor("red"));
 graphics.draw(texture, 10, 10);
 graphics.draw(sprite);
 graphics.display();
@@ -106,10 +106,10 @@ graphics.display();
 texture = graphics:newTexture("image.png", true)
 sprite = graphics:newSprite(texture, 20, 20, 50, 50)
 sprite:setPosition(100, 10)
-sprite:setColor(0, 0, 1, 1)
+sprite:setColor(graphics:newColor("yellow"))
 ...
 graphics:begin()
-graphics:setColor(1, 0, 0, 1)
+graphics:setColor(graphics:newColor("red"))
 graphics:draw(texture, 10, 10)
 graphics:draw(sprite)
 graphics:display()
