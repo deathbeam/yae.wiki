@@ -1,11 +1,11 @@
 Using `graphics` for drawing in an application looks like this:
 
 ```javascript
-//J avaScript
+//JavaScript
 non.draw = function() {
     graphics.begin();
     // Drawing goes here!
-    graphics.end();
+    graphics.display();
 }
 ```
 
@@ -14,11 +14,11 @@ non.draw = function() {
 non.draw = function()
     graphics:begin()
     -- Drawing goes here!
-    graphics:end()
+    graphics:display()
 end
 ```
 
-All `graphics` drawing calls must be made between the `begin` and `end` methods.
+All `graphics` drawing calls must be made between the `begin` and `display` methods.
 
 ## Texture ##
 
@@ -30,7 +30,7 @@ texture = graphics.newTexture("image.png", true);
 ...
 graphics.begin();
 graphics.draw(texture, 10, 10);
-graphics.end();
+graphics.display();
 ```
 
 ```lua
@@ -39,7 +39,7 @@ texture = graphics:newTexture("image.png", true)
 ...
 graphics:begin()
 graphics:draw(texture, 10, 10)
-graphics:end()
+graphics:display()
 ```
 
 Here a texture is created and passed to a `graphics` to be drawn. The texture will be drawn in a rectangle positioned at 10,10 with a width and height equal to the size of the texture. `graphics` has many methods for drawing a texture:
@@ -64,7 +64,7 @@ sprite.setRotation(45);
 ...
 graphics.begin();
 graphics.draw(sprite);
-graphics.end();
+graphics.display();
 ```
 
 ```lua
@@ -76,7 +76,7 @@ sprite:setRotation(45)
 ...
 graphics:begin()
 graphics:draw(sprite)
-graphics:end()
+graphics:display()
 ```
 
 Here the `20, 20, 50, 50` describes the portion of the texture, which is rotated 45 degrees and then drawn at 10,10. The same can be achieved by passing the `Texture` and other parameters to `graphics`, but `Sprite` makes it convenient to have a single object that describes everything. Also, because `Sprite` stores the geometry and only recomputes it when necessary, it is slightly more efficient if the scale, rotation, or other properties are unchanged between frames.
@@ -98,7 +98,7 @@ graphics.begin();
 graphics.setColor(1, 0, 0, 1);
 graphics.draw(texture, 10, 10);
 graphics.draw(sprite);
-graphics.end();
+graphics.display();
 ```
 
 ```lua
@@ -112,7 +112,7 @@ graphics:begin()
 graphics:setColor(1, 0, 0, 1)
 graphics:draw(texture, 10, 10)
 graphics:draw(sprite)
-graphics:end()
+graphics:display()
 ```
 
 This shows how to draw a texture and sprite with a tint color. The color values here are described using RGBA values between 1 and 0. Alpha is ignored if blending is disabled.
