@@ -4,10 +4,7 @@ This article will show you how you can run your application from the command lin
 ## Contents
 * [**Prerequisites**](#setting-up-android_home) 
  * [Generating Hello World! project] (#generating-project)
-* [**Updating**] (#updating-project-data)
- * [Updating Desktop](#updating-for-the-desktop)
- * [Updating Android](#updating-for-android)
- * [Updating iOS](#updating-for-ios)
+ * [Updating project data] (#updating-project-data)
 * [**Running**](#running-the-project)
  * [Running on Desktop] (#running-the-desktop-project)
  * [Running on Android] (#running-the-android-project)
