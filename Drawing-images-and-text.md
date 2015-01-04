@@ -1,118 +1,94 @@
 Using `graphics` for drawing in an application looks like this:
 
 ```javascript
-//JavaScript
+// JavaScript
 non.draw = function() {
-    graphics.begin();
     // Drawing goes here!
-    graphics.display();
-}
+};
 ```
 
 ```lua
 -- Lua
 non.draw = function()
-    graphics:begin()
     -- Drawing goes here!
-    graphics:display()
 end
 ```
 
-All `graphics` drawing calls must be made between the `begin` and `display` methods.
+## Image ##
 
-## Texture ##
-
-The `Texture` class decodes an image file and loads it into GPU memory. The image's dimensions must be a power of two (16x16, 64x256, etc).
+The `image` method decodes an image file and loads it into GPU memory. The image's dimensions must be a power of two (16x16, 64x256, etc).
 
 ```javascript
 // JavaScript
-texture = graphics.newTexture("image.png", true);
+image = graphics.image("image.png", true);
 ...
-graphics.begin();
-graphics.draw(texture, 10, 10);
-graphics.display();
+graphics.draw(image, 10, 10);
 ```
 
 ```lua
 -- Lua
-texture = graphics:newTexture("image.png", true)
+image = graphics:image("image.png", true)
 ...
-graphics:begin()
-graphics:draw(texture, 10, 10)
-graphics:display()
+graphics:draw(image, 10, 10)
 ```
 
-Here a texture is created and passed to a `graphics` to be drawn. The texture will be drawn in a rectangle positioned at 10,10 with a width and height equal to the size of the texture. `graphics` has many methods for drawing a texture:
+Here an image is created and passed to a `graphics` to be drawn. The image will be drawn in a rectangle positioned at 10,10 with a width and height equal to the size of the image. `graphics` has many methods for drawing an image:
 
 | *Method signature* | *Description* |
 | :------------------ | :-------------: |
-| `draw(texture, x, y)` | Draws the texture using the texture's width and height |
-| `draw(texture, x, y, srcX, srcY, srcWidth, srcHeight)` | Draws a portion of the texture. |
-| `draw(texture, x, y, width, height, srcX, srcY, srcWidth, srcHeight)` | Draws a portion of a texture, stretched to the `width` and `height`, and optionally flipped. |
-| `draw(texture, x, y, originX, originY, width, height, scaleX, scaleY, rotation,`<br/>`srcX, srcY, srcWidth, srcHeight)` | This monster method draws a portion of a texture, stretched to the `width` and `height`, scaled and rotated around an origin, and optionally flipped. |
+| `draw(image, x, y)` | Draws the image on specified position. |
+| `draw(image, x, y, rotation)` | Draws rotated image. |
+| `draw(image, x, y, rotation, scaleX, scaleY)` | Draws rotated and scaled image. |
+| `draw(image, x, y, rotation, scaleX, scaleY, originX, originY)` | Draws the image, rotated and scaled around an origin. |
+| `drawq(image, quad, x, y)` | Draws portion of the image on specified position. |
+| `drawq(image, quad, x, y, rotation)` | Draws rotated portion of the image. |
+| `drawq(image, quad, x, y, rotation, scaleX, scaleY)` | Draws rotated and scaled portion of the image. |
+| `drawq(image, quad, x, y, rotation, scaleX, scaleY, originX, originY)` | Draws portion of thethe image, rotated and scaled around an origin. |
 
-## Sprite ##
+## Text ##
 
-The Sprite class describes both a texture region, the geometry where it will be drawn, and the color it will be drawn.
+Drawing text is super simple and looks like this:
 
 ```javascript
 // JavaScript
-var texture = graphics.newTexture("image.png");
-sprite = graphics.newSprite(texture, 20, 20, 50, 50);
-sprite.setPosition(10, 10);
-sprite.setRotation(45);
-...
-graphics.begin();
-graphics.draw(sprite);
-graphics.display();
+graphics.print("Text", 10, 10);
 ```
 
 ```lua
 -- Lua
-local texture = graphics:newTexture("image.png")
-sprite = graphics:newSprite(texture, 20, 20, 50, 50)
-sprite:setPosition(10, 10)
-sprite:setRotation(45)
-...
-graphics:begin()
-graphics:draw(sprite)
-graphics:display()
+graphics:print("Text", 10, 10)
 ```
 
-Here the `20, 20, 50, 50` describes the portion of the texture, which is rotated 45 degrees and then drawn at 10,10. The same can be achieved by passing the `Texture` and other parameters to `graphics`, but `Sprite` makes it convenient to have a single object that describes everything. Also, because `Sprite` stores the geometry and only recomputes it when necessary, it is slightly more efficient if the scale, rotation, or other properties are unchanged between frames.
+Here a text is loaded and passed to a `graphics` to be printed. The text will be drawn in a rectangle positioned at 10,10. `graphics` has many methods for printing a text:
 
-Note that `Sprite` mixes model information (position, rotation, etc) with view information (the texture being drawn). This makes `Sprite` inappropriate when applying a design pattern that wishes to strictly separate the model from the view. In that case, using `Texture` may make more sense.
+| *Method signature* | *Description* |
+| :------------------ | :-------------: |
+| `print(text, x, y)` | Prints the text on specified position with default scale |
+| `print(text, x, y, scale)` | Prints the text on specified position with specified scale. |
+| `print(text, x, y, scalex, scaley)` | Prints the text on specified position with specified scale on both x and y axis. |
+| `printf(text, x, y, limit)` | Prints formated text on specified position wrapped after specified lenght. |
+| `printf(text, x, y, limit, align)` | Prints formated text as above but with specified align("left", "right", "center"). |
 
 ## Tinting ##
 
-When a texture is drawn, it can be tinted a color:
+When a texture or text is drawn, it can be tinted a color:
 
 ```javascript
 // JavaScript
-texture = graphics.newTexture("image.png", true);
-sprite = graphics.newSprite(texture, 20, 20, 50, 50);
-sprite.setPosition(100, 10);
-sprite.setColor(graphics.newColor("yellow"));
+image = graphics.image("image.png", true);
 ...
-graphics.begin();
-graphics.setColor(graphics.newColor("red"));
-graphics.draw(texture, 10, 10);
-graphics.draw(sprite);
-graphics.display();
+graphics.tint(1, 0, 0, 1);
+graphics.print("Text", 10, 10);
+graphics.draw(image, 10, 20);
 ```
 
 ```lua
 -- Lua
-texture = graphics:newTexture("image.png", true)
-sprite = graphics:newSprite(texture, 20, 20, 50, 50)
-sprite:setPosition(100, 10)
-sprite:setColor(graphics:newColor("yellow"))
+image = graphics:image("image.png", true)
 ...
-graphics:begin()
-graphics:setColor(graphics:newColor("red"))
-graphics:draw(texture, 10, 10)
-graphics:draw(sprite)
-graphics:display()
+graphics:tint(1, 0, 0, 1)
+graphics:print("Text", 10, 10)
+graphics:draw(image, 10, 20)
 ```
 
-This shows how to draw a texture and sprite with a tint color. The color values here are described using RGBA values between 1 and 0. Alpha is ignored if blending is disabled.
+This shows how to draw an image or a text with a tint color. The color values here are described using RGBA values between 1 and 0. Alpha is ignored if blending is disabled.
