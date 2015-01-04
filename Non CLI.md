@@ -3,7 +3,7 @@ Original source: https://github.com/libgdx/libgdx/wiki/Gradle-on-the-Commandline
 This article will show you how you can run your application from the command line and package it for distribution for the different platforms!
 ## Contents
 * [**Prerequisites**](#setting-up-android_home) 
- * [Generating Hello World! project] (#generating-project)
+ * [Generating **Hello World!** project] (#generating-project)
  * [Updating project data] (#updating-project-data)
 * [**Running**](#running-the-project)
  * [Running on Desktop] (#running-the-desktop-project)
@@ -17,9 +17,9 @@ This article will show you how you can run your application from the command lin
 ## Prerequisites
 
 ### Generating project
-`non gen:<lang>`
+`non gen:hello`
 
-This task will generate "Hello World!" project to `project/` folder. Replace `<lang>` with your desired language from supported languages, f.e. use `non gen:javascript` to generate "Hello World!" in JavaScript.
+This task will generate "Hello World!" project to `project/` folder. It will generate it for both JavaScript and Lua, so simply edit `non.cfg` to switch between them.
 
 ### Updating project data
 `non <platform>:update`
