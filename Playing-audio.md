@@ -11,12 +11,12 @@ Sound effects are represented by the Sound interface. Loading a sound effect wor
 
 ```javascript
 // JavaScript
-var sound = audio.newSound("data/mysound.mp3", true);
+var sound = audio.sound("data/mysound.mp3", true);
 ```
 
 ```lua
 -- Lua
-local sound = audio:newSound("data/mysound.mp3", true)
+local sound = audio:sound("data/mysound.mp3", true)
 ```
 
 This loads an audio file called `"mysound.mp3"` from the internal directory `data`.
@@ -75,7 +75,7 @@ sound:dispose()
 
 Accessing the sound after you disposed of it will result in undefined errors.
 
-## Music ##
+## Streaming music ##
 
 For any sound that's longer than a few seconds it is preferable to stream it from disk instead of fully loading it into RAM. Non provides a Music interface that lets you do that.
 
@@ -83,12 +83,12 @@ To load a Music instance we can do the following:
 
 ```javascript
 // JavaScript
-var music = audio.newMusic("data/mymusic.mp3", true);
+var music = audio.music("data/mymusic.mp3", true);
 ```
 
 ```lua
 -- Lua
-local music = audio:newMusic("data/mymusic.mp3", true)
+local music = audio:music("data/mymusic.mp3", true)
 ```
 
 This loads an MP3 file called `"mymusic.mp3"` from the internal directory `data`.
