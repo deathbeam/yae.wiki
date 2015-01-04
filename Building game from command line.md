@@ -23,7 +23,9 @@ This article will show you how you can run your application from the command lin
 This task will generate "Hello World!" project to `project/` folder. Replace `<lang>` with your desired language from supported languages, f.e. use `non gen:javascript` to generate "Hello World!" in JavaScript.
 
 ## Updating project data
-Before you can package or run your project, you need to rebuild game data from `project/` folder. This small task will distribute them to correct folder across different projects.
+`non <platform>:update`
+
+Before you can package or run your project, you need to rebuild game data from `project/` folder. This small task will distribute them to correct folder across different platforms.
 
 ## Running the project
 Gradle let's you easily run a project from the commandline. Just use the gradlew command specify your target platform and the run command for that platform.
