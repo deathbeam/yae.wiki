@@ -14,12 +14,14 @@ This article will show you how you can run your application from the command lin
  * [Packaging Android](#packaging-for-android)
  * [Packaging iOS](#packaging-for-ios)
 
-## Generating project
+## Prerequisites
+
+### Generating project
 `non gen:<lang>`
 
 This task will generate "Hello World!" project to `project/` folder. Replace `<lang>` with your desired language from supported languages, f.e. use `non gen:javascript` to generate "Hello World!" in JavaScript.
 
-## Updating project data
+### Updating project data
 `non <platform>:update`
 
 Before you can package or run your project, you need to rebuild game data from `project/` folder. This small task will distribute them to correct folder across different platforms.
