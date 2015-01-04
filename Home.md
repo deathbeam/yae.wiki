@@ -1,7 +1,7 @@
 # Table of Contents
 * [[Introduction]]
 * [[Getting started]]
-  * [[Building game from command line]]
+  * [[Non CLI]]
   * [[Main script]]
 * [[Basics]]
   * [[Playing audio]]
