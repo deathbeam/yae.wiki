@@ -1,5 +1,8 @@
 # Table of Contents
 * [[Introduction]]
-  * [[Goals & Features]]
-  * [[Contributing]]
-* [[Building game from command line]]
+* [[Getting started]]
+  * [[Building game from command line]]
+  * [[Main script]]
+* [[Basics]]
+  * [[Playing audio]]
+  * [[Drawing images and text]]
