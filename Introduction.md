@@ -1,7 +1,7 @@
-non is experimental game framework created for rapid game development and so it is perfect for game jams, but also for serious projects. non can run on almost any platform, including Windows, Mac and Linux. I am working on support for Android, web and IOS.
+Non is experimental game framework created for rapid game development and so it is perfect for game jams, but also for serious projects. Non can run on almost any platform, including Windows, Mac, Linux, Android and IOS.
 
 # Thank you everyone
-non is using a lot of third party to provide its functionality:
+Non is using a lot of third party to provide its functionality:
 
 <a href="http://libgdx.badlogicgames.com/"><img src="http://libgdx.badlogicgames.com/img/logo.png"></a> | 
 <a href="http://www.luaj.org/"><img src="https://bitbucket-assetroot.s3.amazonaws.com/c/photos/2014/Apr/08/luaj-logo-4092842714-3_avatar.png"></a> | 
