@@ -5,4 +5,6 @@ non is using a lot of third party to provide its functionality:
 
 <a href="http://libgdx.badlogicgames.com/"><img src="http://libgdx.badlogicgames.com/img/logo.png"></a> | 
 <a href="http://www.keplerproject.org/luajava/"><img src="http://www.keplerproject.org/luajava/luajava_128.png"></a> | 
-<a href="http://www.mozilla.org/rhino"><img src="http://upload.wikimedia.org/wikipedia/commons/6/68/Inicio_de_ldp_para_260px50px_moziyarinocrnt.jpg"></a>
+<a href="http://www.mozilla.org/rhino"><img src="http://upload.wikimedia.org/wikipedia/commons/6/68/Inicio_de_ldp_para_260px50px_moziyarinocrnt.jpg"></a> | 
+<a href="http://www.gradle.org/"><img src="https://www.gradle.org/media/gradle.png"></a> | 
+<a href="http://zeroturnaround.com/rebellabs/zeroturnaround-releases-yazlj-yet-another-zip-library-for-java/"><img src="http://static.zeroturnaround.com/theme55/images/logos/logo-zt.png"></a>
