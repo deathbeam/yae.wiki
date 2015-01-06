@@ -4,7 +4,7 @@ Non lets you go as low-level as you want, using our plugin system you can use fu
 
 Non is something between engine and framework, as it looks like library but Non provides it's own CLI and packager. Only thing required when using Non is to have operating system and Java installed. Non will take care of rest. Isn't that awesome?
 
-### Features ###
+## Features ##
 
   * **Cross-platform** (Windows, Linux, Mac, Android, IOS)
   * Both **JavaScript** and **Lua** language support
