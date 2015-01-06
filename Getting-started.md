@@ -47,7 +47,7 @@ __note__ .non/ is only temporary folder, don't worry about it or its contents.
 
 All configuration settings (and a lot more!) are stored in non.cfg. So now, open it with your favorite text editor (yes, Windows fans, it's Notepad time). Your non.cfg should look like this:
 
-```
+```json
 {
     "name":"Hello World",
     "version":"1.0.0",
