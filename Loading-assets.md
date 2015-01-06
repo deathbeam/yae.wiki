@@ -4,6 +4,8 @@ If your game is very simple, and loading resources doesn't take a lot of time yo
   * Assets are reference counted. If two assets A and B both depend on another asset C, C won't be disposed until A, B and C have been disposed. This also means that if you load an asset multiple times, it will actually be shared and only take up memory once!
   * Loading of most resources is done asynchronously in nice looking loading screen:
 
+[[assets/loadingscreen.gif]]
+
 ## Event for preloading ##
 This part is rather simple:
 
