@@ -20,14 +20,14 @@ The `image` method decodes an image file and loads it into GPU memory. The image
 
 ```javascript
 // JavaScript
-image = graphics.image("image.png", true);
+image = graphics.image("image.png");
 ...
 graphics.draw(image, 10, 10);
 ```
 
 ```lua
 -- Lua
-image = graphics:image("image.png", true)
+image = graphics:image("image.png")
 ...
 graphics:draw(image, 10, 10)
 ```
@@ -75,7 +75,7 @@ When a texture or text is drawn, it can be tinted a color:
 
 ```javascript
 // JavaScript
-image = graphics.image("image.png", true);
+image = graphics.image("image.png");
 ...
 graphics.tint(1, 0, 0, 1);
 graphics.print("Text", 10, 10);
@@ -84,7 +84,7 @@ graphics.draw(image, 10, 20);
 
 ```lua
 -- Lua
-image = graphics:image("image.png", true)
+image = graphics:image("image.png")
 ...
 graphics:tint(1, 0, 0, 1)
 graphics:print("Text", 10, 10)

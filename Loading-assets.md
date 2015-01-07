@@ -60,18 +60,3 @@ image = graphics:image("data/myimage.png")
 font = graphics:font("data/myfont.fnt")
 music = audio:music("data/mymusic.ogg")
 ```
-This of course assumes that those assets have been successfully loaded. If you do not want to use loader and load assets on the fly, you can simply put `,true ` into loading method:
-
-```javascript
-// JavaScript
-image = graphics.image("data/myimage.png", true);
-font = graphics.font("data/myfont.fnt", true);
-music = audio.music("data/mymusic.ogg", true);
-```
-
-```lua
--- Lua
-image = graphics:image("data/myimage.png", true)
-font = graphics:font("data/myfont.fnt", true)
-music = audio:music("data/mymusic.ogg", true)
-```

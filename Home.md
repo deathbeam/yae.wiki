@@ -3,8 +3,9 @@
 * [[Getting started]]
   * [[Non CLI]]
   * [[Main script]]
-* [[Basics]]
+* Basics
+  * [[Loading assets]]
   * [[Playing audio]]
   * [[Drawing images and text]]
-  * [[Loading assets]]
+  * [[Physics]]
 * [[Working from Source]]
