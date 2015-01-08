@@ -1,5 +1,3 @@
-Original source: https://github.com/libgdx/libgdx/wiki/Gradle-on-the-Commandline
-
 This article will show you how you can run your application from the command line and package it for distribution for the different platforms!
 ## Contents
 * [**Prerequisites**](#setting-up-android_home) 
@@ -17,12 +15,12 @@ This article will show you how you can run your application from the command lin
 ## Prerequisites
 
 ### Generating project
-`non gen:hello`
+`java -jar non.jar gen:hello`
 
 This task will generate "Hello World!" project to `project/` folder. It will generate it for both JavaScript and Lua, so simply edit `non.cfg` to switch between them.
 
 ### Updating project data
-`non <platform>:update`
+`java -jar non.jar update`
 
 Before you can package or run your project, you need to rebuild game data from `project/` folder. This small task will distribute them to correct folder across different platforms.
 
@@ -32,17 +30,17 @@ Gradle let's you easily run a project from the commandline. Just use the gradlew
 [**Desktop**](#running-the-desktop-project) - [**Android**](#running-the-android-project) - [**iOS**](#running-the-ios-project)
 
 ### Running the desktop project
-`non desktop:run`
+`java -jar non.jar desktop:run`
 
 This compiles your core and desktop project, and runs the desktop starter. The working directory is the android project's assets folder!
 
 ### Running the Android project
-`non android:run`
+`java -jar non.jar android:run`
 
 This task will create a debug APK of your application, install it on the first connected emulator or device and start the main activity.
 
 ### Running the iOS project
-`non ios:run`
+`java -jar non.jar ios:run`
 
 This commandswill launch your app on an iPhone simulator, the last command will launch your ios project on a connected iDevice, provided it is provisioned. Note that the first time you run your iOS project, the compilation will take a long time. Compilation time will decrease significantly on subsequent runs!
 
@@ -52,16 +50,16 @@ Every platform has a different kind of distribution format. In this section we'l
 [**Desktop**](#packaging-for-the-desktop) - [**Android**](#packaging-for-android) - [**iOS**](#packaging-for-ios)
 
 ### Packaging for the desktop
-`non desktop:dist`
+`java -jar non.jar desktop:dist`
 
 This will create a runnable JAR file located in the `dist/desktop/build/libs/` folder. It contains all necessary code as well as all your art assets from the android/assets folder and can be run either by double clicking or on the command line via `java -jar jar-file-name.jar`. Your audience must have a JVM installed for this to work. The JAR will work on Windows, Linux and Mac OS X!
 
 ### Packaging for Android
-`non android:dist`
+`java -jar non.jar android:dist`
 
 This will create an unsigned APK file in the `dist/android/build/apk` folder. You can install this APK file on any Android device that allows [installation from unknown sources](http://developer.android.com/distribute/open.html#unknown-sources). For distribution on the Google Play Store you have to [sign your APK](http://developer.android.com/tools/publishing/app-signing.html). The APK build by the above command is already in release mode, you you only need to follow the steps for keytool and jarsigner. 
 
 ### Packaging for iOS
-`non ios:dist`
+`java -jar non.jar ios:dist`
 
 This will create an IPA in the `dist/ios/build/robovm` folder that you distribute to the Apple App Store. You can follow Apple's guide on [app store distribution](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/Introduction/Introduction.html)
