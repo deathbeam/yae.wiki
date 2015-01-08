@@ -8,7 +8,7 @@ This will create some `*.class` files in src/launcher/.
 
 Now we need to create non.jar. We will do it with this command:
 ```shell
-jar cf non.jar -C src .
+jar cvfe non.jar launcher.Main -C src .
 ```
 
 And now we are done. Simple, isn't it?
