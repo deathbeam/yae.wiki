@@ -13,22 +13,16 @@ To **additionally target iOS** you will also need:
 
 Follow these simple steps to setup your first no nonsense game:
 
-  * Download the non.zip from https://www.github.com/codeindie/non/releases.
-  * Extract it somewhere. You should now have directory with these structure (where path is place where you extracted non.zip):
+  * Download the non.jar from https://www.github.com/codeindie/non/releases.
+  * Place it somewhere into empty directory. You should now have directory with these structure (where path is place where you placed non.jar):
     - path/
-      - non
-      - non.bat
       - non.jar
-      - CHANGES
-      - LICENSE
-      - README.md
-  * Ignore **CHANGES, LICENSE and README.md** files, they are just informational text files.
   * From command line navigate to place where you extracted Non.
-  * Run `non gen:hello` command to generate Hello World project.
+  * Run `java -jar non.jar gen:hello` command to generate Hello World project.
 
 ## Project layout ##
 
-After successfully making above steps, your directory structure should now look like this (plus CHANGES, LICENSE and README.md but as I said before, ignore them):
+After successfully making above steps, your directory structure should now look like this:
 
   - path/
     - .non/*
@@ -36,8 +30,6 @@ After successfully making above steps, your directory structure should now look 
       - main.js
       - main.lua
       - non.cfg
-    - non
-    - non.bat
     - non.jar
 
 All your application's assets should be stored in the project folder.
@@ -49,9 +41,10 @@ All configuration settings (and a lot more!) are stored in non.cfg. So now, open
 
 ```json
 {
-    "name":"Hello World",
-    "version":"1.0.0",
-    "language":"javascript",
+    "name": "Hello World",
+    "package": "non.examples.helloworld",
+    "version": "1.0.0",
+    "language": "javascript",
     "plugins":[
         "graphics"
     ]
@@ -61,7 +54,8 @@ All configuration settings (and a lot more!) are stored in non.cfg. So now, open
 And now, let's explain them:
 
   * **name**: This is your project's name, used for creating executables, displayed in desktop window title and in iOS and Android launcher and during installation.
-  * **version**: Project version, used mainly internally but still required.
+  * **package**: Project package used as unique identifier for your application.
+  * **version**: Project version, used mainly internally.
   * **language**: Scripting language, not language like English, German, Chinese or Slovak. Choose from languages supported (lua, javascript) or from extension languages if you installed any.
   * **plugins**: Array of plugins what you want to use in your project. For simple Hello World, only `graphics` are required.
   
