@@ -218,7 +218,7 @@ Impulses on the other hand make immediate changes to the body's velocity. For ex
 
 First you will need a Dynamic Body to apply forces/impulses to, see the [Dynamic Bodies](#dynamic_bodies) section above.
 
-**Applying Force**
+### Applying Force ###
 
 Forces are applied in Newtons at a World Point. If the force is not applied to the center of mass, it will generate torque and affect the angular velocity.
 
@@ -242,7 +242,7 @@ dynamicBody:applyForce(1.0, 0.0, pos.x, pos.y, true)
 dynamicBody:applyForceToCenter(1.0, 0.0, true)
 ```
 
-**Applying Impulse**
+### Applying Impulse ###
 
 Impulses are just like Forces with the exception that they immediately modify the velocity of a body. As with forces, if the impulse is not applied at the center of a body, it will create torque which modifies angular velocity. Impulses are applied in Newton-seconds or kg-m/s.
 

@@ -14,7 +14,7 @@ To **additionally target iOS** you will also need:
 Follow these simple steps to setup your first no nonsense game:
 
   * Download the non.jar from https://www.github.com/codeindie/non/releases.
-  * Place it somewhere into empty directory. You should now have directory with these structure (where path is place where you placed non.jar):
+  * Place it somewhere into empty directory. You should now have directory with this structure (where path is place where you placed non.jar):
     - path/
       - non.jar
   * From command line navigate to place where you extracted Non.

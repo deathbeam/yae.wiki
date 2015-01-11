@@ -1,11 +1,16 @@
-# Table of Contents
-* [[Introduction]]
-* [[Getting started]]
-  * [[Non CLI]]
-  * [[Main script]]
-* Basics
-  * [[Loading assets]]
-  * [[Playing audio]]
-  * [[Drawing images and text]]
-  * [[Physics]]
-* [[Working from Source]]
+# Table of Contents #
+
+ * [[Introduction]]
+ * [[Getting started]]
+   * [[Running and packaging a project]]
+   * [[Main script]]
+ * [[Working from Source]]
+ * [[Managing your assets]]
+ * [[Drawing images and text]]
+ * [[Playing audio]]
+ * [[Physics and Box2D]]
+ * [[Lights]]
+ * [[Networking]]
+ * [[Plugins]]
+   * [[Creating a plugin]]
+ * [[Logging]]
