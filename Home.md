@@ -4,6 +4,7 @@
  * [[Getting started]]
    * [[Running and packaging a project]]
    * [[Main script]]
+   * [[Changing icons and loading]]
  * [[Working from Source]]
  * [[Managing your assets]]
  * [[Drawing images and text]]

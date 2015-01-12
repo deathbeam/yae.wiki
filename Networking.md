@@ -58,23 +58,7 @@ client:sendTCP(buffer:read())
 
 ### Receiving data ###
 
-To receive data, we first must add data handler:
-
-```javascript
-// JavaScript
-network.update = function(dt) {
-    server.update(0);
-}
-```
-
-```lua
--- Lua
-network.update = function(dt)
-    server:update(0)
-end
-```
-
-In above sample we added data handler with timeout 0. We can do same for client. Now we need to add listener(again, we will use Non Buffer to decode byte array):
+We need to add listener first(again, we will use Non Buffer to decode byte array):
 
 ```javascript
 // JavaScript
@@ -90,6 +74,20 @@ network.connected = function(connection, data)
     local buffer = non:buffer(data)
     non:log("Networking", buffer:readString())
 end
+```
+
+To receive data, we must start listening thread:
+
+```javascript
+// JavaScript
+server.start();
+client.start();
+```
+
+```lua
+-- Lua
+server:start()
+client:start()
 ```
 
 ## TCP and UDP ##
