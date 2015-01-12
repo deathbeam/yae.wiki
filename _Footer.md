@@ -1,1 +1,1 @@
-**note**: Some of tutorials here are edits of some tutorials found here https://github.com/libgdx/libgdx/wiki
+**NOTE:** Some tutorials are edits of LibGDX tutorials, what can be found [here](https://github.com/libgdx/libgdx/wiki).
