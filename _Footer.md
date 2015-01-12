@@ -1,0 +1,1 @@
+**note**: Some of tutorials here are edits of some tutorials found here https://github.com/libgdx/libgdx/wiki
