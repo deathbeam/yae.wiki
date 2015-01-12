@@ -11,12 +11,12 @@ Sound effects are represented by the Sound interface. Loading a sound effect wor
 
 ```javascript
 // JavaScript
-var sound = audio.sound("data/mysound.mp3", true);
+var sound = audio.sound("data/mysound.mp3");
 ```
 
 ```lua
 -- Lua
-local sound = audio:sound("data/mysound.mp3", true)
+local sound = audio:sound("data/mysound.mp3")
 ```
 
 This loads an audio file called `"mysound.mp3"` from the internal directory `data`.
@@ -83,12 +83,12 @@ To load a Music instance we can do the following:
 
 ```javascript
 // JavaScript
-var music = audio.music("data/mymusic.mp3", true);
+var music = audio.music("data/mymusic.mp3");
 ```
 
 ```lua
 -- Lua
-local music = audio:music("data/mymusic.mp3", true)
+local music = audio:music("data/mymusic.mp3")
 ```
 
 This loads an MP3 file called `"mymusic.mp3"` from the internal directory `data`.
