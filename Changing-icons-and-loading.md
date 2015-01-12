@@ -33,7 +33,7 @@ So, first we need to create `res/` in your project directory. After doing this, 
 | splash-320x480.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/splash-320x480.png"/> | iOS |
 | splash-640x960.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/splash-640x960.png"/> | iOS |
 | splash-640x1136.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/splash-640x1136.png"/> | iOS |
-| splash-750x1134.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/splash-750x1134.png"/> | iOS |
+| splash-750x1334.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/splash-750x1334.png"/> | iOS |
 | splash-768x1004.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/splash-768x1004.png"/> | iOS |
 | splash-1242x2208.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/splash-1242x2208.png"/> | iOS |
 | splash-1536x2008.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/splash-1536x2008.png"/> | iOS |
