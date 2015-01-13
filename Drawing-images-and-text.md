@@ -1,7 +1,10 @@
+#### `non.cfg` ####
 ```json
-"plugins": [
-    "graphics"
-]
+{
+    "plugins": [
+        "graphics",
+    ]
+}
 ```
 ## Usage ##
 
