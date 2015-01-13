@@ -1,3 +1,11 @@
+```json
+"plugins": [
+    "physics",
+    "graphics",
+    "math"
+]
+```
+
 Physics in Non are small modification of Box2D.
 
 Box2D is a 2D physics library. It is one of the most popular physics libraries for 2D games and has been ported to many languages and many different engines.
@@ -5,12 +13,6 @@ Box2D is a 2D physics library. It is one of the most popular physics libraries f
 For more documentation related to Box2D, please visit [box2d.org](http://box2d.org/). Any Box2D questions not related to Non specifically can best be asked on their forum.
 
 [[assets/physics.gif]]
-
-### Plugin requirements ###
-
-* physics
-* graphics
-* math
 
 ### Gravity ###
 
