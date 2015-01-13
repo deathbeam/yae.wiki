@@ -1,3 +1,9 @@
+```json
+"plugins": [
+    "graphics"
+]
+```
+
 Using `graphics` for drawing in an application looks like this:
 
 ```javascript
