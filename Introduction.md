@@ -18,8 +18,21 @@ Non is something between engine and framework, as it looks like library but Non 
 ## Thank you everyone ##
 Non is using a lot of third party to provide its functionality:
 
-<a href="http://libgdx.badlogicgames.com/"><img src="http://libgdx.badlogicgames.com/img/logo.png"></a> | 
-<a href="http://www.luaj.org/"><img src="https://bitbucket-assetroot.s3.amazonaws.com/c/photos/2014/Apr/08/luaj-logo-4092842714-3_avatar.png"></a> | 
-<a href="http://www.mozilla.org/rhino"><img src="http://upload.wikimedia.org/wikipedia/commons/6/68/Inicio_de_ldp_para_260px50px_moziyarinocrnt.jpg"></a> | 
-<a href="http://www.gradle.org/"><img src="https://www.gradle.org/media/gradle.png"></a> | 
-<a href="http://zeroturnaround.com/rebellabs/zeroturnaround-releases-yazlj-yet-another-zip-library-for-java/"><img src="http://static.zeroturnaround.com/theme55/images/logos/logo-zt.png"></a> | <a href="https://github.com/EsotericSoftware/kryonet/"><img src="https://raw.github.com/wiki/EsotericSoftware/kryonet/images/logo.jpg"></a>
+<table>
+
+<tr>
+<td><a href="http://libgdx.badlogicgames.com/"><img style="max-width:200px" src="http://libgdx.badlogicgames.com/img/logo.png"/></a></td>
+<td><a href="http://www.luaj.org/"><img style="max-width:200px" src="https://bitbucket-assetroot.s3.amazonaws.com/c/photos/2014/Apr/08/luaj-logo-4092842714-3_avatar.png"/></a></td>
+</tr>
+
+<tr>
+<td><a href="http://www.mozilla.org/rhino/"><img style="max-width:200px" src="http://upload.wikimedia.org/wikipedia/commons/6/68/Inicio_de_ldp_para_260px50px_moziyarinocrnt.jpg"/></a></td>
+<td><a href="http://www.gradle.org/"><img style="max-width:200px" src="https://www.gradle.org/media/gradle.png"/></a></td>
+</tr>
+
+<tr>
+<td><a href="http://zeroturnaround.com/rebellabs/zeroturnaround-releases-yazlj-yet-another-zip-library-for-java/"><img style="max-width:200px" src="http://static.zeroturnaround.com/theme55/images/logos/logo-zt.png"/></a></td>
+<td><a href="https://github.com/EsotericSoftware/kryonet/"><img style="max-width:200px" src="https://raw.github.com/wiki/EsotericSoftware/kryonet/images/logo.jpg"/></a></td>
+</tr>
+
+</table>
