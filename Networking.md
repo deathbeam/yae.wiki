@@ -1,3 +1,9 @@
+```json
+"plugins": [
+    "network"
+]
+```
+
 In Non we implemented networking engine based on KryoNet.
 
 KryoNet is a Java library that provides a clean and simple API for efficient TCP and UDP client/server network communication using NIO.
