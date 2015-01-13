@@ -6,7 +6,11 @@ For more documentation related to Box2D, please visit [box2d.org](http://box2d.o
 
 [[assets/physics.gif]]
 
-## Setup the physics ##
+### Plugin requirements ###
+
+* physics
+* graphics
+* math
 
 ### Gravity ###
 
