@@ -2,7 +2,7 @@
 ```json
 {
     "plugins": [
-        "graphics",
+        "graphics"
     ]
 }
 ```
