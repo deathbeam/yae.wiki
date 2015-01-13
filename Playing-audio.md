@@ -1,7 +1,10 @@
+#### `non.cfg` ####
 ```json
-"plugins": [
-    "audio"
-]
+{
+    "plugins": [
+        "audio"
+    ]
+}
 ```
 
 ## Sound effects ##
