@@ -1,9 +1,7 @@
-### Plugin requirements ###
-
 ```json
-    "plugins": [
-        "audio"
-    ]
+"plugins": [
+    "audio"
+]
 ```
 
 ## Sound effects ##
