@@ -1,4 +1,3 @@
-## Plugin requirements ##
 ```json
 "plugins": [
     "graphics"
