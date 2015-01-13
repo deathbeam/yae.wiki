@@ -1,9 +1,4 @@
-
-
-In Non we implemented networking engine based on KryoNet.
-
-KryoNet is a Java library that provides a clean and simple API for efficient TCP and UDP client/server network communication using NIO. To use networking engine, we need to load network plugin from `non.cfg`:
-
+#### `non.cfg` ####
 ```json
 {
     "plugins": [
@@ -11,6 +6,10 @@ KryoNet is a Java library that provides a clean and simple API for efficient TCP
     ]
 }
 ```
+
+In Non we implemented networking engine based on KryoNet.
+
+KryoNet is a Java library that provides a clean and simple API for efficient TCP and UDP client/server network communication using NIO.
 
 ## Running a server ##
 
