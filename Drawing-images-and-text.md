@@ -1,8 +1,10 @@
+## Plugin requirements ##
 ```json
 "plugins": [
     "graphics"
 ]
 ```
+## Usage ##
 
 Using `graphics` for drawing in an application looks like this:
 
