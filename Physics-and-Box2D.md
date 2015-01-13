@@ -1,9 +1,12 @@
+#### `non.cfg` ####
 ```json
-"plugins": [
-    "physics",
-    "graphics",
-    "math"
-]
+{
+    "plugins": [
+        "physics",
+        "graphics",
+        "math"
+    ]
+}
 ```
 
 Physics in Non are small modification of Box2D.
