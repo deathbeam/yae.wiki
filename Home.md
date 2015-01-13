@@ -1,5 +1,3 @@
-# Table of Contents #
-
  * [[Introduction]]
  * [[Getting started]]
    * [[Running and packaging a project]]
