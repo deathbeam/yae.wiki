@@ -10,8 +10,12 @@
  * [[Drawing images and text]]
  * [[Playing audio]]
  * [[Physics and Box2D]]
- * [[Lights]]
+   * [[Lights]]
  * [[Networking]]
- * [[Plugins]]
+ * Input
+    * [[Accelerometer]]
+    * [[Keyboard]]
+    * [[Mouse and Touch]]
+ * Plugins
    * [[Creating a plugin]]
  * [[Logging]]
