@@ -1,11 +1,4 @@
-#### `non.cfg` ####
-```json
-{
-    "plugins": [
-        "network"
-    ]
-}
-```
+**IMPORTANT** To use networking in your game, you must include `network` plugin into `non.cfg`.
 
 In Non we implemented networking engine based on KryoNet.
 
