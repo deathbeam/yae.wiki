@@ -1,11 +1,4 @@
-#### `non.cfg` ####
-```json
-{
-    "plugins": [
-        "audio"
-    ]
-}
-```
+**IMPORTANT** To use audio in your game, you must include `audio` plugin into `non.cfg`.
 
 ## Sound effects ##
 
