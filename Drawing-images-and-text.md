@@ -1,12 +1,4 @@
-#### `non.cfg` ####
-```json
-{
-    "plugins": [
-        "graphics"
-    ]
-}
-```
-## Usage ##
+**IMPORTANT** To use graphics in your game, you must include `graphics` plugin into `non.cfg`.
 
 Using `graphics` for drawing in an application looks like this:
 
