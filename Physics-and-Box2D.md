@@ -1,13 +1,4 @@
-#### `non.cfg` ####
-```json
-{
-    "plugins": [
-        "physics",
-        "graphics",
-        "math"
-    ]
-}
-```
+**IMPORTANT** To use physics in your game, you must include `physics` plugin into `non.cfg`.
 
 Physics in Non are small modification of Box2D.
 
