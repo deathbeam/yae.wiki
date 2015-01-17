@@ -4,6 +4,16 @@ In Non we implemented networking engine based on KryoNet.
 
 KryoNet is a Java library that provides a clean and simple API for efficient TCP and UDP client/server network communication using NIO.
 
+## Table of Contents ##
+
+  * [Running a server](#running-a-server)
+  * [Connecting a client](#connecting-a-client)
+  * [Sending and receiving data](#sending-and-receiving-data)
+    * [Sending data](#sending-data)
+    * [Receiving data(#receiving-data)
+  * [TCP and UDP](#tcp-and-udp)
+  * [LAN server discovery](#lan-server-discovery)
+
 ## Running a server ##
 
 This code starts a server on TCP port 54555 and UDP port 54777:

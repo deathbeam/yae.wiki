@@ -8,6 +8,26 @@ For more documentation related to Box2D, please visit [box2d.org](http://box2d.o
 
 [[assets/physics.gif]]
 
+## Table of Contents ##
+
+  * [Initialization](#initialization)
+    * [Gravity](#gravity)
+    * [Debug Renderer](#debug-renderer)
+    * [Stepping the simulation](#stepping-the-simulation)
+  * [Definitions](#definitions)
+    * [bodyDef](#bodydef)
+    * [fixtureDef](#fixturedef)
+    * [jointDef](#jointdef)
+  * [Objects/Bodies](#objectsbodies)
+    * [Dynamic Bodies](#dynamic-bodies)
+    * [Static Bodies](#static-bodies)
+    * [Kinematic Bodies](#kinematic-bodies)
+  * [Impulses/Forces](#impulsesforces)
+  * [Sensors](#sensors)
+  * [Contact Listeners](#contact-listeners)
+
+## Initialization ##
+
 ### Gravity ###
 
 ```javascript
@@ -38,7 +58,7 @@ physics:setDebug(true)
 
 ### Stepping the simulation ###
 
-To update our simulation we need to tell our world to step. Stepping basically updates the world objects through time. The best place to call our step function is at the end of our `render()` loop. In a perfect world everyone's frame rate is the same:
+To update our simulation we need to tell our world to step. Stepping basically updates the world objects through time. In a perfect world everyone's frame rate is the same:
 
 ```javascript
 physics.setStep(1/60f);
@@ -60,73 +80,65 @@ physics.setSpeed(3);
 physics:setSpeed(3)
 ```
 
-## Objects/Bodies ##
+## Definitions ##
 
-Now if you run your game it will be pretty boring as nothing happens. The world steps but we don’t see anything as we don’t have anything to interact with it. So now we’re going to add some objects. Physics of each body can be tweaked to smallest detail thanks to definitions.
+Definitions are a collection of various physics-related settings.
 
-### Definitions ###
+### bodyDef ###
+| Variable | Default value | Description |
+| -------- | ------------- | ----------- |
+| `type` | static | Body type. Can be static, dynamic or kinematic. |
+| `position` | vector2(0,0) | Body position. |
+| `angle` | 0 | The world angle of the body in radians. |
+| `linearVelocity` | vector2(0,0) | The linear velocity of the body's origin in world co-ordinates. |
+| `angularVelocity` | 0 | The angular velocity of the body. |
+| `linearDamping` | 0 | Linear damping is use to reduce the linear velocity. The damping parameter can be larger than 1.0f but the damping effect becomes sensitive to the time step when the damping parameter is large. |
+| `angularDamping` | 0 | Angular damping is use to reduce the angular velocity. The damping parameter can be larger than 1.0f but the damping effect becomes sensitive to the time step when the damping parameter is large. |
+| `fixedRotation` | false | Should this body be prevented from rotating? Useful for characters. |
+| `bullet` | false | Is this a fast moving body that should be prevented from tunneling through other moving bodies? Note that all bodies are prevented from tunneling through kinematic and static bodies. This setting is only considered on dynamic bodies. Warning: You should use this flag sparingly since it increases processing time. |
+| `active` | true | Does this body start out active? |
+| `gravityScale` | 1 | Scale the gravity applied to this body. |
 
-Definitions are a collection of various physics-related settings for bodies:
-```java
-definition {
+### fixtureDef ###
 
-    /** The world angle of the body in radians. **/
-    float angle = 0;
-    
-    /** The linear velocity of the body's origin in world co-ordinates. **/
-    Vector2 linearVelocity = new Vector2(0, 0);
-    
-    /** The angular velocity of the body. **/
-    float angularVelocity = 0;
-    
-    /** Linear damping is use to reduce the linear velocity. The damping parameter can be larger than 1.0f but the damping effect
-    * becomes sensitive to the time step when the damping parameter is large. **/
-    float linearDamping = 0;
-    
-    /** Angular damping is use to reduce the angular velocity. The damping parameter can be larger than 1.0f but the damping effect
-    * becomes sensitive to the time step when the damping parameter is large. **/
-    float angularDamping = 0;
-    
-    /** Should this body be prevented from rotating? Useful for characters. **/
-    boolean fixedRotation = false;
-    
-    /** Is this a fast moving body that should be prevented from tunneling through other moving bodies? Note that all bodies are
-	 * prevented from tunneling through kinematic and static bodies. This setting is only considered on dynamic bodies.
-	 * @warning You should use this flag sparingly since it increases processing time. **/
-    boolean bullet = false;
-    
-    /** Does this body start out active? **/
-    boolean active = true;
-    
-    /** Scale the gravity applied to this body. **/
-    float gravityScale = 1;
-    
-    /** The friction coefficient, usually in the range [0,1]. **/
-    float friction = 0.2f;
-    
-    /** The restitution (elasticity) usually in the range [0,1]. **/
-    float restitution = 0;
-    
-    /** The density, usually in kg/m^2. **/
-    float density = 0;
-}
-```
+| Variable | Default value | Description |
+| -------- | ------------- | ----------- |
+| `shape` | null | Fixture shape, f.e. math.circle |
+| `friction` | 0.2 | The friction coefficient, usually in the range [0,1]. |
+| `restitution` | 0 | The restitution (elasticity) usually in the range [0,1]. |
+| `density` | 0 | The density, usually in kg/m^2. |
+| `isSensor` | false | A sensor shape collects contact information but never generates a collision response. |
+| `filter` | no filtering | Contact filtering data. |
+
+### jointDef ###
+
+| Variable | Default value | Description |
+| -------- | ------------- | ----------- |
+| `type` | unknown | Joint type. Can be: revolute, prismatic, distance, pulley, mouse, gear, wheel, weld, friction, rope or motor. |
+| `a` | null | First body to use |
+| `b` | null | Second body to use |
 
 Creating and using definitions is simple:
 
 ```javascript
 // JavaScript
-var def = physics.definition();
-def.density = 10;
-def.gravityScale = 3;
+var bodyDef = physics.bodyDef();
+bodyDef.type = "dynamic";
+bodyDef.position = math.vector(10, 10);
+bodyDef.gravityScale = 3;
 ```
 
 ```lua
 -- Lua
-local def = physics:definition()
-def.density = 10
-def.gravityScale = 3
+local bodyDef = physics:bodyDef()
+bodyDef.type = "dynamic"
+bodyDef.position = math:vector(10, 10)
+bodyDef.gravityScale = 3
 ```
+
+## Objects/Bodies ##
+
+Now if you run your game it will be pretty boring as nothing happens. The world steps but we don’t see anything as we don’t have anything to interact with it. So now we’re going to add some objects.
 
 Bodies come in three different types: dynamic, kinematic and static. Each type is described below.
 
@@ -136,32 +148,38 @@ Dynamic bodies are objects which move around and are affected by forces and othe
 
 ```javascript
 // JavaScript
-physics.setGravity(0, 10);
 
-var def = physics.definition();
-def.density = 0.5; 
-def.friction = 0.4;
-def.restitution = 0.6; // Make it bounce a little bit
+var bdef = physics.bodyDef();
+bdef.type = "dynamic";
+bdef.position = math.vector(100, 300);
 
-var shape = math.circle(20, 30, 40);
-body = physics.body("dynamic", shape, def);
-...
-body.dispose();
+var body = physics.body(bdef);
+
+var fdef = physics.fixtureDef();
+fdef.shape = math.circle(0, 0, 6);
+fdef.density = 0.5;
+fdef.friction = 0.4;
+fdef.restitution = 0.6;
+
+var fixture = physics.fixture(body, def);
 ```
 
 ```lua
 -- Lua
-physics:setGravity(0, 10)
 
-local def = physics:definition()
-def.density = 0.5
-def.friction = 0.4
-def.restitution = 0.6 -- Make it bounce a little bit
+local bdef = physics:bodyDef()
+bdef.type = "dynamic"
+bdef.position = math:vector(100, 300)
 
-local shape = math:circle(20, 30, 40)
-body = physics:body("dynamic", shape, def)
-...
-body:dispose()
+local body = physics:body(bdef)
+
+local fdef = physics:fixtureDef()
+fdef.shape = math:circle(0, 0, 6)
+fdef.density = 0.5
+fdef.friction = 0.4
+fdef.restitution = 0.6
+
+local fixture = physics:fixture(body, def)
 ```
 
 Now we have created a ball like object and added it to our world. If you run the game now you should see a ball fall down the screen. This is still fairly boring though, as it has nothing to interact with. So let's create a floor for our ball to bounce on.
@@ -174,18 +192,30 @@ Let's go ahead and create our floor as a static body. This is much like creating
 
 ```javascript
 // JavaScript
-var groundShape = math.rectangle(0, non.getHeight() - 10, non.getWidth(), 20);
-ground = physics.body("static", groundShape);
-...
-ground.dispose();
+
+var bdef = physics.bodyDef();
+bdef.position = math.vector(0, non.height() - 10);
+
+var body = physics.body(bdef);
+
+var fdef = physics.fixtureDef();
+fdef.shape = math.rectangle(0, 0, non.width(), 20);
+
+var fixture = physics.fixture(body, fdef);
 ```
 
 ```lua
 -- Lua
-local groundShape = math:rectangle(0, non:getHeight() - 10, non:getWidth(), 20)
-ground = physics:body("static", groundShape)
-...
-ground:dispose()
+
+local bdef = physics:bodyDef()
+bdef.position = math:vector(0, non:height() - 10)
+
+local body = physics:body(bdef)
+
+local fdef = physics:fixtureDef()
+fdef.shape = math:rectangle(0, 0, non:width(), 20)
+
+local fixture = physics:fixture(body, fdef)
 ```
 
 Now if you run the game you should see a ball fall and then bounce on our newly created ground. Play around with some of the different values for the ball like density and restitution and see what happens.
@@ -268,4 +298,82 @@ dynamicBody.applyLinearImpulse(0.8, 0, pos.x, pos.y, false);
 ```lua
 -- Lua
 dynamicBody:applyLinearImpulse(0.8, 0, pos.x, pos.y, false)
+```
+
+### Player Movement Example ###
+
+In this example, we will make a player run left or right and accelerate to a maximum velocity, just like Sonic the Hedgehog. For this example we have already created a Dynamic Body named 'player'. In addition we have defined a MAX_VELOCITY variable so our player won't accelerate beyond this value. Now it's just a matter of applying a linear impulse when a key is pressed.
+
+```javascript
+// JavaScript
+
+var vel = player.body.getLinearVelocity();
+var pos = player.body.getPosition();
+
+if (input.keyboard.isDown("A") && vel.x > -MAX_VELOCITY) {			
+     player.body.applyLinearImpulse(-0.8, 0, pos.x, pos.y, true);
+}
+
+if (input.keyboard.isDown("D") && vel.x < MAX_VELOCITY) {
+     player.body.applyLinearImpulse(0.8, 0, pos.x, pos.y, true);
+}
+```
+
+```lua
+-- Lua
+
+local vel = player.body:getLinearVelocity()
+local pos = player.body:getPosition()
+
+if input.keyboard:isDown("A") and vel.x > -MAX_VELOCITY) then
+     player.body:applyLinearImpulse(-0.8, 0, pos.x, pos.y, true)
+end
+
+if input.keyboard:isDown("D") and vel.x < MAX_VELOCITY) then
+     player.body:applyLinearImpulse(0.8, 0, pos.x, pos.y, true)
+end
+```
+
+## Sensors ##
+
+Sensors are Bodies that do not produce automatic responses during a collision (such as applying force). This is useful when one needs to be in complete control of what happens when two shapes collide.
+For example, think of a drone that has some kind of circular distance of sight. This body should follow the drone but shouldn't have a physical reaction to it, or any other bodies. It should detect when some target is inside it's shape.
+
+To configure a body to be a sensor, set the 'isSensor' flag to true. An example would be:
+
+```javascript
+// JavaScript
+fixtureDef.isSensor = true;
+```
+
+```lua
+-- Lua
+fixtureDef.isSensor = true
+```
+
+In order to listen to this sensor contact, we need to implement the contact listener events.
+
+## Contact Listeners ##
+
+The Contact Listeners listen for collisions events on a specific fixture. The methods are passed a Contact object, which contain information about the two bodies involved.
+The beginContact method is called when the object overlap another. When the objects are no longer colliding, the endContact method is called.
+
+```javascript
+// JavaScript
+
+physics.beginContact = function(contact) {
+};
+
+physics.endContact = function(contact) {
+};
+```
+
+```lua
+-- Lua
+
+physics.beginContact = function(contact)
+end
+
+physics.endContact = function(contact)
+end
 ```

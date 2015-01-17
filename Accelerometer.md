@@ -21,7 +21,7 @@ This will return a value of 0, 90, 180 or 270, giving you the angular difference
 
 ## Acceleration Readings ##
 
-Accelerometer readings can only be accessed via polling in libgdx:
+Accelerometer readings can be accessed via polling:
 
 ```javascript
 // JavaScript

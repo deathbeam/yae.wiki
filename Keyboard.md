@@ -22,19 +22,7 @@ local isAPressed = input.keyboard:isDown("A")
 
 To show or hide on screen keyboard (Android and iOS only), you can do following
 
-To hide keyboard:
-
-```javascript
-// JavaScript
-input.keyboard.hide();
-```
-
-```lua
--- Lua
-input.keyboard:hide()
-```
-
-and to show it again:
+To show keyboard:
 
 ```javascript
 // JavaScript
@@ -44,4 +32,16 @@ input.keyboard.show();
 ```lua
 -- Lua
 input.keyboard:show()
+```
+
+and to hide it again:
+
+```javascript
+// JavaScript
+input.keyboard.hide();
+```
+
+```lua
+-- Lua
+input.keyboard:hide()
 ```
