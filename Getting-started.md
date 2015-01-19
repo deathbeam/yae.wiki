@@ -22,10 +22,10 @@ Follow these simple steps to setup your first no nonsense game:
 
 ## Project layout ##
 
-After successfully making above steps, your directory structure should now look like this:
+After successfully making above steps, your directory structure should now look similar to this:
 
   - path/
-    - .non/*
+    - .non/
     - project/
       - main.js
       - main.lua
@@ -45,6 +45,7 @@ All configuration settings (and a lot more!) are stored in non.cfg. So now, open
     "package": "non.examples.helloworld",
     "version": "1.0.0",
     "language": "javascript",
+    
     "plugins":[
         "graphics"
     ]

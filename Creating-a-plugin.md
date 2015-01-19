@@ -17,9 +17,10 @@ public class foo extends Plugin {
 After successfully making above steps, your directory structure should now look similar to this:
  
   - path/
+    - .non/
     - plugins/
       - foo.java
-    - project/*
+    - project/
     - non.jar
 
 And now we are able to call it from main script like this:
