@@ -18,7 +18,7 @@ Follow these simple steps to setup your first no nonsense game:
     - path/
       - non.jar
   * From command line navigate to place where you extracted Non.
-  * Run `java -jar non.jar gen:hello` command to generate Hello World project.
+  * Run `java -jar non.jar hello` command to generate Hello World project.
 
 ## Project layout ##
 

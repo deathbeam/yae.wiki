@@ -1,9 +1,6 @@
 This article will show you how you can run your application from the command line and package it for distribution for the different platforms!
 
 ## Contents ##
-* [**Prerequisites**](#setting-up-android_home) 
- * [Generating **Hello World!** project] (#generating-project)
- * [Updating project data] (#updating-project-data)
 * [**Running**](#running-the-project)
  * [Running on Desktop] (#running-the-desktop-project)
  * [Running on Android] (#running-the-android-project)
@@ -12,21 +9,10 @@ This article will show you how you can run your application from the command lin
  * [Packaging Desktop](#packaging-for-the-desktop)
  * [Packaging Android](#packaging-for-android)
  * [Packaging iOS](#packaging-for-ios)
-* [**Debugging/Problems**](#debugging-and-common-problems) 
- * [Gradle tasks failing] (#gradle-tasks-are-failing)
+* [**Debugging/Problems**](#debugging-and-common-problems)
+ * [Working offline] (#working-offline)
+ * [Tasks failing] (#tasks-are-failing)
  * [Common problems] (#common-problems)
-
-## Prerequisites
-
-### Generating project
-`java -jar non.jar gen:hello`
-
-This task will generate "Hello World!" project to `project/` folder. It will generate it for both JavaScript and Lua, so simply edit `non.cfg` to switch between them.
-
-### Updating project data
-`java -jar non.jar update`
-
-Before you can package or run your project, you need to rebuild game data from `project/` folder. This small task will distribute them to correct folder across different platforms.
 
 ## Running the project ##
 Gradle let's you easily run a project from the commandline. Just use the gradlew command specify your target platform and the run command for that platform.
@@ -70,13 +56,17 @@ This will create an IPA in the `dist/ios/` folder that you distribute to the App
 
 ## Debugging and common problems ##
 
-### Gradle tasks are failing ###
+### Working offline ###
+`java -jar non.jar tasks --offline`
 
-If when you invoke gradle, the build or refresh fails to get more information, run the same command again and add the --debug arguments to the command.
-e.g
-```java -jar non.jar tasks --debug```
-This will provide you with a stacktrace and give you a better idea of why gradle is failing.
+The `--offline` command line switch tells compiler to always use dependency modules from the cache, regardless if they are due to be checked again. When running with offline, Non will never attempt to access the network to perform dependency resolution or check for new update. If required modules are not present in the dependency cache, build execution will fail.
+
+### Tasks are failing ###
+`java -jar non.jar tasks --debug`
+
+If when you invoke task, the build or refresh fails to get more information, run the same command again and add the --debug arguments to the command.
+This will provide you with a stacktrace and give you a better idea of why task is failing.
 
 ### Common problems ###
 
-(Confirmed) AVG - When running gradlew desktop:dist antivirus will cause this to fail. Add an exception to your antivirus to allow access.
+AVG - When running gdesktop:dist antivirus will cause this to fail. Add an exception to your antivirus to allow access.
