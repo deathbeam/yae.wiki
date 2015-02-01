@@ -10,7 +10,6 @@ This article will show you how you can run your application from the command lin
  * [Packaging Android](#packaging-for-android)
  * [Packaging iOS](#packaging-for-ios)
 * [**Debugging/Problems**](#debugging-and-common-problems)
- * [Working offline] (#working-offline)
  * [Tasks failing] (#tasks-are-failing)
  * [Common problems] (#common-problems)
 
@@ -55,11 +54,6 @@ This will create an unsigned APK file in the `dist/android/` folder. You can ins
 This will create an IPA in the `dist/ios/` folder that you distribute to the Apple App Store. You can follow Apple's guide on [app store distribution](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/Introduction/Introduction.html)
 
 ## Debugging and common problems ##
-
-### Working offline ###
-`java -jar non.jar tasks --offline`
-
-The `--offline` command line switch tells compiler to always use dependency modules from the cache, regardless if they are due to be checked again. When running with offline, Non will never attempt to access the network to perform dependency resolution or check for new update. If required modules are not present in the dependency cache, build execution will fail.
 
 ### Tasks are failing ###
 `java -jar non.jar tasks --debug`
