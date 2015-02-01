@@ -11,9 +11,9 @@ So, first we need to create `res/` in your project directory. After doing this, 
 
 | *Name* | *Default value* |
 | :----- | :-------------: |
-| loading.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/loading.png"/> |
-| loading_bar.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/loading_bar.png"/> |
-| loading_bar_bg.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/src/gen/res/loading_bar_bg.png"/> |
+| loading.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/non/res/loading.png"/> |
+| loading_bar.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/non/gen/res/loading_bar.png"/> |
+| loading_bar_bg.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non-dev/non/master/non/gen/res/loading_bar_bg.png"/> |
 
 ## Platform specific resources ##
 
