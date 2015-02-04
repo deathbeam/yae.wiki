@@ -12,34 +12,19 @@ Note that touch can be implemented quite differently on different devices. This 
 
 There are a number of methods concerning polling the touch screen. To check whether one or more fingers are currently on the screen you can do the following:
 
-```javascript
-// JavaScript
-var isTouched = input.touch.isDown();
-```
-
-```lua
--- Lua
-local isTouched = input.touch:isDown()
+```coffeescript
+isTouched = input.touch.isDown()
 ```
 
 For multi-touch input you might be interested whether a specific finger (pointer) is currently on the screen:
 
-```javascript
-// JavaScript
-var firstFingerTouching = input.touch.isDown(0);
-var secondFingerTouching = input.touch.isDown(1);
-var thirdFingerTouching = input.touch.isDown(2);
-```
-
-```lua
--- Lua
-local firstFingerTouching = input.touch:isDown(0)
-local secondFingerTouching = input.touch:isDown(1)
-local thirdFingerTouching = input.touch:isDown(2)
+```coffeescript
+firstFingerTouching = input.touch.isDown 0
+secondFingerTouching = input.touch.isDown 1
+thirdFingerTouching = input.touch.isDown 2
 ```
 
 Each finger that goes down on the screen gets a so called pointer index. The first finger to go down gets the index 0, the next one gets the index 1 and so on. If a finger is lifted off the screen and touched down again, while other fingers are still on the screen, the finger will get the first free index. An example:
-
 
 1. first finger goes down -> 0
 2. second finger goes down -> 1
@@ -52,26 +37,14 @@ Each finger that goes down on the screen gets a so called pointer index. The fir
 
 To check whether one of mouse buttons is clicked you can do the following:
 
-```javascript
-// JavaScript
-var isClicked = input.mouse.isDown();
-```
-
-```lua
--- Lua
-local isClicked = input.mouse:isDown()
+```coffeescript
+isClicked = input.mouse.isDown()
 ```
 
 And you can do following to check for different mouse buttons:
 
-```javascript
-// JavaScript
-var leftButtonClicked = input.mouse.isDown("left");
-```
-
-```lua
--- Lua
-local leftButtonClicked = input.mouse:isDown("left")
+```coffeescript
+leftButtonClicked = input.mouse.isDown 'left'
 ```
 
 Names of buttons that you can check for:
@@ -88,24 +61,12 @@ To show or hide mouse cursor, you can do following
 
 To hide cursor:
 
-```javascript
-// JavaScript
-input.mouse.hide();
-```
-
-```lua
--- Lua
-input.mouse:hide()
+```coffeescript
+input.mouse.hide()
 ```
 
 and to show it again:
 
-```javascript
-// JavaScript
-input.mouse.show();
-```
-
-```lua
--- Lua
-input.mouse:show()
+```coffeescript
+input.mouse.show()
 ```

@@ -8,14 +8,8 @@ Key-codes alone do not give us information about which character the user actual
 
 Polling for input from a Keyboard is done with just one simple line of code, like below.
 
-```javascript
-// JavaScript
-var isAPressed = input.keyboard.isDown("A");
-```
-
-```lua
--- Lua
-local isAPressed = input.keyboard:isDown("A")
+```coffeescript
+isAPressed = input.keyboard.isDown 'A'
 ```
 
 ### Showing/hiding keyboard ###
@@ -24,24 +18,12 @@ To show or hide on screen keyboard (Android and iOS only), you can do following
 
 To show keyboard:
 
-```javascript
-// JavaScript
-input.keyboard.show();
-```
-
-```lua
--- Lua
-input.keyboard:show()
+```coffeescript
+input.keyboard.show()
 ```
 
 and to hide it again:
 
-```javascript
-// JavaScript
-input.keyboard.hide();
-```
-
-```lua
--- Lua
-input.keyboard:hide()
+```coffeescript
+input.keyboard.hide()
 ```

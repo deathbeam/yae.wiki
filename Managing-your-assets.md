@@ -9,18 +9,10 @@ If your game is very simple, and loading resources doesn't take a lot of time yo
 ## Event for preloading ##
 This part is rather simple:
 
-```javascript
-// JavaScript
-non.load = function(assets) {
-    // Load assets here!
-};
-```
-
-```lua
--- Lua
-non.load = function(assets)
-    -- Load assets here!
-end
+```coffeescript
+non.load = (assets) ->
+    # Load assets here!
+    return
 ```
 
 ## Loading Assets ##
@@ -28,18 +20,10 @@ To load assets, the loader needs to know how to load a specific type of asset. T
 
 Loading a specific asset is simple:
 
-```javascript
-// JavaScript
-assets.load("data/myimage.png", graphics.imageLoader);
-assets.load("data/myfont.fnt", graphics.fontLoader);
-assets.load("data/mymusic.ogg", audio.musicLoader);
-```
-
-```lua
--- Lua
-assets:load("data/myimage.png", graphics.imageLoader)
-assets:load("data/myfont.fnt", graphics.fontLoader)
-assets:load("data/mymusic.ogg", audio.musicLoader)
+```coffeescript
+assets.load 'data/myimage.png', graphics.imageLoader
+assets.load 'data/myfont.fnt', graphics.fontLoader
+assets.load 'data/mymusic.ogg', audio.musicLoader
 ```
 
 These calls will enqueue those assets for loading. The assets will be loaded in the order we called the load() method for them.
@@ -49,14 +33,7 @@ That's again easy:
 
 ```javascript
 // JavaScript
-image = graphics.image("data/myimage.png");
-font = graphics.font("data/myfont.fnt");
-music = audio.music("data/mymusic.ogg");
-```
-
-```lua
--- Lua
-image = graphics:image("data/myimage.png")
-font = graphics:font("data/myfont.fnt")
-music = audio:music("data/mymusic.ogg")
+image = graphics.image 'data/myimage.png'
+font = graphics.font 'data/myfont.fnt'
+music = audio.music 'data/mymusic.ogg'
 ```

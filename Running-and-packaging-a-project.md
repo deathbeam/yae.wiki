@@ -56,7 +56,7 @@ This will create an IPA in the `dist/ios/` folder that you distribute to the App
 ## Debugging and common problems ##
 
 ### Tasks are failing ###
-`java -jar non.jar tasks --debug`
+`java -jar non.jar <task> --debug`
 
 If when you invoke task, the build or refresh fails to get more information, run the same command again and add the --debug arguments to the command.
 This will provide you with a stacktrace and give you a better idea of why task is failing.

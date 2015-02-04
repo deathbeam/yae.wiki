@@ -3,108 +3,54 @@ A non project has a well defined life-cycle, governing the states of an applicat
 ## Events and overloading ##
 An application developer hooks into these life-cycle events by overloading specific Non function in main script:
 
-```javascript
-// JavaScript
+```coffeescript
+non.load = (assets) ->
+    return
 
-non.load = function(assets) {
-};
+non.ready = ->
+    return
 
-non.ready = function() {
-};
+non.update = (deltaTime) ->
+    return
 
-non.update = function(deltaTime) {
-};
+non.draw = ->
+    return
 
-non.draw = function() {
-};
+non.resize = (width, height) ->
+    return
 
-non.resize = function(width, height) {
-};
+non.pause = ->
+    return
 
-non.pause = function() {
-};
+non.resume = ->
+    return
 
-non.resume = function() {
-};
+non.close = ->
+    return
 
-non.close = function() {
-};
+non.keydown = (key) ->
+    return
 
-non.keydown = function(key) {
-};
+non.keyup = (key) ->
+    return
 
-non.keyup = function(key) {
-};
+non.keytyped = (key) ->
+    return
 
-non.keytyped = function(key) {
-};
+non.touchdown = (position, pointer, button) ->
+    return
 
-non.touchdown = function(position, pointer, button) {
-};
+non.touchup = (position, pointer, button) ->
+    return
 
-non.touchup = function(position, pointer, button) {
-}
+non.touchdragged = (position, pointer) ->
+    return
 
-non.touchdragged = function(position, pointer) {
-}
+non.mousemoved = (position) ->
+    return
 
-non.mousemoved = function(position) {
-}
-
-non.scrolled = function(amount) {
-}
-```
-
-```lua
--- Lua
-
-non.load = function(assets)
-end
-
-non.ready = function()
-end
-
-non.update = function(deltaTime)
-end
-
-non.draw = function()
-end
-
-non.resize = function(width, height)
-end
-
-non.pause = function()
-end
-
-non.resume = function()
-end
-
-non.close = function()
-end
-
-non.keydown = function(key)
-end
-
-non.keyup = function(key)
-end
-
-non.keytyped = function(key)
-end
-
-non.touchdown = function(position, pointer, button)
-end
-
-non.touchup = function(position, pointer, button)
-end
-
-non.touchdragged = function(position, pointer)
-end
-
-non.mousemoved = function(position)
-end
-
-non.scrolled = function(amount)
-end
+non.scrolled = (amount) ->
+    return
 ```
 
 Once overloaded, the methods will be called as follows:

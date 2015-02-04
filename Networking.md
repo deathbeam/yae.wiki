@@ -18,32 +18,18 @@ KryoNet is a Java library that provides a clean and simple API for efficient TCP
 
 This code starts a server on TCP port 54555 and UDP port 54777:
 
-```javascript
-// JavaScript
-server = network.server();
-server.bind(54555, 54777);
-```
-
-```lua
--- Lua
-server = network:server()
-server:bind(54555, 54777)
+```coffeescript
+server = network.server()
+server.bind 54555, 54777
 ```
 
 ## Connecting a client ##
 
 This code connects to a server running on TCP port 54555 and UDP port 54777:
 
-```javascript
-// JavaScript
-client = network.client();
-client.connect(5000, "192.168.0.4", 54555, 54777);
-```
-
-```lua
--- Lua
-client = network:client()
-client:connect(5000, "192.168.0.4", 54555, 54777)
+```coffeescript
+client = network.client()
+client.connect 5000, '192.168.0.4', 54555, 54777
 ```
 
 In this example, the `connect` method blocks for a maximum of 5000 milliseconds. If it times out or connecting otherwise fails, an exception is thrown (handling not shown).
@@ -54,18 +40,10 @@ In this example, the `connect` method blocks for a maximum of 5000 milliseconds.
 
 We can easily send data with TCP like this (we will use Non buffer for easily manipulating byte array data):
 
-```javascript
-// JavaScript
-buffer = non.buffer();
-buffer.writeString("Hello World");
-client.sendTCP(buffer.read());
-```
-
-```lua
--- Lua
-var buffer = non:buffer()
-buffer:writeString("Hello World")
-client:sendTCP(buffer:read())
+```coffeescript
+buffer = non.buffer()
+buffer.writeString 'Hello World'
+client.sendTCP buffer.read()
 ```
 
 ### Receiving data ###
@@ -74,32 +52,17 @@ We need to add listener first(again, we will use Non Buffer to decode byte array
 
 ```javascript
 // JavaScript
-network.connected = function(connection, data) {
-    var buffer = non.buffer(data);
-    non.log("Networking", buffer.readString());
-}
-```
-
-```lua
--- Lua
-network.connected = function(connection, data)
-    local buffer = non:buffer(data)
-    non:log("Networking", buffer:readString())
-end
+network.connected = (connection, data) ->
+    buffer = non.buffer data
+    non.log 'Networking', buffer.readString()
+    return
 ```
 
 To receive data, we must start listening thread:
 
-```javascript
-// JavaScript
-server.start();
-client.start();
-```
-
-```lua
--- Lua
-server:start()
-client:start()
+```coffeescript
+server.start()
+client.start()
 ```
 
 ## TCP and UDP ##
@@ -114,14 +77,8 @@ Note that KryoNet does not currently implement any extra features for UDP, such 
 
 In this code we will broadcast a UDP message on the LAN to discover any servers running:
 
-```javascript
-// JavaScript
-address = client.discoverHost(54777, 5000);
-```
-
-```lua
--- Lua
-address = client:discoverHost(54777, 5000)
+```coffeescript
+address = client.discoverHost 54777, 5000
 ```
 
 This will print the address of the first server found running on UDP port 54777. The call will block for up to 5000 milliseconds, waiting for a response.

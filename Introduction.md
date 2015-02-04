@@ -1,4 +1,4 @@
-Non allows you to write your code once and deploy it to multiple platforms without modification. You can choose your favorite scripting language from supported ones to be as productive as you can be.
+Non allows you to write your code once and deploy it to multiple platforms without modification.
 
 Non lets you go as low-level as you want, using our plugin system you can use full power of Java and Libgdx, giving you direct access to file systems, input devices, audio devices and OpenGL. Also, Non don't force you to use his pre-built features, as they are all simply plugins, so you can replace, change or remove them without any errors.
 
@@ -7,7 +7,7 @@ Non is something between engine and framework, as it looks like library but Non 
 ## Features ##
 
   * **Cross-platform** (Windows, Linux, Mac, Android, IOS)
-  * Both **JavaScript** and **Lua** language support
+  * **CoffeeScript** language support
   * Rendering engine with support for blending, matrices, shaders, image batching, text rendering...
   * Audio engine with support for most music and sound formats
   * Keyboard, touch, accelerometer and mouse support

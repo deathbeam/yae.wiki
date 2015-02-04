@@ -25,14 +25,8 @@ After successfully making above steps, your directory structure should now look 
 
 And now we are able to call it from main script like this:
 
-```javascript
-// JavaScript
-foo.bar();
-```
-
-```lua
--- Lua
-foo:bar()
+```coffeescript
+foo.bar()
 ```
 
 Simple, right?

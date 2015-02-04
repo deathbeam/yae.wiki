@@ -13,7 +13,7 @@ To **additionally target iOS** you will also need:
 
 Follow these simple steps to setup your first no nonsense game:
 
-  * Download the non.jar from https://www.github.com/codeindie/non/releases.
+  * Download the non.jar from https://non-dev.github.io
   * Place it somewhere into empty directory. You should now have directory with this structure (where path is place where you placed non.jar):
     - path/
       - non.jar
@@ -27,8 +27,7 @@ After successfully making above steps, your directory structure should now look 
   - path/
     - .non/
     - project/
-      - main.js
-      - main.lua
+      - main.coffee
       - non.cfg
     - non.jar
 
@@ -43,8 +42,7 @@ All configuration settings (and a lot more!) are stored in non.cfg. So now, open
 {
     "name": "Hello World",
     "package": "non.examples.helloworld",
-    "version": "1.0.0",
-    "language": "javascript",
+    "version": "1.0.0"
     
     "plugins":[
         "graphics"
@@ -57,7 +55,6 @@ And now, let's explain them:
   * **name**: This is your project's name, used for creating executables, displayed in desktop window title and in iOS and Android launcher and during installation.
   * **package**: Project package used as unique identifier for your application.
   * **version**: Project version, used mainly internally.
-  * **language**: Scripting language, not language like English, German, Chinese or Slovak. Choose from languages supported (lua, javascript) or from extension languages if you installed any.
   * **plugins**: Array of plugins what you want to use in your project. For simple Hello World, only `graphics` are required.
   
 __note__ This is only very basic configuration file. non.cfg have also more advanced configuration features, but that is story for another tutorial.

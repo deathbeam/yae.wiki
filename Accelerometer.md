@@ -7,14 +7,8 @@ Acceleration is measured in meters per second per second (m/s²). If an axis is 
 ## Querying Current/Native Orientation ##
 If your game needs to know the current orientation of the device, the following method can be used:
 
-```javascript
-// JavaScript
-var orientation = input.accelerometer.getRotation();
-```
-
-```lua
--- Lua
-local orientation = input.accelerometer:getRotation()
+```coffeescript
+orientation = input.accelerometer.getRotation()
 ```
 
 This will return a value of 0, 90, 180 or 270, giving you the angular difference between the current orientation and the native orientation.
@@ -23,18 +17,10 @@ This will return a value of 0, 90, 180 or 270, giving you the angular difference
 
 Accelerometer readings can be accessed via polling:
 
-```javascript
-// JavaScript
-var accelX = input.accelerometer.getX();
-var accelY = input.accelerometer.getY();
-var accelZ = input.accelerometer.getZ();
-```
-
-```lua
--- Lua
-local accelX = input.accelerometer:getX()
-local accelY = input.accelerometer:getY()
-local accelZ = input.accelerometer:getZ()
+```coffeescript
+accelX = input.accelerometer.getX()
+accelY = input.accelerometer.getY()
+accelZ = input.accelerometer.getZ()
 ```
 
 Platforms or devices that don't have accelerometer support will return zero.

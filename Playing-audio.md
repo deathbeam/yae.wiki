@@ -11,28 +11,16 @@ iOS currently does not support OGG files.
 
 Sound effects are represented by the Sound interface. Loading a sound effect works as follows:
 
-```javascript
-// JavaScript
-var sound = audio.sound("data/mysound.mp3");
-```
-
-```lua
--- Lua
-local sound = audio:sound("data/mysound.mp3")
+```coffeescript
+sound = audio.sound 'data/mysound.mp3'
 ```
 
 This loads an audio file called `"mysound.mp3"` from the internal directory `data`.
 
 Once we have the sound loaded we can play it back:
 
-```javascript
-// JavaScript
-sound.play(1.0)
-```
-
-```lua
--- Lua
-sound:play(1.0)
+```coffeescript
+sound.play 1.0
 ```
 
 This will playback the sound effect once, at full volume. The play method on a single `Sound` instance can be called many times in a row, e.g. for a sequence of shots in a game, and will be overlaid accordingly.
@@ -41,38 +29,20 @@ More fine-grained control is available. Every call to `play` returns an id which
 
 ```javascript
 // JavaScript
-var id = sound.play(1.0);   // play new sound and keep handle for further manipulation
-sound.stop(id);             // stops the sound instance immediately
-sound.setPitch(id, 2);      // increases the pitch to 2x the original pitch
+id = sound.play 1.0       # play new sound and keep handle for further manipulation
+sound.stop id             # stops the sound instance immediately
+sound.setPitch id, 2      # increases the pitch to 2x the original pitch
 
-id = sound.play(1.0);       // plays the sound a second time, this is treated as a different instance
-sound.setPan(id, -1, 1);    // sets the pan of the sound to the left side at full volume
-sound.setLooping(id, true); // keeps the sound looping
-sound.stop(id);             // stops the looping sound 
-```
-
-```lua
--- Lua
-local id = sound:play(1.0)  -- play new sound and keep handle for further manipulation
-sound:stop(id)              -- stops the sound instance immediately
-sound:setPitch(id, 2)       -- increases the pitch to 2x the original pitch
-
-id = sound:play(1.0)        -- plays the sound a second time, this is treated as a different instance
-sound:setPan(id, -1, 1)     -- sets the pan of the sound to the left side at full volume
-sound:setLooping(id, true)  -- keeps the sound looping
-sound:stop(id)              -- stops the looping sound 
+id = sound.play 1.0       # plays the sound a second time, this is treated as a different instance
+sound.setPan id, -1, 1    # sets the pan of the sound to the left side at full volume
+sound.setLooping id, true # keeps the sound looping
+sound.stop id             # stops the looping sound 
 ```
 
 Once you no longer need a Sound, make sure you dispose of it:
 
-```javascript
-// JavaScript
-sound.dispose();
-```
-
-```lua
--- Lua
-sound:dispose()
+```coffeescript
+sound.dispose()
 ```
 
 Accessing the sound after you disposed of it will result in undefined errors.
@@ -83,54 +53,29 @@ For any sound that's longer than a few seconds it is preferable to stream it fro
 
 To load a Music instance we can do the following:
 
-```javascript
-// JavaScript
-var music = audio.music("data/mymusic.mp3");
-```
-
-```lua
--- Lua
-local music = audio:music("data/mymusic.mp3")
+```coffeescript
+music = audio.music 'data/mymusic.mp3'
 ```
 
 This loads an MP3 file called `"mymusic.mp3"` from the internal directory `data`.
 
 Playing back the music instance works as follows:
 
-```javascript
-// JavaScript
-music.play();
-```
-
-```lua
--- Lua
-music:play()
+```coffeescript
+music.play()
 ```
 
 Of course you can set various playback attributes of the `Music` instance:
 
-```javascript
-// JavaScript
-music.setVolume(0.5);               // sets the volume to half the maximum volume
-music.setLooping(true);             // will repeat playback until music.stop() is called
-music.stop();                       // stops the playback
-music.pause();                      // pauses the playback
-music.play();                       // resumes the playback
-var isPlaying = music.isPlaying();  // obvious :)
-var isLooping = music.isLooping();  // obvious as well :)
-var position = music.getPosition(); // returns the playback position in seconds
-```
-
-```lua
--- Lua
-music:setVolume(0.5)                 -- sets the volume to half the maximum volume
-music:setLooping(true)               -- will repeat playback until music.stop() is called
-music:stop()                         -- stops the playback
-music:pause()                        -- pauses the playback
-music:play()                         -- resumes the playback
-local isPlaying = music:isPlaying()  -- obvious :)
-local isLooping = music:isLooping()  -- obvious as well :)
-local position = music:getPosition() -- returns the playback position in seconds
+```coffeescript
+music.setVolume 0.5            # sets the volume to half the maximum volume
+music.setLooping true          # will repeat playback until music.stop() is called
+music.stop()                   # stops the playback
+music.pause()                  # pauses the playback
+music.play()                   # resumes the playback
+isPlaying = music.isPlaying()  # obvious :)
+isLooping = music.isLooping()  # obvious as well :)
+position = music.getPosition() # returns the playback position in seconds
 ```
 
 
@@ -138,12 +83,6 @@ local position = music:getPosition() -- returns the playback position in seconds
 
 A `Music` instance needs to be disposed if it is no longer needed, to free up resources.
 
-```javascript
-// JavaScript
-music.dispose();
+```coffeescript
+music.dispose()
 ```
-
-```lua
--- Lua
-music:dispose()
-``
