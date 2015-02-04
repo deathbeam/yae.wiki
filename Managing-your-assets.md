@@ -31,8 +31,7 @@ These calls will enqueue those assets for loading. The assets will be loaded in 
 ## Getting Assets ##
 That's again easy:
 
-```javascript
-// JavaScript
+```coffeescript
 image = graphics.image 'data/myimage.png'
 font = graphics.font 'data/myfont.fnt'
 music = audio.music 'data/mymusic.ogg'
