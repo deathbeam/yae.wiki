@@ -22,7 +22,7 @@ Non is using a lot of third party to provide its functionality:
 
 <tr>
 <td><a href="http://libgdx.badlogicgames.com/"><img style="max-width:200px" src="http://libgdx.badlogicgames.com/img/logo.png"/></a></td>
-<td><a href="http://www.luaj.org/"><img style="max-width:200px" src="https://bitbucket-assetroot.s3.amazonaws.com/c/photos/2014/Apr/08/luaj-logo-4092842714-3_avatar.png"/></a></td>
+<td><a href="http://coffeescript.org/"><img style="max-width:200px" src="http://coffeescript.org/documentation/images/logo.png"/></a></td>
 </tr>
 
 <tr>
