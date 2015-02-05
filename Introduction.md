@@ -36,7 +36,7 @@ Non is using a lot of third party to provide its functionality:
 </tr>
 
 <tr>
-<td><a href="http://weblookandfeel.com/"><img style="max-width:200px" src=https://raw.githubusercontent.com/mgarin/weblaf/master/modules/demo/src/com/alee/examples/icons/text.png"/></a></td>
+<td><a href="http://weblookandfeel.com/"><img style="max-width:200px" src="https://raw.githubusercontent.com/mgarin/weblaf/master/modules/demo/src/com/alee/examples/icons/text.png"/></a></td>
 <td></td>
 </tr>
 </table>
