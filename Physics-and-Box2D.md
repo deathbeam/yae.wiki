@@ -60,7 +60,7 @@ non.draw = function() {
 To update our simulation we need to tell our world to step. Stepping basically updates the world objects through time. In a perfect world everyone's frame rate is the same:
 
 ```javascript
-physics.setStep(1/60f);
+physics.setStep(1/60.0);
 ```
 
 ### Simulation speed ###
