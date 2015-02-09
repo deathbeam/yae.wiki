@@ -20,9 +20,8 @@ For more documentation related to Box2D, please visit [box2d.org](http://box2d.o
     * [Debug Renderer](#debug-renderer)
     * [Stepping the simulation](#stepping-the-simulation)
   * [Definitions](#definitions)
-    * [bodyDef](#bodydef)
-    * [fixtureDef](#fixturedef)
-    * [jointDef](#jointdef)
+    * [Body definitions](#body-definitions)
+    * [Fixture definitions](#fixture-definitions)
   * [Objects/Bodies](#objectsbodies)
     * [Dynamic Bodies](#dynamic-bodies)
     * [Static Bodies](#static-bodies)
@@ -46,10 +45,6 @@ The first thing we need to set up is a 2D vector containing the gravity: `0` to 
 The next thing we are going to do is setup our debug renderer. You generally will not use this in a released version of your game, but for testing purposes we will set it up now like so:
 
 ```javascript
-non.ready = function() {
-    physics.setDebug(true);
-};
-
 non.draw = function() {
     physics.draw(graphics); // We need to pass here graphics module what we loaded before
 };
@@ -75,13 +70,13 @@ physics.setSpeed(3);
 
 Definitions are a collection of various physics-related settings.
 
-### bodyDef ###
+### Body definitions ###
 | Variable | Default value | Description |
 | -------- | ------------- | ----------- |
 | `type` | static | Body type. Can be static, dynamic or kinematic. |
-| `position` | vector(0,0) | Body position. |
+| `position` | [0,0] | Body position. |
 | `angle` | 0 | The world angle of the body in radians. |
-| `linearVelocity` | vector(0,0) | The linear velocity of the body's origin in world co-ordinates. |
+| `linearVelocity` | [0,0] | The linear velocity of the body's origin in world co-ordinates. |
 | `angularVelocity` | 0 | The angular velocity of the body. |
 | `linearDamping` | 0 | Linear damping is use to reduce the linear velocity. The damping parameter can be larger than 1.0f but the damping effect becomes sensitive to the time step when the damping parameter is large. |
 | `angularDamping` | 0 | Angular damping is use to reduce the angular velocity. The damping parameter can be larger than 1.0f but the damping effect becomes sensitive to the time step when the damping parameter is large. |
@@ -90,7 +85,7 @@ Definitions are a collection of various physics-related settings.
 | `active` | true | Does this body start out active? |
 | `gravityScale` | 1 | Scale the gravity applied to this body. |
 
-### fixtureDef ###
+### Fixture definitions ###
 
 | Variable | Default value | Description |
 | -------- | ------------- | ----------- |
@@ -101,21 +96,16 @@ Definitions are a collection of various physics-related settings.
 | `isSensor` | false | A sensor shape collects contact information but never generates a collision response. |
 | `filter` | no filtering | Contact filtering data. |
 
-### jointDef ###
-
-| Variable | Default value | Description |
-| -------- | ------------- | ----------- |
-| `type` | unknown | Joint type. Can be: revolute, prismatic, distance, pulley, mouse, gear, wheel, weld, friction, rope or motor. |
-| `bodyA` | null | First body to use |
-| `bodyB` | null | Second body to use |
-
 Creating and using definitions is simple:
 
 ```javascript
-var bodyDef = physics.bodyDef();
-bodyDef.type = 'dynamic';
-bodyDef.position = math.vector(10, 10);
-bodyDef.gravityScale = 3;
+var def = {
+    type: 'dynamic',
+    position: [10, 10],
+    gravityScale: 3
+}
+
+var body = physics.body(def);
 ```
 
 ## Objects/Bodies ##
@@ -129,19 +119,17 @@ Bodies come in three different types: dynamic, kinematic and static. Each type i
 Dynamic bodies are objects which move around and are affected by forces and other dynamic, kinematic and static objects. Dynamic bodies are suitable for any object which needs to move and be affected by forces. So now we will create dynamic body from circle shape on position x:20, y:30 and with radius 40:
 
 ```javascript
-var bdef = physics.bodyDef();
-bdef.type = 'dynamic';
-bdef.position = math.vector(100, 300);
+var body = physics.body({
+    type: 'dynamic',
+    position: [100, 300]
+});
 
-var body = physics.body(bdef);
-
-var fdef = physics.fixtureDef();;
-fdef.shape = math.circle(0, 0, 6)
-fdef.density = 0.5;
-fdef.friction = 0.4;
-fdef.restitution = 0.6;
-
-var fixture = physics.fixture(body, fdef);
+var fixture = physics.fixture(body, {
+    shape: math.circle(0, 0, 6),
+    density: 0.5,
+    friction: 0.4,
+    restitution: 0.6
+});
 ```
 
 Now we have created a ball like object and added it to our world. If you run the game now you should see a ball fall down the screen. This is still fairly boring though, as it has nothing to interact with. So let's create a floor for our ball to bounce on.
@@ -153,15 +141,13 @@ Static bodies are objects which do not move and are not affected by forces. Dyna
 Let's go ahead and create our floor as a static body. This is much like creating our dynamic body earlier.
 
 ```javascript
-var bdef = physics.bodyDef();
-bdef.position = math.vector(0, non.getHeight() - 10);
+var body = physics.body({
+    position: [0, non.getHeight() - 10]
+});
 
-var body = physics.body(bdef);
-
-var fdef = physics.fixtureDef();
-fdef.shape = math.rectangle(0, 0, non.getWidth(), 20);
-
-var fixture = physics.fixture(body, fdef);
+var fixture = physics.fixture(body, {
+    shape: math.rectangle(0, 0, non.getWidth(), 20)
+});
 ```
 
 Now if you run the game you should see a ball fall and then bounce on our newly created ground. Play around with some of the different values for the ball like density and restitution and see what happens.

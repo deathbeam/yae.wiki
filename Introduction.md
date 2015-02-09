@@ -14,6 +14,7 @@ Non is something between engine and framework, as it looks like library but Non 
   * Keyboard, touch, accelerometer and mouse support
   * Fast and stable **networking** engine
   * Physics and lights engine based on Box2D
+  * Super simple immediate GUI system
   * **Extensibility** (advanced module system)
 
 ## Thank you everyone ##

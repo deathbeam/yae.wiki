@@ -32,3 +32,9 @@ and to hide it again:
 ```javascript
 keyboard.hide();
 ```
+
+or you can use setVisible method:
+
+```javascript
+keyboard.setVisible(true);
+```

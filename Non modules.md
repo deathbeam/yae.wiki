@@ -20,3 +20,4 @@ Here is list of all available modules in Non:
   * `non.keyboard` |  [[Keyboard]]
   * `non.mouse`
   * `non.touch` | [[Mouse and Touch]]
+  * `non.gui` | [[User interface]]

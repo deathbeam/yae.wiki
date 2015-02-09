@@ -11,7 +11,7 @@ Using `graphics` for drawing in an application looks like this:
 non.draw = function() {
     // We need to clear the screen before each call.
     // Here we decided to clear the screen with black color.
-    graphics.clear 'black' 
+    graphics.clear('black');
     // Drawing goes here
 }
 ```
@@ -23,39 +23,39 @@ The `image` method decodes an image file and loads it into GPU memory. The image
 ```javascript
 var image = graphics.image('image.png');
 ...
-graphics.draw(image, 10, 10);
+graphics.draw({ image: image, position: [ 10, 10 ] });
 ```
 
-Here an image is created and passed to a `graphics` to be drawn. The image will be drawn in a rectangle positioned at 10,10 with a width and height equal to the size of the image. `graphics` has many methods for drawing an image:
+Here an image is created and passed to a `graphics` to be drawn. The image will be drawn in a rectangle positioned at 10,10 with a width and height equal to the size of the image. `draw(object)` has many methods for drawing an image:
 
 | *Method signature* | *Description* |
 | :------------------ | :-------------: |
-| `draw(image, x, y)` | Draws the image on specified position. |
-| `draw(image, x, y, rotation)` | Draws rotated image. |
-| `draw(image, x, y, rotation, scaleX, scaleY)` | Draws rotated and scaled image. |
-| `draw(image, x, y, rotation, scaleX, scaleY, originX, originY)` | Draws the image, rotated and scaled around an origin. |
-| `drawq(image, quad, x, y)` | Draws portion of the image on specified position. |
-| `drawq(image, quad, x, y, rotation)` | Draws rotated portion of the image. |
-| `drawq(image, quad, x, y, rotation, scaleX, scaleY)` | Draws rotated and scaled portion of the image. |
-| `drawq(image, quad, x, y, rotation, scaleX, scaleY, originX, originY)` | Draws portion of thethe image, rotated and scaled around an origin. |
+| `image` | Image to be drawn |
+| `size[width, height]` | Scales to image to specified width and height  |
+| `position[x, y]` | The position of image |
+| `origin[x, y]` | Around what point will be image rotated and scaled |
+| `scale[x, y]` | The scale of image |
+| `source[x, y, width, height]` | Portion of the image |
+| `rotation` | Rotation (in degrees) of image |
+
 
 ## Text ##
 
 Drawing text is super simple and looks like this:
 
 ```javascript
-graphics.print('Hi!', 10, 10);
+graphics.print({ text: 'Hi!', position: [ 10, 10 ] });
 ```
 
-Here a text is loaded and passed to a `graphics` to be printed. The text will be drawn in a rectangle positioned at 10,10. `graphics` has many methods for printing a text:
+Here a text is loaded and passed to a `graphics` to be printed. The text will be drawn in a rectangle positioned at 10,10. `print(object)` has many methods for printing a text:
 
 | *Method signature* | *Description* |
 | :------------------ | :-------------: |
-| `print(text, x, y)` | Prints the text on specified position with default scale |
-| `print(text, x, y, scale)` | Prints the text on specified position with specified scale. |
-| `print(text, x, y, scalex, scaley)` | Prints the text on specified position with specified scale on both x and y axis. |
-| `printf(text, x, y, limit)` | Prints formated text on specified position wrapped after specified lenght. |
-| `printf(text, x, y, limit, align)` | Prints formated text as above but with specified align("left", "right", "center"). |
+| `text` | Text to be printed |
+| `align` | How text will be aligned after wrapping it to multiple lines (can be "left", "center" or "right" |
+| `wrap` | After how pixels will be text automatically wrapped to next line |
+| `position[x, y]` | The position of text |
+| `scale[x, y]` | The scale of text |
 
 ## Tinting ##
 

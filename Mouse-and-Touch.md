@@ -76,3 +76,9 @@ and to show it again:
 ```javascript
 mouse.show();
 ```
+
+or you can use setVisible method:
+
+```javascript
+mouse.setVisible(true);
+```
