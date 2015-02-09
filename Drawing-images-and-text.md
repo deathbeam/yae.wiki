@@ -65,8 +65,8 @@ When a texture or text is drawn, it can be tinted a color (in this example we wi
 var image = graphics.image('image.png');
 ...
 graphics.tint(1, 0, 0, 1);
-graphics.print('Hi!', 10, 10);
-graphics.draw(image, 10, 20);
+graphics.print({ text: 'Hi!', position: [10, 10] });
+graphics.draw({ image: image, position: [10, 20] });
 ```
 
 This shows how to draw an image or a text with a tint color. The color values here are described using RGBA values between 1 and 0. Alpha is ignored if blending is disabled.
