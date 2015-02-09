@@ -7,13 +7,14 @@ Non is something between engine and framework, as it looks like library but Non 
 ## Features ##
 
   * **Cross-platform** (Windows, Linux, Mac, Android, IOS)
-  * **CoffeeScript** language support
+  * **JavaScript** language support
+  * Support for JavaScript classes
   * Rendering engine with support for blending, matrices, shaders, image batching, text rendering...
   * Audio engine with support for most music and sound formats
   * Keyboard, touch, accelerometer and mouse support
   * Fast and stable **networking** engine
   * Physics and lights engine based on Box2D
-  * **Extensibility** (plugins and custom scripting languages)
+  * **Extensibility** (advanced module system)
 
 ## Thank you everyone ##
 Non is using a lot of third party to provide its functionality:
@@ -22,7 +23,7 @@ Non is using a lot of third party to provide its functionality:
 
 <tr>
 <td><a href="http://libgdx.badlogicgames.com/"><img style="max-width:200px" src="http://libgdx.badlogicgames.com/img/logo.png"/></a></td>
-<td><a href="http://coffeescript.org/"><img style="max-width:200px" src="http://coffeescript.org/documentation/images/logo.png"/></a></td>
+<td><a href="http://www.luaj.org/"><img style="max-width:200px" src="https://bitbucket-assetroot.s3.amazonaws.com/c/photos/2014/Apr/08/luaj-logo-4092842714-3_avatar.png"/></a></td>
 </tr>
 
 <tr>
@@ -35,8 +36,4 @@ Non is using a lot of third party to provide its functionality:
 <td><a href="https://github.com/EsotericSoftware/kryonet/"><img style="max-width:200px" src="https://raw.github.com/wiki/EsotericSoftware/kryonet/images/logo.jpg"/></a></td>
 </tr>
 
-<tr>
-<td><a href="http://weblookandfeel.com/"><img style="max-width:200px" src="https://raw.githubusercontent.com/mgarin/weblaf/master/modules/demo/src/com/alee/examples/icons/text.png"/></a></td>
-<td></td>
-</tr>
 </table>

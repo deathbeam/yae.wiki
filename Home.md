@@ -5,8 +5,9 @@
    * [[Running and packaging a project]]
    * [[Main script]]
    * [[Changing icons and loading]]
-   * [[Working with multiple script files]]
  * [[Managing your assets]]
+ * [[Working with multiple script files]]
+ * [[Non modules]]
  * [[Drawing images and text]]
  * [[Playing audio]]
  * [[Physics and Box2D]]
@@ -16,6 +17,5 @@
     * [[Accelerometer]]
     * [[Keyboard]]
     * [[Mouse and Touch]]
- * Plugins
-   * [[Creating a plugin]]
  * [[Logging]]
+ * [[Math and geometry]]

@@ -1,4 +1,9 @@
-**IMPORTANT** To use keyboard in your game, you must include `input` plugin into `non.cfg`.
+## Keyboard module ##
+To load keyboard module, we need to add this to top of main script:
+
+```javascript
+var keyboard = require('non.keyboard');
+```
 
 Keyboards signal user input by generating events for pressing and releasing a key. Each event carries with it a key-code that identifies the key that was pressed/released. These key-codes differ from platform to platform. Non tries to hide this fact by providing its own key-code table. You can query which keys are currently being pressed via Polling.
 
@@ -8,8 +13,8 @@ Key-codes alone do not give us information about which character the user actual
 
 Polling for input from a Keyboard is done with just one simple line of code, like below.
 
-```coffeescript
-isAPressed = input.keyboard.isDown 'A'
+```javascript
+var isAPressed = keyboard.isDown('A');
 ```
 
 ### Showing/hiding keyboard ###
@@ -18,12 +23,12 @@ To show or hide on screen keyboard (Android and iOS only), you can do following
 
 To show keyboard:
 
-```coffeescript
-input.keyboard.show()
+```javascript
+keyboard.show();
 ```
 
 and to hide it again:
 
-```coffeescript
-input.keyboard.hide()
+```javascript
+keyboard.hide();
 ```

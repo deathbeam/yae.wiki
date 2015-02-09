@@ -1,16 +1,16 @@
-The `non` plugin provides simple logging facilities that give granular control.
+The `non` object provides simple logging facilities that give granular control.
 
 A message can be a normal info message, an error message with an optional exception or a debug message:
 
-```coffeescript
-non.log 'MyTag', 'my informative message'
-non.error 'MyTag', 'my error message'
-non.debug 'MyTag', 'my debug message'
+```javascript
+non.log('MyTag', 'my informative message');
+non.error('MyTag', 'my error message');
+non.debug('MyTag', 'my debug message');
 ```
 
 Depending on the platform, the messages are logged to the console (desktop) or LogCat (Android).
 
-Logging can be limited to a specific logging level set in `non.cfg`:
+Logging can be limited to a specific logging level set in `config.json`:
 
 ```json
 {

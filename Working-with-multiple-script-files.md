@@ -5,20 +5,20 @@ Core of modules system is `require` method.
 
 In this example we will create these two files:
 
-*main.coffee*
-```coffeescript
-caveman = require 'caveman'
+*main.js*
+```javascript
+var caveman = require('caveman');
 
-non.ready = ->
-    caveman.say 'Chupakabra'
-    return
+non.ready = function() {
+    caveman.say('Chupakabra');
+}
 ```
 
-*caveman.coffee*
-```coffeescript
-@say = (message) ->
-    non.log 'Caveman says', message
-    return
+*caveman.js*
+```javascript
+this.say = function(message) {
+    non.log('Caveman says', message);
+}
 ```
 
 Your directory structure should now look like this:
@@ -26,20 +26,15 @@ Your directory structure should now look like this:
 - path/
     - .non/
     - project/
-      - main.coffee
-      - caveman.coffee
-      - non.cfg
+      - main.js
+      - caveman.js
+      - config.json
     - non.jar
 
-To use caveman from subfolder (f.e `modules`), we will alter our *main.coffee* script to this:
+To use caveman from subfolder (f.e `modules`), we will alter our *main.js* first line to this:
 
-*main.coffee*
-```coffeescript
-caveman = require 'modules.caveman'
-
-non.ready = ->
-    caveman.say 'Chupakabra'
-    return
+```javascript
+var caveman = require('modules.caveman');
 ```
 
 And we will move *caveman.coffee* to modules subfolder. Now our directory structure should look like this:
@@ -48,7 +43,7 @@ And we will move *caveman.coffee* to modules subfolder. Now our directory struct
     - .non/
     - project/
       - modules/
-        - caveman.coffee
-      - main.coffee
-      - non.cfg
+        - caveman.js
+      - main.js
+      - config.json
     - non.jar

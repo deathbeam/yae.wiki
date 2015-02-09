@@ -9,10 +9,10 @@ If your game is very simple, and loading resources doesn't take a lot of time yo
 ## Event for preloading ##
 This part is rather simple:
 
-```coffeescript
-non.load = (assets) ->
-    # Load assets here!
-    return
+```javascript
+non.load = function(assets) {
+    // Load assets here!
+};
 ```
 
 ## Loading Assets ##
@@ -20,10 +20,11 @@ To load assets, the loader needs to know how to load a specific type of asset. T
 
 Loading a specific asset is simple:
 
-```coffeescript
-assets.load 'data/myimage.png', graphics.imageLoader
-assets.load 'data/myfont.fnt', graphics.fontLoader
-assets.load 'data/mymusic.ogg', audio.musicLoader
+```javascript
+assets.load('data/myimage.png', graphics.imageLoader);
+assets.load('data/myfont.fnt', graphics.fontLoader);
+assets.load('data/mymusic.ogg', audio.musicLoader);
+assets.load('data/mysound.ogg', audio.soundLoader);
 ```
 
 These calls will enqueue those assets for loading. The assets will be loaded in the order we called the load() method for them.
@@ -31,8 +32,9 @@ These calls will enqueue those assets for loading. The assets will be loaded in 
 ## Getting Assets ##
 That's again easy:
 
-```coffeescript
-image = graphics.image 'data/myimage.png'
-font = graphics.font 'data/myfont.fnt'
-music = audio.music 'data/mymusic.ogg'
+```javascript
+var image = graphics.image('data/myimage.png');
+var font = graphics.font('data/myfont.fnt');
+var music = audio.music('data/mymusic.ogg');
+var sound = audio.sound('data/mysound.ogg');
 ```

@@ -1,4 +1,9 @@
-**IMPORTANT** To use audio in your game, you must include `audio` plugin into `non.cfg`.
+## Audio module ##
+To load audio module, we need to add this to top of main script:
+
+```javascript
+var audio = require('non.audio');
+```
 
 ## Sound effects ##
 
@@ -11,16 +16,16 @@ iOS currently does not support OGG files.
 
 Sound effects are represented by the Sound interface. Loading a sound effect works as follows:
 
-```coffeescript
-sound = audio.sound 'data/mysound.mp3'
+```javascript
+var sound = audio.sound('data/mysound.mp3');
 ```
 
-This loads an audio file called `"mysound.mp3"` from the internal directory `data`.
+This loads an audio file called `mysound.mp3` from the internal directory `data`.
 
 Once we have the sound loaded we can play it back:
 
-```coffeescript
-sound.play 1.0
+```javascript
+sound.play(1.0);
 ```
 
 This will playback the sound effect once, at full volume. The play method on a single `Sound` instance can be called many times in a row, e.g. for a sequence of shots in a game, and will be overlaid accordingly.
@@ -28,21 +33,20 @@ This will playback the sound effect once, at full volume. The play method on a s
 More fine-grained control is available. Every call to `play` returns an id which identifies that sound instance. Using this handle we can modify that specific playback instance:
 
 ```javascript
-// JavaScript
-id = sound.play 1.0       # play new sound and keep handle for further manipulation
-sound.stop id             # stops the sound instance immediately
-sound.setPitch id, 2      # increases the pitch to 2x the original pitch
+var id = sound.play(1.0);   // play new sound and keep handle for further manipulation
+sound.stop(id);             // stops the sound instance immediately
+sound.setPitch(id, 2);      // increases the pitch to 2x the original pitch
 
-id = sound.play 1.0       # plays the sound a second time, this is treated as a different instance
-sound.setPan id, -1, 1    # sets the pan of the sound to the left side at full volume
-sound.setLooping id, true # keeps the sound looping
-sound.stop id             # stops the looping sound 
+id = sound.play(1.0);       // plays the sound a second time, this is treated as a different instance
+sound.setPan(id, -1, 1);    // sets the pan of the sound to the left side at full volume
+sound.setLooping(id, true); // keeps the sound looping
+sound.stop(id);             // stops the looping sound 
 ```
 
 Once you no longer need a Sound, make sure you dispose of it:
 
-```coffeescript
-sound.dispose()
+```javascript
+sound.dispose();
 ```
 
 Accessing the sound after you disposed of it will result in undefined errors.
@@ -53,29 +57,29 @@ For any sound that's longer than a few seconds it is preferable to stream it fro
 
 To load a Music instance we can do the following:
 
-```coffeescript
-music = audio.music 'data/mymusic.mp3'
+```javascript
+var music = audio.music('data/mymusic.mp3');
 ```
 
 This loads an MP3 file called `"mymusic.mp3"` from the internal directory `data`.
 
 Playing back the music instance works as follows:
 
-```coffeescript
-music.play()
+```javascript
+music.play();
 ```
 
 Of course you can set various playback attributes of the `Music` instance:
 
-```coffeescript
-music.setVolume 0.5            # sets the volume to half the maximum volume
-music.setLooping true          # will repeat playback until music.stop() is called
-music.stop()                   # stops the playback
-music.pause()                  # pauses the playback
-music.play()                   # resumes the playback
-isPlaying = music.isPlaying()  # obvious :)
-isLooping = music.isLooping()  # obvious as well :)
-position = music.getPosition() # returns the playback position in seconds
+```javascript
+music.setVolume(0.5);               // sets the volume to half the maximum volume
+music.setLooping(true);             // will repeat playback until music.stop() is called
+music.stop();                       // stops the playback
+music.pause();                      // pauses the playback
+music.play();                       // resumes the playback
+var isPlaying = music.isPlaying();  // obvious :)
+var isLooping = music.isLooping();  // obvious as well :)
+var position = music.getPosition(); // returns the playback position in seconds
 ```
 
 
@@ -83,6 +87,6 @@ position = music.getPosition() # returns the playback position in seconds
 
 A `Music` instance needs to be disposed if it is no longer needed, to free up resources.
 
-```coffeescript
-music.dispose()
+```javascript
+music.dispose();
 ```

@@ -1,4 +1,9 @@
-**IMPORTANT** To use physics in your game, you must include `physics` plugin into `non.cfg`.
+## Physics module ##
+To load physics module, we need to add this to top of main script:
+
+```javascript
+var physics = require('non.physics');
+```
 
 Physics in Non are small modification of Box2D.
 
@@ -30,8 +35,8 @@ For more documentation related to Box2D, please visit [box2d.org](http://box2d.o
 
 ### Gravity ###
 
-```coffeescript
-physics.setGravity 0, -10
+```javascript
+physics.setGravity(0, -10);
 ```
 
 The first thing we need to set up is a 2D vector containing the gravity: `0` to indicate no gravity in the horizontal direction, and -10 is a downwards force like in real life (assuming your y axis points upwards). These values can be anything you like, but remember to stick to a constant scale. In Box2D 1 unit = 1 metre.
@@ -40,24 +45,30 @@ The first thing we need to set up is a 2D vector containing the gravity: `0` to 
 
 The next thing we are going to do is setup our debug renderer. You generally will not use this in a released version of your game, but for testing purposes we will set it up now like so:
 
-```coffeescript
-physics.setDebug true
-```´
+```javascript
+non.ready = function() {
+    physics.setDebug(true);
+};
+
+non.draw = function() {
+    physics.draw(graphics); // We need to pass here graphics module what we loaded before
+};
+```
 
 ### Stepping the simulation ###
 
 To update our simulation we need to tell our world to step. Stepping basically updates the world objects through time. In a perfect world everyone's frame rate is the same:
 
-```coffeescript
-physics.setStep 1/60f
+```javascript
+physics.setStep(1/60f);
 ```
 
 ### Simulation speed ###
 
 Drinking a lot of Red Bull? Hyperactive? You can adjust simulation speed to fit your needs. Do not use this in release version. In below sample we will speed up our simulation 3 times
 
-```coffeescript
-physics.setSpeed 3
+```javascript
+physics.setSpeed(3);
 ```
 
 ## Definitions ##
@@ -68,9 +79,9 @@ Definitions are a collection of various physics-related settings.
 | Variable | Default value | Description |
 | -------- | ------------- | ----------- |
 | `type` | static | Body type. Can be static, dynamic or kinematic. |
-| `position` | vector2(0,0) | Body position. |
+| `position` | vector(0,0) | Body position. |
 | `angle` | 0 | The world angle of the body in radians. |
-| `linearVelocity` | vector2(0,0) | The linear velocity of the body's origin in world co-ordinates. |
+| `linearVelocity` | vector(0,0) | The linear velocity of the body's origin in world co-ordinates. |
 | `angularVelocity` | 0 | The angular velocity of the body. |
 | `linearDamping` | 0 | Linear damping is use to reduce the linear velocity. The damping parameter can be larger than 1.0f but the damping effect becomes sensitive to the time step when the damping parameter is large. |
 | `angularDamping` | 0 | Angular damping is use to reduce the angular velocity. The damping parameter can be larger than 1.0f but the damping effect becomes sensitive to the time step when the damping parameter is large. |
@@ -95,17 +106,16 @@ Definitions are a collection of various physics-related settings.
 | Variable | Default value | Description |
 | -------- | ------------- | ----------- |
 | `type` | unknown | Joint type. Can be: revolute, prismatic, distance, pulley, mouse, gear, wheel, weld, friction, rope or motor. |
-| `a` | null | First body to use |
-| `b` | null | Second body to use |
+| `bodyA` | null | First body to use |
+| `bodyB` | null | Second body to use |
 
 Creating and using definitions is simple:
 
 ```javascript
-// JavaScript
-bodyDef = physics.bodyDef()
-bodyDef.type = 'dynamic'
-bodyDef.position = math.vector(10, 10)
-bodyDef.gravityScale = 3
+var bodyDef = physics.bodyDef();
+bodyDef.type = 'dynamic';
+bodyDef.position = math.vector(10, 10);
+bodyDef.gravityScale = 3;
 ```
 
 ## Objects/Bodies ##
@@ -118,20 +128,20 @@ Bodies come in three different types: dynamic, kinematic and static. Each type i
 
 Dynamic bodies are objects which move around and are affected by forces and other dynamic, kinematic and static objects. Dynamic bodies are suitable for any object which needs to move and be affected by forces. So now we will create dynamic body from circle shape on position x:20, y:30 and with radius 40:
 
-```coffeescript
-bdef = physics.bodyDef()
-bdef.type = 'dynamic'
-bdef.position = math.vector(100, 300)
+```javascript
+var bdef = physics.bodyDef();
+bdef.type = 'dynamic';
+bdef.position = math.vector(100, 300);
 
-body = physics.body(bdef)
+var body = physics.body(bdef);
 
-fdef = physics.fixtureDef()
+var fdef = physics.fixtureDef();;
 fdef.shape = math.circle(0, 0, 6)
-fdef.density = 0.5
-fdef.friction = 0.4
-fdef.restitution = 0.6
+fdef.density = 0.5;
+fdef.friction = 0.4;
+fdef.restitution = 0.6;
 
-fixture = physics.fixture(body, def)
+var fixture = physics.fixture(body, fdef);
 ```
 
 Now we have created a ball like object and added it to our world. If you run the game now you should see a ball fall down the screen. This is still fairly boring though, as it has nothing to interact with. So let's create a floor for our ball to bounce on.
@@ -142,16 +152,16 @@ Static bodies are objects which do not move and are not affected by forces. Dyna
 
 Let's go ahead and create our floor as a static body. This is much like creating our dynamic body earlier.
 
-```coffeescript
-bdef = physics.bodyDef()
-bdef.position = math.vector(0, non.height() - 10)
+```javascript
+var bdef = physics.bodyDef();
+bdef.position = math.vector(0, non.getHeight() - 10);
 
-body = physics.body(bdef)
+var body = physics.body(bdef);
 
-fdef = physics.fixtureDef()
-fdef.shape = math.rectangle(0, 0, non.width(), 20)
+var fdef = physics.fixtureDef();
+fdef.shape = math.rectangle(0, 0, non.getWidth(), 20);
 
-fixture = physics.fixture(body, fdef)
+var fixture = physics.fixture(body, fdef);
 ```
 
 Now if you run the game you should see a ball fall and then bounce on our newly created ground. Play around with some of the different values for the ball like density and restitution and see what happens.
@@ -164,8 +174,8 @@ It is possible to set the position on a kinematic body directly, but it's usuall
 
 You can create a kinematic body in much the same way as the dynamic and static bodies above. Once created, you can control the velocity like this: (Move upwards at a rate of 1 meter per second)
 
-```coffeescript
-kinematicBody.setLinearVelocity 0.0, 1.0
+```javascript
+kinematicBody.setLinearVelocity(0.0, 1.0);
 ```
 
 ## Impulses/Forces ##
@@ -182,12 +192,12 @@ First you will need a Dynamic Body to apply forces/impulses to, see the [Dynamic
 
 Forces are applied in Newtons at a World Point. If the force is not applied to the center of mass, it will generate torque and affect the angular velocity.
 
-```coffeescript
-# Apply a force of 1 meter per second on the X-axis at pos.x/pos.y of the body slowly moving it right
-dynamicBody.applyForce 1.0, 0.0, pos.x, pos.y, true
+```javascript
+// Apply a force of 1 meter per second on the X-axis at pos.x/pos.y of the body slowly moving it right
+dynamicBody.applyForce(1.0, 0.0, pos.x, pos.y, true);
 
-# If we always want to apply force at the center of the body, use the following
-dynamicBody.applyForceToCenter 1.0, 0.0, true
+// If we always want to apply force at the center of the body, use the following
+dynamicBody.applyForceToCenter(1.0, 0.0, true);
 ```
 
 ### Applying Impulse ###
@@ -196,30 +206,31 @@ Impulses are just like Forces with the exception that they immediately modify th
 
 Immediately set the X-velocity to 1 meter per second causing the body to move right quickly:
 
-```coffeescript
-dynamicBody.applyLinearImpulse 1.0, 0, pos.x, pos.y, true
+```javascript
+dynamicBody.applyLinearImpulse(1.0, 0, pos.x, pos.y, true);
 ```
 
 Keep in mind applying forces or impulses will wake the body. Sometimes this behavior is undesired. For example, you may be applying a steady force and want to allow the body to sleep to improve performance. In this case you can set the wake boolean value to false.
 
-```coffeescript
-dynamicBody.applyLinearImpulse 0.8, 0, pos.x, pos.y, false
+```javascript
+dynamicBody.applyLinearImpulse(0.8, 0, pos.x, pos.y, false);
 ```
 
 ### Player Movement Example ###
 
 In this example, we will make a player run left or right and accelerate to a maximum velocity, just like Sonic the Hedgehog. For this example we have already created a Dynamic Body named 'player'. In addition we have defined a MAX_VELOCITY variable so our player won't accelerate beyond this value. Now it's just a matter of applying a linear impulse when a key is pressed.
 
-```coffeescript
-vel = player.body.getLinearVelocity()
-pos = player.body.getPosition()
+```javascript
+var vel = player.body.getLinearVelocity();
+var pos = player.body.getPosition();
 
-if input.keyboard.isDown('A') and vel.x > -MAX_VELOCITY		
-    player.body.applyLinearImpulse -0.8, 0, pos.x, pos.y, true
+if (keyboard.isDown('A') && vel.x > -MAX_VELOCITY) {	
+    player.body.applyLinearImpulse(-0.8, 0, pos.x, pos.y, true);
+}
 
-if input.keyboard.isDown('D') && vel.x < MAX_VELOCITY
-    player.body.applyLinearImpulse 0.8, 0, pos.x, pos.y, true
-```
+if (keyboard.isDown('D') && vel.x < MAX_VELOCITY) {
+    player.body.applyLinearImpulse(0.8, 0, pos.x, pos.y, true);
+}
 ```
 
 ## Sensors ##
@@ -229,8 +240,8 @@ For example, think of a drone that has some kind of circular distance of sight. 
 
 To configure a body to be a sensor, set the 'isSensor' flag to true. An example would be:
 
-```coffeescript
-fixtureDef.isSensor = true
+```javascript
+fixtureDef.isSensor = true;
 ```
 
 In order to listen to this sensor contact, we need to implement the contact listener events.
@@ -240,10 +251,12 @@ In order to listen to this sensor contact, we need to implement the contact list
 The Contact Listeners listen for collisions events on a specific fixture. The methods are passed a Contact object, which contain information about the two bodies involved.
 The beginContact method is called when the object overlap another. When the objects are no longer colliding, the endContact method is called.
 
-```coffeescript
-physics.beginContact = (contact) ->
-    return
+```javascript
+physics.beginContact = function(contact) {
 
-physics.endContact = (contact) ->
-    return
+};
+
+physics.endContact = function(contact) {
+
+};
 ```

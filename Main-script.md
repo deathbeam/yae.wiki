@@ -3,54 +3,54 @@ A non project has a well defined life-cycle, governing the states of an applicat
 ## Events and overloading ##
 An application developer hooks into these life-cycle events by overloading specific Non function in main script:
 
-```coffeescript
-non.load = (assets) ->
-    return
+```javascript
+non.load = function(assets) {
+};
 
-non.ready = ->
-    return
+non.ready = function() {
+};
 
-non.update = (deltaTime) ->
-    return
+non.update = function(deltaTime) {
+};
 
-non.draw = ->
-    return
+non.draw = function() {
+};
 
-non.resize = (width, height) ->
-    return
+non.resize = function(width, height) {
+};
 
-non.pause = ->
-    return
+non.pause = function() {
+};
 
-non.resume = ->
-    return
+non.resume = function() {
+};
 
-non.close = ->
-    return
+non.close = function() {
+};
 
-non.keydown = (key) ->
-    return
+non.keydown = function(key) {
+};
 
-non.keyup = (key) ->
-    return
+non.keyup = function(key) {
+};
 
-non.keytyped = (key) ->
-    return
+non.keytyped = function(key) {
+};
 
-non.touchdown = (position, pointer, button) ->
-    return
+non.touchdown = function(position, pointer, button) {
+};
 
-non.touchup = (position, pointer, button) ->
-    return
+non.touchup = function(position, pointer, button) {
+};
 
-non.touchdragged = (position, pointer) ->
-    return
+non.touchdragged = function(position, pointer) {
+};
 
-non.mousemoved = (position) ->
-    return
+non.mousemoved = function(position) {
+};
 
-non.scrolled = (amount) ->
-    return
+non.scrolled = function(amount) {
+};
 ```
 
 Once overloaded, the methods will be called as follows:

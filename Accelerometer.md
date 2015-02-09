@@ -1,4 +1,9 @@
-**IMPORTANT** To use accelerometer in your game, you must include `input` plugin into `non.cfg`.
+## Accelerometer module ##
+To load accelerometer module, we need to add this to top of main script:
+
+```javascript
+var accelerometer = require('non.accelerometer');
+```
 
 An accelerometer measures the acceleration of a device on three axes (at least on Android). From this acceleration one can derive the tilt or orientation of the device.
 
@@ -7,8 +12,8 @@ Acceleration is measured in meters per second per second (m/s²). If an axis is 
 ## Querying Current/Native Orientation ##
 If your game needs to know the current orientation of the device, the following method can be used:
 
-```coffeescript
-orientation = input.accelerometer.getRotation()
+```javascript
+var orientation = accelerometer.getRotation();
 ```
 
 This will return a value of 0, 90, 180 or 270, giving you the angular difference between the current orientation and the native orientation.
@@ -17,10 +22,10 @@ This will return a value of 0, 90, 180 or 270, giving you the angular difference
 
 Accelerometer readings can be accessed via polling:
 
-```coffeescript
-accelX = input.accelerometer.getX()
-accelY = input.accelerometer.getY()
-accelZ = input.accelerometer.getZ()
+```javascript
+var accelX = accelerometer.getX();
+var accelY = accelerometer.getY();
+var accelZ = accelerometer.getZ();
 ```
 
 Platforms or devices that don't have accelerometer support will return zero.

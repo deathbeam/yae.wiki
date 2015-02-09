@@ -27,8 +27,8 @@ After successfully making above steps, your directory structure should now look 
   - path/
     - .non/
     - project/
-      - main.coffee
-      - non.cfg
+      - main.js
+      - config.json
     - non.jar
 
 All your application's assets should be stored in the project folder.
@@ -36,17 +36,13 @@ __note__ .non/ is only temporary folder, don't worry about it or its contents.
 
 ## Configuration ##
 
-All configuration settings (and a lot more!) are stored in non.cfg. So now, open it with your favorite text editor (yes, Windows fans, it's Notepad time). Your non.cfg should look like this:
+All configuration settings (and a lot more!) are stored in `config.json`. So now, open it with your favorite text editor (I personally prefer Notepad++). Your `config.json` should look like this:
 
 ```json
 {
     "name": "Hello World",
     "package": "non.examples.helloworld",
     "version": "1.0.0"
-    
-    "plugins":[
-        "graphics"
-    ]
 }
 ```
 
@@ -55,7 +51,6 @@ And now, let's explain them:
   * **name**: This is your project's name, used for creating executables, displayed in desktop window title and in iOS and Android launcher and during installation.
   * **package**: Project package used as unique identifier for your application.
   * **version**: Project version, used mainly internally.
-  * **plugins**: Array of plugins what you want to use in your project. For simple Hello World, only `graphics` are required.
   
 __note__ This is only very basic configuration file. non.cfg have also more advanced configuration features, but that is story for another tutorial.
 
