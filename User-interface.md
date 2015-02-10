@@ -66,4 +66,4 @@ In typical GUI applications you create a bunch of widgets, they get displayed so
 
 This is ok for most applications, but not so convenient for games or other frame-by-frame realtime applications. 
 
-[[source]](http://sol.gfxile.net/imgui/)
+[source](http://sol.gfxile.net/imgui/)
