@@ -86,7 +86,7 @@ non.draw = function() {
 
 Easy right?
 
-Now we will create some text area.
+Now we will create some an text area.
 
 ### Text areas ###
 
