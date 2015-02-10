@@ -67,3 +67,50 @@ In typical GUI applications you create a bunch of widgets, they get displayed so
 This is ok for most applications, but not so convenient for games or other frame-by-frame realtime applications. 
 
 [ [ source ] ](http://sol.gfxile.net/imgui/)
+
+### Buttons ###
+
+We will first create simple button what will alter some boolean:
+
+```javascript
+var showArea = true;
+
+non.draw = function() {
+    graphics.clear('black');
+    
+    if (gui.button({ text: 'Press to show or hide text area', position: [100,100], size: [120, 45] })) {
+        showArea = !showArea;
+    }
+};
+```
+
+Easy right?
+
+Now we will create some text area.
+
+### Text areas ###
+
+To create simple text area, we will add this snippet under button if statement what we added in previous step:
+
+```javascript
+var showArea = true;
+var textOutput = 'Enter text here...';
+
+non.draw = function() {
+    graphics.clear('black');
+    
+    if (gui.button({ text: 'Press to show or hide text area', position: [100,100], size: [120, 45] })) {
+        showArea = !showArea;
+    }
+
+    if (showArea) {
+        textOutput = gui.text(textOutput, {
+            position: [100,150], 
+            size: [non.getWidth() - 200, non.getHeight() - 250],
+            onTouch: function() { keyboard.show(); }
+        });
+    }
+};
+```
+
+As you noticed, we also added global textOutput, what will store data passed from our text area. Also, we added onTouch listener to it, what will show on screen keyboard if we are on Android or iOS devices.
