@@ -1,25 +1,25 @@
-The `non` object provides simple logging facilities that give granular control.
+To use logging, we need to load App module:
+
+```ruby
+require 'non/app'
+```
+
+The `App` module provides simple logging facilities that give granular control.
 
 A message can be a normal info message, an error message with an optional exception or a debug message:
 
-```javascript
-non.log('MyTag', 'my informative message');
-non.error('MyTag', 'my error message');
-non.debug('MyTag', 'my debug message');
+```ruby
+App.log 'MyTag', 'my informative message'
+App.error 'MyTag', 'my error message'
+App.debug 'MyTag', 'my debug message'
 ```
 
 Depending on the platform, the messages are logged to the console (desktop) or LogCat (Android).
 
-Logging can be limited to a specific logging level set in `config.json`:
+Logging can be limited to a specific logging level set in `config.yml`:
 
-```json
-{
-    "name": "Hello World",
-    "package": "non.examples.helloworld",
-    "version": "1.0.0",
-    
-    "logging": "level"
-}
+```yaml
+  logging: "level"
 ```
 
 where `level` can be one of the following values:
