@@ -14,7 +14,7 @@ Here is list of all available modules in Non:
   * `non/audio` | [[Playing-audio]]
   * `non/graphics` | [[Drawing-images-and-text]]
   * `non/network` | [[Networking]]
-  * `non/shapes` | [[shapes]]
+  * `non/shapes` | [[Shapes]]
   * `non/physics` | [[Physics and Box2D]]
   * `non/lights` | [[Lights]]
   * `non/input` | [[Accelerometer]], [[Keyboard]], [[Mouse and Touch]]
