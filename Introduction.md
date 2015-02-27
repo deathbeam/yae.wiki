@@ -8,7 +8,6 @@ NÖN is something between engine and framework, as it looks like library but Non
 
   * **Cross-platform** (Windows, Linux, Mac, Android, iOS)
   * **Ruby** language support
-  * Support for JavaScript classes
   * Rendering engine with support for blending, matrices, shaders, image batching, text rendering...
   * Audio engine with support for most music and sound formats
   * Keyboard, touch, accelerometer and mouse support
