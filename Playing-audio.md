@@ -1,8 +1,8 @@
 ## Audio module ##
 To load audio module, we need to add this to top of main script:
 
-```javascript
-var audio = require('non.audio');
+```ruby
+require 'non/audio'
 ```
 
 ## Sound effects ##
@@ -12,81 +12,41 @@ Sound effects are small audio samples, usually no longer than a few seconds, tha
 Sound effects can be stored in various formats. Non supports MP3, OGG and WAV files.
 iOS currently does not support OGG files.
 
-***note:*** On Android, a Sound instance can not be over 1mb in size. If you have a bigger file, use Music
+***note:*** On Android, a Sound instance can not be over 1mb in size.
 
 Sound effects are represented by the Sound interface. Loading a sound effect works as follows:
 
-```javascript
-var sound = audio.sound('data/mysound.mp3');
+```sound
+@sound = Audio.load('data/mysound.mp3')
 ```
 
 This loads an audio file called `mysound.mp3` from the internal directory `data`.
 
 Once we have the sound loaded we can play it back:
 
-```javascript
-sound.play(1.0);
+```ruby
+sound.play(1.0)
 ```
 
 This will playback the sound effect once, at full volume. The play method on a single `Sound` instance can be called many times in a row, e.g. for a sequence of shots in a game, and will be overlaid accordingly.
 
 More fine-grained control is available. Every call to `play` returns an id which identifies that sound instance. Using this handle we can modify that specific playback instance:
 
-```javascript
-var id = sound.play(1.0);   // play new sound and keep handle for further manipulation
-sound.stop(id);             // stops the sound instance immediately
-sound.setPitch(id, 2);      // increases the pitch to 2x the original pitch
+```ruby
+id = sound.play(1.0)       # play new sound and keep handle for further manipulation
+sound.stop(id)             # stops the sound instance immediately
+sound.setPitch(id, 2)      # increases the pitch to 2x the original pitch
 
-id = sound.play(1.0);       // plays the sound a second time, this is treated as a different instance
-sound.setPan(id, -1, 1);    // sets the pan of the sound to the left side at full volume
-sound.setLooping(id, true); // keeps the sound looping
-sound.stop(id);             // stops the looping sound 
+id = sound.play(1.0)       # plays the sound a second time, this is treated as a different instance
+sound.setPan(id, -1, 1)    # sets the pan of the sound to the left side at full volume
+sound.setLooping(id, true) # keeps the sound looping
+sound.stop(id)             # stops the looping sound 
 ```
 
 Once you no longer need a Sound, make sure you dispose of it:
 
-```javascript
-sound.dispose();
+```ruby
+sound.dispose()
 ```
 
 Accessing the sound after you disposed of it will result in undefined errors.
-
-## Streaming music ##
-
-For any sound that's longer than a few seconds it is preferable to stream it from disk instead of fully loading it into RAM. Non provides a Music interface that lets you do that.
-
-To load a Music instance we can do the following:
-
-```javascript
-var music = audio.music('data/mymusic.mp3');
-```
-
-This loads an MP3 file called `"mymusic.mp3"` from the internal directory `data`.
-
-Playing back the music instance works as follows:
-
-```javascript
-music.play();
-```
-
-Of course you can set various playback attributes of the `Music` instance:
-
-```javascript
-music.setVolume(0.5);               // sets the volume to half the maximum volume
-music.setLooping(true);             // will repeat playback until music.stop() is called
-music.stop();                       // stops the playback
-music.pause();                      // pauses the playback
-music.play();                       // resumes the playback
-var isPlaying = music.isPlaying();  // obvious :)
-var isLooping = music.isLooping();  // obvious as well :)
-var position = music.getPosition(); // returns the playback position in seconds
-```
-
-
-`Music` instances are heavy, you should usually not have more than one or two at most loaded.
-
-A `Music` instance needs to be disposed if it is no longer needed, to free up resources.
-
-```javascript
-music.dispose();
-```
