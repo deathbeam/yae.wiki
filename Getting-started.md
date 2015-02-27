@@ -1,5 +1,7 @@
 ## Prerequisites ##
-To install NON via RubyGems, you will need 
+
+To install NÖN via RubyGems, you will need
+
 * [Ruby](https://www.ruby-lang.org/en/downloads/)
 
 To target **Windows, Linux, Mac OS X and Android** you will need:
@@ -15,7 +17,7 @@ To **additionally target iOS** you will also need:
 
 Follow these simple steps to setup your first no nonsense game:
 
-  * Install non cli via `gem install non` command
+  * Install NÖN CLI via `gem install non` command
   * From command line navigate to place where you want to have your project stored.
   * Run `non hello` command to generate Hello World project.
 
