@@ -1,8 +1,8 @@
 ## Keyboard module ##
 To load keyboard module, we need to add this to top of main script:
 
-```javascript
-var keyboard = require('non.keyboard');
+```ruby
+require 'non/input'
 ```
 
 Keyboards signal user input by generating events for pressing and releasing a key. Each event carries with it a key-code that identifies the key that was pressed/released. These key-codes differ from platform to platform. Non tries to hide this fact by providing its own key-code table. You can query which keys are currently being pressed via Polling.
@@ -13,8 +13,8 @@ Key-codes alone do not give us information about which character the user actual
 
 Polling for input from a Keyboard is done with just one simple line of code, like below.
 
-```javascript
-var isAPressed = keyboard.isDown('A');
+```ruby
+isAPressed = Keyboard.isDown('A')
 ```
 
 ### Showing/hiding keyboard ###
@@ -23,18 +23,18 @@ To show or hide on screen keyboard (Android and iOS only), you can do following
 
 To show keyboard:
 
-```javascript
-keyboard.show();
+```ruby
+Keyboard.show
 ```
 
 and to hide it again:
 
-```javascript
-keyboard.hide();
+```ruby
+Keyboard.hide
 ```
 
 or you can use setVisible method:
 
-```javascript
-keyboard.setVisible(true);
+```ruby
+Keyboard.setVisible(true)
 ```
