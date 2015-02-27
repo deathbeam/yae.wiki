@@ -63,7 +63,7 @@ Physics.setStep(1/60.0)
 Drinking a lot of Red Bull? Hyperactive? You can adjust simulation speed to fit your needs. Do not use this in release version. In below sample we will speed up our simulation 3 times
 
 ```ruby
-physics.setSpeed(3)
+Physics.setSpeed(3)
 ```
 
 ## Definitions ##
