@@ -53,5 +53,5 @@ This will create an IPA in the `dist/ios/` folder that you distribute to the App
 
 ## Common problems ##
 
-* Slow build for android - It is because we are using multi-dexing what is slow and Ruby backend (JRuby) contains a lot of code. We cannot do anything to fix it, so you must just wait few minutes and wait till it compiles.
-* AVG - When running `build desktop` antivirus will cause this to fail. Add an exception to your antivirus to allow access.
+* **Slow build for android** - It is because we are using multi-dexing what is slow and Ruby backend (JRuby) contains a lot of code. We cannot do anything to fix it, so you must just wait few minutes and wait till it compiles.
+* **AVG** - When running `build desktop` antivirus will cause this to fail. Add an exception to your antivirus to allow access.
