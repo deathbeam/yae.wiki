@@ -1,4 +1,6 @@
 ## Prerequisites ##
+To install NON via RubyGems, you will need 
+* [Ruby](https://www.ruby-lang.org/en/downloads/)
 
 To target **Windows, Linux, Mac OS X and Android** you will need:
 
@@ -13,12 +15,9 @@ To **additionally target iOS** you will also need:
 
 Follow these simple steps to setup your first no nonsense game:
 
-  * Download the non.jar from https://non-dev.github.io
-  * Place it somewhere into empty directory. You should now have directory with this structure (where path is place where you placed non.jar):
-    - path/
-      - non.jar
-  * From command line navigate to place where you extracted Non.
-  * Run `java -jar non.jar hello` command to generate Hello World project.
+  * Install non cli via `gem install non` command
+  * From command line navigate to place where you want to have your project stored.
+  * Run `non hello` command to generate Hello World project.
 
 ## Project layout ##
 
@@ -27,23 +26,21 @@ After successfully making above steps, your directory structure should now look 
   - path/
     - .non/
     - project/
-      - main.js
-      - config.json
-    - non.jar
+      - main.rb
+      - config.yml
 
 All your application's assets should be stored in the project folder.
 __note__ .non/ is only temporary folder, don't worry about it or its contents.
 
 ## Configuration ##
 
-All configuration settings (and a lot more!) are stored in `config.json`. So now, open it with your favorite text editor (I personally prefer Notepad++). Your `config.json` should look like this:
+All configuration settings (and a lot more!) are stored in `config.yml`. So now, open it with your favorite text editor (I personally prefer Notepad++). Your `config.yml` should look like this:
 
-```json
-{
-    "name": "Hello World",
-    "package": "non.examples.helloworld",
-    "version": "1.0.0"
-}
+```yaml
+---
+  name: "Hello World"
+  package: "non.examples.helloworld"
+  version: "1.0.0"
 ```
 
 And now, let's explain them:
@@ -52,6 +49,6 @@ And now, let's explain them:
   * **package**: Project package used as unique identifier for your application.
   * **version**: Project version, used mainly internally.
   
-__note__ This is only very basic configuration file. non.cfg have also more advanced configuration features, but that is story for another tutorial.
+__note__ This is only very basic configuration file. config.yml have also more advanced configuration features, but that is story for another tutorial.
 
 And this should be everything for start. Now, you should navigate to [[Main script]] tutorial to get some basic understanding of Non main script.
