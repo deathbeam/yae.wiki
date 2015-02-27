@@ -1,8 +1,8 @@
 ## Physics module ##
 To load physics module, we need to add this to top of main script:
 
-```javascript
-var physics = require('non.physics');
+```ruby
+require 'non/physics'
 ```
 
 Physics in Non are small modification of Box2D.
@@ -34,8 +34,8 @@ For more documentation related to Box2D, please visit [box2d.org](http://box2d.o
 
 ### Gravity ###
 
-```javascript
-physics.setGravity(0, -10);
+```ruby
+Physics.setGravity(0, -10)
 ```
 
 The first thing we need to set up is a 2D vector containing the gravity: `0` to indicate no gravity in the horizontal direction, and -10 is a downwards force like in real life (assuming your y axis points upwards). These values can be anything you like, but remember to stick to a constant scale. In Box2D 1 unit = 1 metre.
@@ -44,26 +44,26 @@ The first thing we need to set up is a 2D vector containing the gravity: `0` to 
 
 The next thing we are going to do is setup our debug renderer. You generally will not use this in a released version of your game, but for testing purposes we will set it up now like so:
 
-```javascript
-non.draw = function() {
-    physics.draw(graphics); // We need to pass here graphics module what we loaded before
-};
+```ruby
+def render(dt)
+    Physics.draw
+end
 ```
 
 ### Stepping the simulation ###
 
 To update our simulation we need to tell our world to step. Stepping basically updates the world objects through time. In a perfect world everyone's frame rate is the same:
 
-```javascript
-physics.setStep(1/60.0);
+```ruby
+Physics.setStep(1/60.0)
 ```
 
 ### Simulation speed ###
 
 Drinking a lot of Red Bull? Hyperactive? You can adjust simulation speed to fit your needs. Do not use this in release version. In below sample we will speed up our simulation 3 times
 
-```javascript
-physics.setSpeed(3);
+```ruby
+physics.setSpeed(3)
 ```
 
 ## Definitions ##
@@ -93,19 +93,12 @@ Definitions are a collection of various physics-related settings.
 | `friction` | 0.2 | The friction coefficient, usually in the range [0,1]. |
 | `restitution` | 0 | The restitution (elasticity) usually in the range [0,1]. |
 | `density` | 0 | The density, usually in kg/m^2. |
-| `isSensor` | false | A sensor shape collects contact information but never generates a collision response. |
-| `filter` | no filtering | Contact filtering data. |
+| `sensor` | false | A sensor shape collects contact information but never generates a collision response. |
 
 Creating and using definitions is simple:
 
-```javascript
-var def = {
-    type: 'dynamic',
-    position: [10, 10],
-    gravityScale: 3
-}
-
-var body = physics.body(def);
+```ruby
+body = Physics.body(type: 'dynamic', position: [10, 10], gravityScale: 3)
 ```
 
 ## Objects/Bodies ##
@@ -118,18 +111,19 @@ Bodies come in three different types: dynamic, kinematic and static. Each type i
 
 Dynamic bodies are objects which move around and are affected by forces and other dynamic, kinematic and static objects. Dynamic bodies are suitable for any object which needs to move and be affected by forces. So now we will create dynamic body from circle shape on position x:20, y:30 and with radius 40:
 
-```javascript
-var body = physics.body({
-    type: 'dynamic',
+```ruby
+body = Physics.body({
+    type: 'dynamic', 
     position: [100, 300]
-});
+})
 
-var fixture = physics.fixture(body, {
-    shape: math.circle(0, 0, 6),
+fixture = Physics.fixture({
+    body: body,
+    shape: Shapes.circle(0, 0, 6),
     density: 0.5,
     friction: 0.4,
     restitution: 0.6
-});
+})
 ```
 
 Now we have created a ball like object and added it to our world. If you run the game now you should see a ball fall down the screen. This is still fairly boring though, as it has nothing to interact with. So let's create a floor for our ball to bounce on.
@@ -140,14 +134,10 @@ Static bodies are objects which do not move and are not affected by forces. Dyna
 
 Let's go ahead and create our floor as a static body. This is much like creating our dynamic body earlier.
 
-```javascript
-var body = physics.body({
-    position: [0, non.getHeight() - 10]
-});
+```ruby
+body = Physics.body({position: [0, App.height - 10])
 
-var fixture = physics.fixture(body, {
-    shape: math.rectangle(0, 0, non.getWidth(), 20)
-});
+fixture = physics.fixture(body: body, shape: Shapes.rectangle(0, 0, App.width, 20))
 ```
 
 Now if you run the game you should see a ball fall and then bounce on our newly created ground. Play around with some of the different values for the ball like density and restitution and see what happens.
@@ -160,8 +150,8 @@ It is possible to set the position on a kinematic body directly, but it's usuall
 
 You can create a kinematic body in much the same way as the dynamic and static bodies above. Once created, you can control the velocity like this: (Move upwards at a rate of 1 meter per second)
 
-```javascript
-kinematicBody.setLinearVelocity(0.0, 1.0);
+```ruby
+kinematicBody.setLinearVelocity(0.0, 1.0)
 ```
 
 ## Impulses/Forces ##
@@ -178,12 +168,12 @@ First you will need a Dynamic Body to apply forces/impulses to, see the [Dynamic
 
 Forces are applied in Newtons at a World Point. If the force is not applied to the center of mass, it will generate torque and affect the angular velocity.
 
-```javascript
-// Apply a force of 1 meter per second on the X-axis at pos.x/pos.y of the body slowly moving it right
-dynamicBody.applyForce(1.0, 0.0, pos.x, pos.y, true);
+```ruby
+# Apply a force of 1 meter per second on the X-axis at pos.x/pos.y of the body slowly moving it right
+dynamicBody.applyForce(1.0, 0.0, pos.x, pos.y, true)
 
-// If we always want to apply force at the center of the body, use the following
-dynamicBody.applyForceToCenter(1.0, 0.0, true);
+# If we always want to apply force at the center of the body, use the following
+dynamicBody.applyForceToCenter(1.0, 0.0, true)
 ```
 
 ### Applying Impulse ###
@@ -192,31 +182,31 @@ Impulses are just like Forces with the exception that they immediately modify th
 
 Immediately set the X-velocity to 1 meter per second causing the body to move right quickly:
 
-```javascript
-dynamicBody.applyLinearImpulse(1.0, 0, pos.x, pos.y, true);
+```ruby
+dynamicBody.applyLinearImpulse(1.0, 0, pos.x, pos.y, true)
 ```
 
 Keep in mind applying forces or impulses will wake the body. Sometimes this behavior is undesired. For example, you may be applying a steady force and want to allow the body to sleep to improve performance. In this case you can set the wake boolean value to false.
 
-```javascript
-dynamicBody.applyLinearImpulse(0.8, 0, pos.x, pos.y, false);
+```ruby
+dynamicBody.applyLinearImpulse(0.8, 0, pos.x, pos.y, false)
 ```
 
 ### Player Movement Example ###
 
 In this example, we will make a player run left or right and accelerate to a maximum velocity, just like Sonic the Hedgehog. For this example we have already created a Dynamic Body named 'player'. In addition we have defined a MAX_VELOCITY variable so our player won't accelerate beyond this value. Now it's just a matter of applying a linear impulse when a key is pressed.
 
-```javascript
-var vel = player.body.getLinearVelocity();
-var pos = player.body.getPosition();
+```ruby
+vel = player.body.getLinearVelocity()
+pos = player.body.getPosition()
 
-if (keyboard.isDown('A') && vel.x > -MAX_VELOCITY) {	
-    player.body.applyLinearImpulse(-0.8, 0, pos.x, pos.y, true);
-}
+if Keyboard.isDown('A') and vel.x > -MAX_VELOCITY	
+    player.body.applyLinearImpulse(-0.8, 0, pos.x, pos.y, true)
+end
 
-if (keyboard.isDown('D') && vel.x < MAX_VELOCITY) {
-    player.body.applyLinearImpulse(0.8, 0, pos.x, pos.y, true);
-}
+if keyboard.isDown('D') and vel.x < MAX_VELOCITY)
+    player.body.applyLinearImpulse(0.8, 0, pos.x, pos.y, true)
+end
 ```
 
 ## Sensors ##
@@ -224,10 +214,10 @@ if (keyboard.isDown('D') && vel.x < MAX_VELOCITY) {
 Sensors are Bodies that do not produce automatic responses during a collision (such as applying force). This is useful when one needs to be in complete control of what happens when two shapes collide.
 For example, think of a drone that has some kind of circular distance of sight. This body should follow the drone but shouldn't have a physical reaction to it, or any other bodies. It should detect when some target is inside it's shape.
 
-To configure a body to be a sensor, set the 'isSensor' flag to true. An example would be:
+To configure a body to be a sensor, set the 'sensor' flag to true. An example would be:
 
-```javascript
-fixtureDef.isSensor = true;
+```ruby
+fixtureDef[:sensor] = true
 ```
 
 In order to listen to this sensor contact, we need to implement the contact listener events.
@@ -237,12 +227,12 @@ In order to listen to this sensor contact, we need to implement the contact list
 The Contact Listeners listen for collisions events on a specific fixture. The methods are passed a Contact object, which contain information about the two bodies involved.
 The beginContact method is called when the object overlap another. When the objects are no longer colliding, the endContact method is called.
 
-```javascript
-physics.beginContact = function(contact) {
+```ruby
+def beginContact(contact)
 
-};
+end
 
-physics.endContact = function(contact) {
+def endContact(contact)
 
-};
+end
 ```
