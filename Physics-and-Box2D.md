@@ -117,8 +117,7 @@ body = Physics.body({
     position: [100, 300]
 })
 
-fixture = Physics.fixture({
-    body: body,
+fixture = Physics.fixture(body, {
     shape: Shapes.circle(0, 0, 6),
     density: 0.5,
     friction: 0.4,
@@ -137,7 +136,7 @@ Let's go ahead and create our floor as a static body. This is much like creating
 ```ruby
 body = Physics.body({position: [0, App.height - 10])
 
-fixture = physics.fixture(body: body, shape: Shapes.rectangle(0, 0, App.width, 20))
+fixture = physics.fixture(body, shape: Shapes.rectangle(0, 0, App.width, 20))
 ```
 
 Now if you run the game you should see a ball fall and then bounce on our newly created ground. Play around with some of the different values for the ball like density and restitution and see what happens.
