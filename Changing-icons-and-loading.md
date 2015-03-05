@@ -5,30 +5,13 @@ So, first we need to create `non/` in your project directory. After doing this, 
 - path/
     - project/
       - non/
-    
-## Loading screen resources ##
-
-| *Name* | *Default value* |
-| :----- | :-------------: |
-| loading.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/loading.png"/> |
-| loading_bar.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/loading_bar.png"/> |
-| loading_bar_bg.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/loading_bar_bg.png"/> |
-
-## Platform specific resources ##
 
 | *Name* | *Default value* | *Platforms* |
 | :----- | :-------------: | :---------: |
-| icon-16.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-16.png"/> | Desktop |
-| icon-32.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-32.png"/> | Desktop |
-| icon-48.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-48.png"/> | Android |
-| icon-57.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-57.png"/> | iOS |
-| icon-64.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-64.png"/> | Desktop |
-| icon-72.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-72.png"/> | Android, iOS |
-| icon-96.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-96.png"/> | Android |
-| icon-144.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-144.png"/> | Android, iOS |
-| icon-192.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-192.png"/> | Desktop |
-| icon-256.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-256.png"/> | Desktop |
-| icon-512.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon-512.png"/> | Android |
+| loading.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/loading.png"/> | Desktop, Android, iOS |
+| loading_bar.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/loading_bar.png"/> | Desktop, Android, iOS |
+| loading_bar_bg.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/loading_bar_bg.png"/> | Desktop, Android, iOS |
+| icon.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/icon.png"/> | Desktop, Android, iOS |
 | splash-320x480.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/splash-320x480.png"/> | iOS |
 | splash-640x960.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/splash-640x960.png"/> | iOS |
 | splash-640x1136.png | <img style="max-width:200px" src="https://raw.githubusercontent.com/non2D/non/master/lib/data/non/splash-640x1136.png"/> | iOS |
