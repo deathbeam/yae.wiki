@@ -76,14 +76,14 @@ Definitions are a collection of various physics-related settings.
 | `type` | static | Body type. Can be static, dynamic or kinematic. |
 | `position` | [0,0] | Body position. |
 | `angle` | 0 | The world angle of the body in radians. |
-| `linearVelocity` | [0,0] | The linear velocity of the body's origin in world co-ordinates. |
-| `angularVelocity` | 0 | The angular velocity of the body. |
-| `linearDamping` | 0 | Linear damping is use to reduce the linear velocity. The damping parameter can be larger than 1.0f but the damping effect becomes sensitive to the time step when the damping parameter is large. |
-| `angularDamping` | 0 | Angular damping is use to reduce the angular velocity. The damping parameter can be larger than 1.0f but the damping effect becomes sensitive to the time step when the damping parameter is large. |
-| `fixedRotation` | false | Should this body be prevented from rotating? Useful for characters. |
+| `linear_velocity` | [0,0] | The linear velocity of the body's origin in world co-ordinates. |
+| `angular_velocity` | 0 | The angular velocity of the body. |
+| `linear_damping` | 0 | Linear damping is use to reduce the linear velocity. The damping parameter can be larger than 1.0f but the damping effect becomes sensitive to the time step when the damping parameter is large. |
+| `angular_amping` | 0 | Angular damping is use to reduce the angular velocity. The damping parameter can be larger than 1.0f but the damping effect becomes sensitive to the time step when the damping parameter is large. |
+| `fixed_rotation` | false | Should this body be prevented from rotating? Useful for characters. |
 | `bullet` | false | Is this a fast moving body that should be prevented from tunneling through other moving bodies? Note that all bodies are prevented from tunneling through kinematic and static bodies. This setting is only considered on dynamic bodies. Warning: You should use this flag sparingly since it increases processing time. |
 | `active` | true | Does this body start out active? |
-| `gravityScale` | 1 | Scale the gravity applied to this body. |
+| `gravity_scale` | 1 | Scale the gravity applied to this body. |
 
 ### Fixture definitions ###
 
@@ -169,7 +169,7 @@ Forces are applied in Newtons at a World Point. If the force is not applied to t
 
 ```ruby
 # Apply a force of 1 meter per second on the X-axis at pos.x/pos.y of the body slowly moving it right
-dynamicBody.apply_force(1.0, 0.0, pos.x, pos.y, true)
+dynamic_body.apply_force(1.0, 0.0, pos.x, pos.y, true)
 
 # If we always want to apply force at the center of the body, use the following
 dynamic_body.apply_force_to_center(1.0, 0.0, true)
