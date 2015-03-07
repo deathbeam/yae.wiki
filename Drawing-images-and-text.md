@@ -64,7 +64,7 @@ When a texture or text is drawn, it can be tinted a color (in this example we wi
 ```ruby
 @image = Graphics.image('image.png')
 ...
-Graphics.setColor(1, 0, 0, 1)
+Graphics.set_color(1, 0, 0, 1)
 Graphics.print('Hi!', position: [10, 10])
 Graphics.draw(@image, position: [10, 20])
 ```

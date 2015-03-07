@@ -35,7 +35,7 @@ For more documentation related to Box2D, please visit [box2d.org](http://box2d.o
 ### Gravity ###
 
 ```ruby
-Physics.setGravity(0, -10)
+Physics.set_gravity(0, -10)
 ```
 
 The first thing we need to set up is a 2D vector containing the gravity: `0` to indicate no gravity in the horizontal direction, and -10 is a downwards force like in real life (assuming your y axis points upwards). These values can be anything you like, but remember to stick to a constant scale. In Box2D 1 unit = 1 metre.
@@ -55,7 +55,7 @@ end
 To update our simulation we need to tell our world to step. Stepping basically updates the world objects through time. In a perfect world everyone's frame rate is the same:
 
 ```ruby
-Physics.setStep(1/60.0)
+Physics.set_step(1/60.0)
 ```
 
 ### Simulation speed ###
@@ -63,7 +63,7 @@ Physics.setStep(1/60.0)
 Drinking a lot of Red Bull? Hyperactive? You can adjust simulation speed to fit your needs. Do not use this in release version. In below sample we will speed up our simulation 3 times
 
 ```ruby
-Physics.setSpeed(3)
+Physics.set_speed(3)
 ```
 
 ## Definitions ##

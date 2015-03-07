@@ -14,7 +14,7 @@ Key-codes alone do not give us information about which character the user actual
 Polling for input from a Keyboard is done with just one simple line of code, like below.
 
 ```ruby
-isAPressed = Keyboard.isDown('A')
+is_a_pressed = Keyboard.down('A')
 ```
 
 ### Showing/hiding keyboard ###
@@ -31,10 +31,4 @@ and to hide it again:
 
 ```ruby
 Keyboard.hide
-```
-
-or you can use setVisible method:
-
-```ruby
-Keyboard.setVisible(true)
 ```

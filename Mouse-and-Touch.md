@@ -18,15 +18,15 @@ Note that touch can be implemented quite differently on different devices. This 
 There are a number of methods concerning polling the touch screen. To check whether one or more fingers are currently on the screen you can do the following:
 
 ```ruby
-isTouched = Touch.isDown
+is_touched = Touch.down
 ```
 
 For multi-touch input you might be interested whether a specific finger (pointer) is currently on the screen:
 
 ```ruby
-firstFingerTouching = Touch.isDown(0)
-secondFingerTouching = Touch.isDown(1)
-thirdFingerTouching = Touch.isDown(2)
+first_finger_touching = Touch.down(0)
+second_finger_touching = Touch.down(1)
+third_finger_touching = Touch.down(2)
 ```
 
 Each finger that goes down on the screen gets a so called pointer index. The first finger to go down gets the index 0, the next one gets the index 1 and so on. If a finger is lifted off the screen and touched down again, while other fingers are still on the screen, the finger will get the first free index. An example:
@@ -43,7 +43,7 @@ Each finger that goes down on the screen gets a so called pointer index. The fir
 To check whether one of mouse buttons is clicked you can do the following:
 
 ```ruby
-isClicked = Mouse.isDown('Left')
+is_clicked = Mouse.down('Left')
 ```
 
 Names of buttons that you can check for:
@@ -53,6 +53,15 @@ Names of buttons that you can check for:
   * Middle
   * Back
   * Forward
+  
+### Mouse position ###
+
+To get current cursor position, you can do following
+
+```ruby
+x = Mouse.x
+y = Mouse.y
+```
   
 ### Showing/hiding cursor ###
 
@@ -68,10 +77,4 @@ and to show it again:
 
 ```ruby
 Mouse.show
-```
-
-or you can use setVisible method:
-
-```ruby
-Mouse.setVisible(true)
 ```
