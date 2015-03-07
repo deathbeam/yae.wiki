@@ -134,7 +134,7 @@ Static bodies are objects which do not move and are not affected by forces. Dyna
 Let's go ahead and create our floor as a static body. This is much like creating our dynamic body earlier.
 
 ```ruby
-body = Physics.body({position: [0, App.height - 10])
+body = Physics.body(position: [0, App.height - 10])
 
 fixture = physics.fixture(body, shape: Shapes.rectangle(0, 0, App.width, 20))
 ```
@@ -150,7 +150,7 @@ It is possible to set the position on a kinematic body directly, but it's usuall
 You can create a kinematic body in much the same way as the dynamic and static bodies above. Once created, you can control the velocity like this: (Move upwards at a rate of 1 meter per second)
 
 ```ruby
-kinematicBody.setLinearVelocity(0.0, 1.0)
+kinematic_body.set_linear_velocity(0.0, 1.0)
 ```
 
 ## Impulses/Forces ##
@@ -169,10 +169,10 @@ Forces are applied in Newtons at a World Point. If the force is not applied to t
 
 ```ruby
 # Apply a force of 1 meter per second on the X-axis at pos.x/pos.y of the body slowly moving it right
-dynamicBody.applyForce(1.0, 0.0, pos.x, pos.y, true)
+dynamicBody.apply_force(1.0, 0.0, pos.x, pos.y, true)
 
 # If we always want to apply force at the center of the body, use the following
-dynamicBody.applyForceToCenter(1.0, 0.0, true)
+dynamic_body.apply_force_to_center(1.0, 0.0, true)
 ```
 
 ### Applying Impulse ###
@@ -182,13 +182,13 @@ Impulses are just like Forces with the exception that they immediately modify th
 Immediately set the X-velocity to 1 meter per second causing the body to move right quickly:
 
 ```ruby
-dynamicBody.applyLinearImpulse(1.0, 0, pos.x, pos.y, true)
+dynamic_body.apply_linear_impulse(1.0, 0, pos.x, pos.y, true)
 ```
 
 Keep in mind applying forces or impulses will wake the body. Sometimes this behavior is undesired. For example, you may be applying a steady force and want to allow the body to sleep to improve performance. In this case you can set the wake boolean value to false.
 
 ```ruby
-dynamicBody.applyLinearImpulse(0.8, 0, pos.x, pos.y, false)
+dynamic_body.apply_linear_impulse(0.8, 0, pos.x, pos.y, false)
 ```
 
 ### Player Movement Example ###
@@ -196,15 +196,15 @@ dynamicBody.applyLinearImpulse(0.8, 0, pos.x, pos.y, false)
 In this example, we will make a player run left or right and accelerate to a maximum velocity, just like Sonic the Hedgehog. For this example we have already created a Dynamic Body named 'player'. In addition we have defined a MAX_VELOCITY variable so our player won't accelerate beyond this value. Now it's just a matter of applying a linear impulse when a key is pressed.
 
 ```ruby
-vel = player.body.getLinearVelocity()
-pos = player.body.getPosition()
+vel = player.body.get_linear_velocity
+pos = player.body.get_position
 
-if Keyboard.isDown('A') and vel.x > -MAX_VELOCITY	
-    player.body.applyLinearImpulse(-0.8, 0, pos.x, pos.y, true)
+if Keyboard.down('A') and vel.x > -MAX_VELOCITY	
+    player.body.apply_linear_impulse(-0.8, 0, pos.x, pos.y, true)
 end
 
-if keyboard.isDown('D') and vel.x < MAX_VELOCITY)
-    player.body.applyLinearImpulse(0.8, 0, pos.x, pos.y, true)
+if keyboard.down('D') and vel.x < MAX_VELOCITY)
+    player.body.apply_linear_impulse(0.8, 0, pos.x, pos.y, true)
 end
 ```
 
@@ -216,7 +216,7 @@ For example, think of a drone that has some kind of circular distance of sight. 
 To configure a body to be a sensor, set the 'sensor' flag to true. An example would be:
 
 ```ruby
-fixtureDef[:sensor] = true
+fixture_def[:sensor] = true
 ```
 
 In order to listen to this sensor contact, we need to implement the contact listener events.
@@ -224,14 +224,14 @@ In order to listen to this sensor contact, we need to implement the contact list
 ## Contact Listeners ##
 
 The Contact Listeners listen for collisions events on a specific fixture. The methods are passed a Contact object, which contain information about the two bodies involved.
-The beginContact method is called when the object overlap another. When the objects are no longer colliding, the endContact method is called.
+The begincontact method is called when the object overlap another. When the objects are no longer colliding, the endcontact method is called.
 
 ```ruby
-def beginContact(contact)
+def begincontact(contact)
 
 end
 
-def endContact(contact)
+def endcontact(contact)
 
 end
 ```
