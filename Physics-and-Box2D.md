@@ -98,7 +98,7 @@ Definitions are a collection of various physics-related settings.
 Creating and using definitions is simple:
 
 ```ruby
-body = Physics.body(type: 'dynamic', position: [10, 10], gravityScale: 3)
+body = Physics.body(type: 'dynamic', position: [10, 10], gravity_scale: 3)
 ```
 
 ## Objects/Bodies ##
