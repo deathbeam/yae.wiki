@@ -21,10 +21,10 @@ To load assets, the loader needs to know how to load a specific type of asset. T
 Loading a specific asset is simple:
 
 ```ruby
-assets.add 'data/myimage.png'
-assets.add 'data/myfont.fnt'
-assets.add 'data/mymusic.ogg'
-assets.add 'data/myparticle.particle'
+assets.add 'data/myimage.png', :image
+assets.add 'data/myfont.fnt', :font
+assets.add 'data/mymusic.ogg', :music
+assets.add 'data/myparticle.particle', :effect
 ```
 
 These calls will enqueue those assets for loading. The assets will be loaded in the order we called the load() method for them.
@@ -35,6 +35,6 @@ That's again easy:
 ```ruby
 image = Graphics.image('data/myimage.png')
 font = Graphics.font('data/myfont.fnt')
-music = Audio.load('data/mymusic.ogg')
-particle = Particles.load('data/myparticle.particle')
+music = Audio.music('data/mymusic.ogg')
+particle = Particles.effect('data/myparticle.particle')
 ```
