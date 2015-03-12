@@ -3,7 +3,7 @@
  * [[Introduction]]
  * [[Getting started]]
    * [[Running and packaging your project]]
-   * [[Changing your game's icon and splash]]
+   * [[Changing your game icon and splash]]
    * [[Lifecycle callbacks]]
  * [[NON]]
    * [[NON.accelerometer]]
