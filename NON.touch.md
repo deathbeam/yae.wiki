@@ -26,3 +26,12 @@ Each finger that goes down on the screen gets a so called pointer index. The fir
 4. second finger goes up -> 1 becomes free
 5. first finger goes up -> 0 becomes free, at this point only 2 is used
 6. another finger goes down -> 0, as it is the first free index
+
+### Finger position ###
+
+To get current finger position, you can do following
+
+```ruby
+x = NON.touch.x 0
+y = NON.touch.y 1
+```

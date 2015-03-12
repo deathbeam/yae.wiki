@@ -33,10 +33,10 @@ To create particles, you can use [LibGDX particle editor](https://github.com/lib
  - **Attached:** Means existing particles will move when the emitter moves.
  - **Continuous:** Means the emitter restarts as soon as its duration expires. Note that this means an effect will never end, so other emitters in the effect that are not continuous will never restart.
  - **Aligned:** The angle of a particle is added to the rotation. This allows you to align the particle image to the direction of travel.
+
+### Creating and drawing particle ###
  
- ### Creating and drawing particle ###
- 
- To create and draw particle effect, we can use method similar to this
+To create and draw particle effect, we can use method similar to this
  
 ```ruby
 @particle = NON.particles.effect "fire.particle"
