@@ -27,9 +27,9 @@ After successfully making above steps, your directory structure should now look 
 
   - path/
     - .non/
-    - project/
+    - data/
       - main.rb
-      - config.yml
+    - config.yml
 
 All your application's assets should be stored in the project folder.
 __note__ .non/ is only temporary folder, don't worry about it or its contents.
@@ -53,4 +53,4 @@ And now, let's explain them:
   
 __note__ This is only very basic configuration file. config.yml have also more advanced configuration features, but that is story for another tutorial.
 
-And this should be everything for start. Now, you should navigate to [[Main script]] tutorial to get some basic understanding of Non main script.
+And this should be everything for start. Now, you should navigate to [[Lifecycle callbacks]] tutorial to get some basic understanding of callbacks and application lifecycle.

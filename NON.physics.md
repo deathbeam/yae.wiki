@@ -1,17 +1,10 @@
-## Physics module ##
-To load physics module, we need to add this to top of main script:
-
-```ruby
-require 'non/physics'
-```
-
 Physics in Non are small modification of Box2D.
 
 Box2D is a 2D physics library. It is one of the most popular physics libraries for 2D games and has been ported to many languages and many different engines.
 
 For more documentation related to Box2D, please visit [box2d.org](http://box2d.org/). Any Box2D questions not related to Non specifically can best be asked on their forum.
 
-[[assets/physics.gif]]
+[[assets/NON.physics.gif]]
 
 ## Table of Contents ##
 
@@ -35,7 +28,7 @@ For more documentation related to Box2D, please visit [box2d.org](http://box2d.o
 ### Gravity ###
 
 ```ruby
-Physics.set_gravity(0, -10)
+NON.physics.set_gravity 0, -10
 ```
 
 The first thing we need to set up is a 2D vector containing the gravity: `0` to indicate no gravity in the horizontal direction, and -10 is a downwards force like in real life (assuming your y axis points upwards). These values can be anything you like, but remember to stick to a constant scale. In Box2D 1 unit = 1 metre.
@@ -45,8 +38,8 @@ The first thing we need to set up is a 2D vector containing the gravity: `0` to 
 The next thing we are going to do is setup our debug renderer. You generally will not use this in a released version of your game, but for testing purposes we will set it up now like so:
 
 ```ruby
-def render(dt)
-    Physics.draw
+def draw
+    NON.physics.draw
 end
 ```
 
@@ -55,7 +48,7 @@ end
 To update our simulation we need to tell our world to step. Stepping basically updates the world objects through time. In a perfect world everyone's frame rate is the same:
 
 ```ruby
-Physics.set_step(1/60.0)
+NON.physics.set_step 1/60.0
 ```
 
 ### Simulation speed ###
@@ -63,7 +56,7 @@ Physics.set_step(1/60.0)
 Drinking a lot of Red Bull? Hyperactive? You can adjust simulation speed to fit your needs. Do not use this in release version. In below sample we will speed up our simulation 3 times
 
 ```ruby
-Physics.set_speed(3)
+NON.physics.set_speed 3
 ```
 
 ## Definitions ##
@@ -98,7 +91,7 @@ Definitions are a collection of various physics-related settings.
 Creating and using definitions is simple:
 
 ```ruby
-body = Physics.body(type: 'dynamic', position: [10, 10], gravity_scale: 3)
+body = NON.physics.body(type: 'dynamic', position: [10, 10], gravity_scale: 3)
 ```
 
 ## Objects/Bodies ##
@@ -112,12 +105,12 @@ Bodies come in three different types: dynamic, kinematic and static. Each type i
 Dynamic bodies are objects which move around and are affected by forces and other dynamic, kinematic and static objects. Dynamic bodies are suitable for any object which needs to move and be affected by forces. So now we will create dynamic body from circle shape on position x:20, y:30 and with radius 40:
 
 ```ruby
-body = Physics.body({
+body = NON.physics.body({
     type: 'dynamic', 
     position: [100, 300]
 })
 
-fixture = Physics.fixture(body, {
+fixture = NON.physics.fixture(body, {
     shape: Shapes.circle(0, 0, 6),
     density: 0.5,
     friction: 0.4,
@@ -134,9 +127,9 @@ Static bodies are objects which do not move and are not affected by forces. Dyna
 Let's go ahead and create our floor as a static body. This is much like creating our dynamic body earlier.
 
 ```ruby
-body = Physics.body(position: [0, App.height - 10])
+body = NON.physics.body(position: [0, App.height - 10])
 
-fixture = physics.fixture(body, shape: Shapes.rectangle(0, 0, App.width, 20))
+fixture = NON.physics.fixture(body, shape: Shapes.rectangle(0, 0, App.width, 20))
 ```
 
 Now if you run the game you should see a ball fall and then bounce on our newly created ground. Play around with some of the different values for the ball like density and restitution and see what happens.

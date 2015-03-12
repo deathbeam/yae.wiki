@@ -1,10 +1,3 @@
-## Accelerometer module ##
-To load accelerometer module, we need to add this to top of main script:
-
-```ruby
-require 'non/input'
-```
-
 An accelerometer measures the acceleration of a device on three axes (at least on Android). From this acceleration one can derive the tilt or orientation of the device.
 
 Acceleration is measured in meters per second per second (m/s²). If an axis is pointing straight towards the center of the earth, its acceleration will be roughly -10 m/s². If it is pointing in the opposite direction, the acceleration will be 10 m/s².
@@ -13,7 +6,7 @@ Acceleration is measured in meters per second per second (m/s²). If an axis is 
 If your game needs to know the current orientation of the device, the following method can be used:
 
 ```ruby
-orientation = Accelerometer.getRotation()
+orientation = NON.accelerometer.rotation
 ```
 
 This will return a value of 0, 90, 180 or 270, giving you the angular difference between the current orientation and the native orientation.
@@ -23,9 +16,9 @@ This will return a value of 0, 90, 180 or 270, giving you the angular difference
 Accelerometer readings can be accessed via polling:
 
 ```ruby
-accelX = Accelerometer.getX();
-accelY = Accelerometer.getY();
-accelZ = Accelerometer.getZ();
+accel_x = NON.accelerometer.x
+accel_y = NON.accelerometer.y
+accel_z = NON.accelerometer.z
 ```
 
 Platforms or devices that don't have accelerometer support will return zero.

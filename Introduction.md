@@ -1,8 +1,6 @@
-NÖNallows you to write your code once and deploy it to multiple platforms without modification.
+NÖN allows you to write your code once and deploy it to multiple platforms without modification.
 
-NÖN don't force you to use his pre-built features, as they are all simply plugins, so you can replace, change or remove them without any errors.
-
-NÖN is something between engine and framework, as it looks like library but Non provides it's own CLI and packager. Only thing required when using Non is to have operating system, Ruby and Java installed. NÖNwill take care of rest. Isn't that awesome?
+NÖN is something between engine and framework, as it looks like library but Non provides it's own CLI and packager. Only thing required when using Non is to have operating system, Ruby and Java installed. NÖN will take care of rest. Isn't that awesome?
 
 ## Features ##
 
