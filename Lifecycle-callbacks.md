@@ -3,8 +3,8 @@ A non project has a well defined life-cycle, governing the states of an applicat
 ## Events and overloading ##
 An application developer hooks into these life-cycle events by overloading specific NÖN function in main script:
 
-| *Ruby* | *Lua* |
-| :----- | :---- |
+| Ruby | Lua |
+| ---- | --- |
 |```ruby
 def ready
 
@@ -33,8 +33,7 @@ end
 def quit
 
 end
-```|
-```lua
+```|```lua
 function ready()
 
 end
