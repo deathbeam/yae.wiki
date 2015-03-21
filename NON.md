@@ -18,7 +18,13 @@
 To get current platform:
 
 ```ruby
+# ruby
 platform = NON.platform
+```
+
+```lua
+-- lua
+platform = NON.platform()
 ```
 
 This can return (according to device on what are you running your game)
@@ -26,17 +32,20 @@ This can return (according to device on what are you running your game)
   * `ios`
   * `android`
   * `desktop`
-  * `applet`
-  * `web`
-
-Yes, as you can notice, NON module is able to also check for GWT(web) and Applet platform even when NÖN currently do not supports them.
+  * `unknown`
 
 ### OS Version ###
 
 To get current operating system version, you can use this:
 
 ```ruby
-os_version = NON.version
+# ruby
+version = NON.version
+```
+
+```lua
+-- lua
+version = NON.version()
 ```
 
 This works only on Android and iOS, on desktop it will return 0.
@@ -46,15 +55,29 @@ This works only on Android and iOS, on desktop it will return 0.
 You can also poll `NON` module for getting actual window size:
 
 ```ruby
-window_width = NON.width
-window_height = NON.height
+# ruby
+width = NON.width
+height = NON.height
+```
+
+```lua
+-- lua
+width = NON.width()
+height = NON.height()
 ```
 
 And you can also get current delta (time elapsed since last frame, optimally this should return 16ms) and FPS (number of frames per second, optimally this should return 60):
 
 ```ruby
-frames_per_second = NON.fps
-delta_time = NON.delta
+# ruby
+fps = NON.fps
+delta = NON.delta
+```
+
+```lua
+-- lua
+fps = NON.fps()
+delta = NON.delta()
 ```
   
 ## Logging ##
@@ -64,9 +87,17 @@ delta_time = NON.delta
 A message can be a normal info message, an error message with an optional exception or a debug message:
 
 ```ruby
-NON.log 'my_tag', 'my informative message'
-NON.error 'my_tag', 'my error message'
-NON.debug 'my_tag', 'my debug message'
+# ruby
+NON.log "my_tag", "my informative message"
+NON.error "my_tag", "my error message"
+NON.debug "my_tag", "my debug message"
+```
+
+```lua
+-- lua
+NON.log("my_tag", "my informative message")
+NON.error("my_tag", "my error message")
+NON.debug("my_tag", "my debug message")
 ```
 
 Depending on the platform, the messages are logged to the console (desktop) or LogCat (Android).
@@ -86,20 +117,34 @@ where `level` can be one of the following values:
 
 ## Clipboard ##
 
-To get contents of clipboard, you can simply poll NON module like this:
+To change contents of clipboard, you can simply poll NON module like this:
 
 ```ruby
-clipboard_content = NON.clipboard
+# ruby
+content = NON.get_clipboard
+NON.set_clipboard "my clipboard content"
 ```
 
-This works on all platforms.
+```lua
+-- lua
+content = NON.getClipboard()
+NON.setClipboard("my clipboard content")
+```
 
 ## Exit from application ##
 
 To force quit application (for example if you made "QUIT" button or when handling some sort of exception) you can use NON module like this:
 
 ```ruby
-if button_pressed
+# ruby
+if something
   NON.quit
+end
+```
+
+```lua
+-- lua
+if something then
+  NON.quit()
 end
 ```

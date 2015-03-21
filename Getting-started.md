@@ -1,12 +1,12 @@
 ## Prerequisites ##
 
-To install NÖN via RubyGems, you will need
+To install NÖN, you will need
 
-* [Ruby](https://www.ruby-lang.org/en/downloads/)
+  * [RubyGems](https://www.rubygems.org/) or [LuaRocks](https://www.luarocks.org/)
 
 To target **Windows, Linux, Mac OS X and Android** you will need:
 
-* [Java Development Kit 7+ (JDK) (6 will not work!)](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+  * [Java Development Kit 7+ (JDK) (6 will not work!)](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
 To **additionally target iOS** you will also need:
 
@@ -17,9 +17,9 @@ To **additionally target iOS** you will also need:
 
 Follow these simple steps to setup your first no nonsense game:
 
-  * Install NÖN CLI via `gem install non` command
+  * Install NÖN CLI via `gem install non` or `luarocks install non` command
   * From command line navigate to place where you want to have your project stored.
-  * Run `non hello` command to generate Hello World project.
+  * Run `non hello ruby` to generate Hello World project in Ruby or `non hello lua` to generate Hello World project in Lua.
 
 ## Project layout ##
 
@@ -28,7 +28,7 @@ After successfully making above steps, your directory structure should now look 
   - path/
     - .non/
     - data/
-      - main.rb
+      - main.rb/main.lua
     - config.yml
 
 All your application's assets should be stored in the project folder.
