@@ -34,7 +34,7 @@ def quit
 
 end
 ```|
-|```lua
+```lua
 function ready()
 
 end
