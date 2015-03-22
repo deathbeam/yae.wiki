@@ -55,20 +55,18 @@ More fine-grained control is available.
 
 ```ruby
 # ruby
-
-NON.audio.loop sound    # play new audio and keeps the audio looping
-NON.audio.stop music    # stops the audio immediately
-NON.audio.pause sound   # pauses the audio
-NON.audio.resume music  # resumes the audio
+NON.audio.loop sound
+NON.audio.stop music
+NON.audio.pause sound
+NON.audio.resume music
 ```
 
 ```lua
 -- lua
-
-NON.audio.loop(sound)   -- play new audio and keeps the audio looping
-NON.audio.stop(music)   -- stops the audio immediately
-NON.audio.pause(sound)  -- pauses the audio
-NON.audio.resume(music) -- resumes the audio
+NON.audio.loop(sound)
+NON.audio.stop(music)
+NON.audio.pause(sound)
+NON.audio.resume(music)
 ```
 
 Once you no longer need a sound or music, make sure you dispose of it:

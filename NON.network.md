@@ -17,8 +17,15 @@ KryoNet is a Java library that provides a clean and simple API for efficient TCP
 This code starts a server on TCP port 54555 and UDP port 54777:
 
 ```ruby
+# ruby
 server = NON.network.server
 server.bind 54555, 54777
+```
+
+```lua
+-- lua
+server = NON.network.server()
+server.bind(54555, 54777)
 ```
 
 ## Connecting a client ##
@@ -26,8 +33,15 @@ server.bind 54555, 54777
 This code connects to a server running on TCP port 54555 and UDP port 54777:
 
 ```ruby
+# ruby
 client = NON.network.client
 client.connect 5000, "192.168.0.4", 54555, 54777
+```
+
+```lua
+-- lua
+client = NON.network.client()
+client.connect(5000, "192.168.0.4", 54555, 54777)
 ```
 
 In this example, the `connect` method blocks for a maximum of 5000 milliseconds. If it times out or connecting otherwise fails, an exception is thrown (handling not shown).
@@ -39,10 +53,19 @@ In this example, the `connect` method blocks for a maximum of 5000 milliseconds.
 We can easily send data with TCP like this (we will use Non buffer for easily manipulating byte array data):
 
 ```ruby
+# ruby
 buffer = NON.network.buffer
 buffer.write_string "Hello World"
 
 client.sendTCP buffer.read
+```
+
+```lua
+-- lua
+buffer = NON.network.buffer()
+buffer.writeString("Hello World")
+
+client.sendTCP(buffer.read())
 ```
 
 ### Receiving data ###
@@ -50,17 +73,33 @@ client.sendTCP buffer.read
 We need to add listener event first(again, we will use Non Buffer to decode byte array):
 
 ```ruby
+# ruby
 def connected(connection, data)
     buffer = NON.network.buffer data
     puts buffer.read_string
 end
 ```
 
+```lua
+-- lua
+function connected(connection, data)
+    buffer = NON.network.buffer(data)
+    print(buffer.readString())
+end
+```
+
 To receive data, we must start listening thread:
 
 ```ruby
+# ruby
 server.start
 client.start
+```
+
+```lua
+-- lua
+server.start()
+client.start()
 ```
 
 ## TCP and UDP ##
@@ -76,7 +115,13 @@ Note that KryoNet does not currently implement any extra features for UDP, such 
 In this code we will broadcast a UDP message on the LAN to discover any servers running:
 
 ```ruby
+# ruby
 address = client.discover_host 54777, 5000
+```
+
+```lua
+-- lua
+address = client.discoverHost(54777, 5000)
 ```
 
 This will print the address of the first server found running on UDP port 54777. The call will block for up to 5000 milliseconds, waiting for a response.

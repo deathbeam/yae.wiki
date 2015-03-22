@@ -7,15 +7,29 @@ Note that touch can be implemented quite differently on different devices. This 
 There are a number of methods concerning polling the touch screen. To check whether one or more fingers are currently on the screen you can do the following:
 
 ```ruby
-is_touched = NON.touch.down
+# ruby
+touched = NON.touch.down
+```
+
+```lua
+-- lua
+touched = NON.touch.down()
 ```
 
 For multi-touch input you might be interested whether a specific finger (pointer) is currently on the screen:
 
 ```ruby
+# ruby
 first_finger_touching = NON.touch.down 0
 second_finger_touching = NON.touch.down 1
 third_finger_touching = NON.touch.down 2
+```
+
+```lua
+-- lua
+firstFingerTouching = NON.touch.down(0)
+secondFingerTouching = NON.touch.down(1)
+thirdFingerTouching = NON.touch.down(2)
 ```
 
 Each finger that goes down on the screen gets a so called pointer index. The first finger to go down gets the index 0, the next one gets the index 1 and so on. If a finger is lifted off the screen and touched down again, while other fingers are still on the screen, the finger will get the first free index. An example:
@@ -32,6 +46,13 @@ Each finger that goes down on the screen gets a so called pointer index. The fir
 To get current finger position, you can do following
 
 ```ruby
+# ruby
 x = NON.touch.x 0
 y = NON.touch.y 1
+```
+
+```lua
+-- lua
+x = NON.touch.x(0)
+y = NON.touch.y(1)
 ```
