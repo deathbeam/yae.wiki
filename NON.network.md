@@ -25,7 +25,7 @@ server.bind 54555, 54777
 ```lua
 -- lua
 server = NON.network.server()
-server.bind(54555, 54777)
+server:bind(54555, 54777)
 ```
 
 ## Connecting a client ##
@@ -41,7 +41,7 @@ client.connect 5000, "192.168.0.4", 54555, 54777
 ```lua
 -- lua
 client = NON.network.client()
-client.connect(5000, "192.168.0.4", 54555, 54777)
+client:connect(5000, "192.168.0.4", 54555, 54777)
 ```
 
 In this example, the `connect` method blocks for a maximum of 5000 milliseconds. If it times out or connecting otherwise fails, an exception is thrown (handling not shown).
@@ -63,9 +63,9 @@ client.sendTCP buffer.read
 ```lua
 -- lua
 buffer = NON.network.buffer()
-buffer.writeString("Hello World")
+buffer:writeString("Hello World")
 
-client.sendTCP(buffer.read())
+client:sendTCP(buffer.read())
 ```
 
 ### Receiving data ###
@@ -84,7 +84,7 @@ end
 -- lua
 function connected(connection, data)
     buffer = NON.network.buffer(data)
-    print(buffer.readString())
+    print(buffer:readString())
 end
 ```
 
@@ -98,8 +98,8 @@ client.start
 
 ```lua
 -- lua
-server.start()
-client.start()
+server:start()
+client:start()
 ```
 
 ## TCP and UDP ##

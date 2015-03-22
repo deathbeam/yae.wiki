@@ -178,8 +178,8 @@ child = NON.files.open("data/sounds/").child "myaudiofile.mp3"
 
 ```lua
 -- lua
-parent = NON.files.open("data/graphics/myimage.png").parent()
-child = NON.files.open("data/sounds/").child("myaudiofile.mp3")
+parent = NON.files.open("data/graphics/myimage.png"):parent()
+child = NON.files.open("data/sounds/"):child("myaudiofile.mp3")
 ```
 
 `parent` would point to `"data/graphics/"`, child would point to `data/sounds/myaudiofile.mp3"`.
@@ -241,10 +241,10 @@ NON.files.remove "mylocalcopy.txt"
 ```lua
 -- lua
 from = NON.files.open "myresource.txt"
-from.copyTo(NON.files.open("myexternalcopy.txt", "external"))
+from:copyTo(NON.files.open("myexternalcopy.txt", "external"))
 
-NON.files.open("myexternalcopy.txt").rename("mycopy.txt")
-NON.files.open("mycopy.txt").moveTo(NON.files.open("mylocalcopy.txt"))
+NON.files.open("myexternalcopy.txt"):rename("mycopy.txt")
+NON.files.open("mycopy.txt"):moveTo(NON.files.open("mylocalcopy.txt"))
 
 NON.files.remove("mylocalcopy.txt")
 ```
