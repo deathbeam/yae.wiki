@@ -22,7 +22,7 @@ NÖN is using a lot of third party to provide its functionality:
 </tr>
 
 <tr>
-<td><a href="http://www.gradle.org/"><img style="max-width:200px" src="https://www.gradle.org/media/gradle.png"/></a></td>
+<td><a href="http://www.luaj.org/"><img style="max-width:200px" src="https://bitbucket-assetroot.s3.amazonaws.com/c/photos/2014/Apr/08/luaj-logo-4092842714-3_avatar.png"/></a></td>
 <td><a href="http://www.jruby.org/"><img style="max-width:200px" src="http://jruby.org/images/jruby-logo.png"/></a></td>
 </tr>
 
