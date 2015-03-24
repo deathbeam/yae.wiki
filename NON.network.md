@@ -115,12 +115,12 @@ In this code we will broadcast a UDP message on the LAN to discover any servers 
 
 ```lua
 -- lua
-address = client.discoverHost(54777, 5000)
+address = client:discoverHost(54777, 5000)
 ```
 
 ```moonscript
 -- moonscript
-address = client.discoverHost 54777, 5000
+address = client\discoverHost 54777, 5000
 ```
 
 This will print the address of the first server found running on UDP port 54777. The call will block for up to 5000 milliseconds, waiting for a response.
