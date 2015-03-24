@@ -2,18 +2,18 @@
 
 The `image` method decodes an image file and loads it into GPU memory. The image's dimensions must be a power of two (16x16, 64x256, etc).
 
-```ruby
-# ruby
-@image = NON.graphics.image "image.png"
-...
-NON.graphics.draw @image, x: 10, y: 10
-```
-
 ```lua
 -- lua
-image = NON.graphics.image("image.png")
+image = non.graphics.image("image.png")
 ...
-NON.graphics.draw(image, {x=10, y=10})
+non.graphics.draw(image, {x=10, y=10})
+```
+
+```moonscript
+-- moonscript
+image = non.graphics.image "image.png"
+...
+non.graphics.draw image, x: 10, y: 10
 ```
 
 Here an image is created and passed to a `graphics` to be drawn. The image will be drawn in a rectangle positioned at 10,10 with a width and height equal to the size of the image. `draw(object)` has many methods for drawing an image:
@@ -35,14 +35,14 @@ Here an image is created and passed to a `graphics` to be drawn. The image will 
 
 Drawing text is super simple and looks like this:
 
-```ruby
-# ruby
-NON.graphics.print "Hi!", x: 10, y: 10
-```
-
 ```lua
 -- lua
-NON.graphics.print("Hi!", {x=10, y=10})
+non.graphics.print("Hi!", {x=10, y=10})
+```
+
+```moonscript
+-- moonscript
+non.graphics.print "Hi!", x: 10, y: 10
 ```
 
 Here a text is loaded and passed to a `graphics` to be printed. The text will be drawn in a rectangle positioned at 10,10. `print(object)` has many methods for printing a text:
@@ -60,18 +60,18 @@ Here a text is loaded and passed to a `graphics` to be printed. The text will be
 
 When a texture or text is drawn, it can be tinted a color (in this example we will use red color):
 
-```ruby
-# ruby
-NON.graphics.set_color(255, 0, 0, 255)
-NON.graphics.print "Hi!", x: 10, y: 10
-NON.graphics.draw @image, x: 10, y: 20
-```
-
 ```lua
 -- lua
-NON.graphics.setColor(255, 0, 0, 255)
-NON.graphics.print("Hi!", {x=10, y=10})
-NON.graphics.draw(image, {x=10, y=20})
+non.graphics.setColor(255, 0, 0, 255)
+non.graphics.print("Hi!", {x=10, y=10})
+non.graphics.draw(image, {x=10, y=20})
+```
+
+```moonscript
+-- moonscript
+non.graphics.setColor 255, 0, 0, 255
+non.graphics.print "Hi!", x: 10, y: 10
+non.graphics.draw image, x: 10, y: 20
 ```
 
 This shows how to draw an image or a text with a tint color. The color values here are described using RGBA values between 1 and 0. Alpha is ignored if blending is disabled.

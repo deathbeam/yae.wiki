@@ -6,14 +6,14 @@ Key-codes alone do not give us information about which character the user actual
 
 Polling for input from a Keyboard is done with just one simple line of code, like below.
 
-```ruby
-# ruby
-pressed = NON.keyboard.down "A"
-```
-
 ```lua
 -- lua
-pressed = NON.keyboard.down("A")
+pressed = non.keyboard.down("A")
+```
+
+```moonscript
+-- moonscript
+pressed = non.keyboard.down "A"
 ```
 
 ### Showing/hiding keyboard ###
@@ -22,24 +22,24 @@ To show or hide on screen keyboard (Android and iOS only), you can do following
 
 To show keyboard:
 
-```ruby
-# ruby
-NON.keyboard.show
-```
-
 ```lua
 -- lua
-NON.keyboard.show()
+non.keyboard.show()
+```
+
+```moonscript
+-- moonscript
+non.keyboard.show!
 ```
 
 and to hide it again:
 
-```ruby
-# ruby
-NON.keyboard.hide
-```
-
 ```lua
 -- lua
-NON.keyboard.hide()
+non.keyboard.hide()
+```
+
+```moonscript
+-- moonscript
+non.keyboard.hide!
 ```

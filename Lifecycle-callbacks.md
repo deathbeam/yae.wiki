@@ -3,26 +3,26 @@ A non project has a well defined life-cycle, governing the states of an applicat
 ## Events and overloading ##
 An application developer hooks into these life-cycle events by overloading specific NÖN function in main script:
 
-```ruby
-# ruby
-def ready; end
-def update(dt); end
-def draw; end
-def resize(w, h); end
-def pause; end
-def resume; end
-def quit; end
-```
-
 ```lua
 -- lua
-function ready() end
-function update(dt) end
-function draw() end
-function resize(w, h) end
-function pause() end
-function resume() end
-function quit() end
+function non.ready() end
+function non.update(dt) end
+function non.draw() end
+function non.resize(w, h) end
+function non.pause() end
+function non.resume() end
+function non.quit() end
+```
+
+```moonscript
+-- moonscript
+non.ready = ->
+non.update = (dt) ->
+non.draw = ->
+non.resize = (w, h) ->
+non.pause = ->
+non.resume = ->
+non.quit = ->
 ```
 
 Once overloaded, the methods will be called as follows:

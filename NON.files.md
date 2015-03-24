@@ -13,7 +13,7 @@
 ## Introduction ##
 NÖN applications run on three different platforms: desktop systems (Windows, Linux, Mac OS X, headless), Android, and iOS. Each of these platforms handles file I/O a little differently. 
 
-NON.files module provides the ability to:
+non.files module provides the ability to:
 
   * Read from a file
   * Write to a file
@@ -65,66 +65,66 @@ Absolute and classpath files are mostly used for tools such as desktop editors, 
 ## Checking Storage paths ##
 The different storage types might not be available depending on the platform your application runs on. You can query the root paths for external and local storage:
 
-```ruby
-# ruby
-ext_root = NON.files.get_external_path
-loc_root = NON.files.get_internal_path
-```
-
 ```lua
 -- lua
-extRoot = NON.files.getExternalPath
-locRoot = NON.files.getInternalPath
+extRoot = non.files.getExternalPath()
+locRoot = non.files.getInternalPath()
+```
+
+```moonscript
+-- moonscript
+extRoot = non.files.getExternalPath!
+locRoot = non.files.getInternalPath!
 ```
 
 ## Obtaining files ##
 A `File` is obtained by using one of the aforementioned types directly from the *Files* module.
 The following code obtains a handle for the internal myfile.txt file.
 
-```ruby
-# ruby
-file = NON.files.open "data/myfile.txt"
-```
-
 ```lua
 -- lua
-file = NON.files.open("data/myfile.txt")
+file = non.files.open("data/myfile.txt")
+```
+
+```moonscript
+-- moonscript
+file = non.files.open "data/myfile.txt"
 ```
 
 The “myfile.txt” file is located in the directory where the compiled classes reside or the included jar files.
 
-```ruby
-# ruby
-file = NON.files.open "myfile.txt", :classpath
-```
-
 ```lua
 -- lua
-file = NON.files.open("myfile.txt", "classpath")
+file = non.files.open("myfile.txt", "classpath")
+```
+
+```moonscript
+-- moonscript
+file = non.files.open "myfile.txt", "classpath"
 ```
 
 In this case, “`myfile.txt`” needs to be in the users’ [home directory](http://wikipedia.org/wiki/Home_directory) (`/home/<user>/myfile.txt` on Linux, `/Users/<user>/myfile.txt` on OSX and `C:\Users\<user>\myfile.txt` on Windows) on desktop, and in the root of the SD card on Android.
 
-```ruby
-# ruby
-file = NON.files.open "myfile.txt", :external
-```
-
 ```lua
 -- lua
-file = NON.files.open("myfile.txt", "external")
+file = non.files.open("myfile.txt", "external")
+```
+
+```moonscript
+-- moonscript
+file = non.files.open "myfile.txt", "external"
 ```
 
 In the case of absolute file handle, the file has to be exactly where the full path points. In `/some_dir/subdir/` of the current drive on Windows or the exact path on linux, MacOS and Android.
 
-```ruby
-# ruby
-file = NON.files.open "/some_dir/subdir/myfile.txt", :absolute
-```
-
 ```lua
 -- lua
-file = NON.files.open("/some_dir/subdir/myfile.txt", "absolute")
+file = non.files.open("/some_dir/subdir/myfile.txt", "absolute")
+```
+
+```moonscript
+-- moonscript
+file = non.files.open "/some_dir/subdir/myfile.txt", "absolute"
 ```
 
 File instances are passed to methods of classes the are responsible for reading and writing data.
@@ -134,34 +134,34 @@ Sometimes it is necessary to check for the existence of a specific file or list 
 
 Here's an example that checks whether a specific file exists and whether a file is actually a directory or not.
 
-```ruby
-# ruby
-exists = NON.files.exists "doitexist.txt"
-is_directory = NON.files.is_directory "test/"
-```
-
 ```lua
 -- lua
-exists = NON.files.exists("doitexist.txt")
-isDirectory = NON.files.isDirectory("test/")
+exists = non.files.exists("doitexist.txt")
+isDirectory = non.files.isDirectory("test/")
+```
+
+```moonscript
+-- moonscript
+exists = non.files.exists "doitexist.txt"
+isDirectory = non.files.isDirectory "test/"
 ```
 
 Listing a directory is equally simple:
 
-```ruby
-# ruby
-files = NON.files.list "mylocaldir/", :local
-
-files.each {|file| }
-```
-
 ```lua
 -- lua
-files = NON.files.list("mylocaldir/", "local")
+files = non.files.list("mylocaldir/", "local")
 
 for file in files do
 
 end
+```
+
+```moonscript
+-- moonscript
+files = non.files.list "mylocaldir/", "local"
+
+for file in files
 ```
 
 **WARNING**: If you don't specify a folder the list will be empty.
@@ -170,16 +170,16 @@ end
 
 We can also ask for the parent directory of a file or create a File for a file in a directory (aka "child").
 
-```ruby
-# ruby
-parent = NON.files.open("data/graphics/myimage.png").parent
-child = NON.files.open("data/sounds/").child "myaudiofile.mp3"
-```
-
 ```lua
 -- lua
-parent = NON.files.open("data/graphics/myimage.png"):parent()
-child = NON.files.open("data/sounds/"):child("myaudiofile.mp3")
+parent = non.files.open("data/graphics/myimage.png"):parent()
+child = non.files.open("data/sounds/"):child("myaudiofile.mp3")
+```
+
+```moonscript
+-- moonscript
+parent = non.files.open("data/graphics/myimage.png").parent!
+child = non.files.open("data/sounds/").child "myaudiofile.mp3"
 ```
 
 `parent` would point to `"data/graphics/"`, child would point to `data/sounds/myaudiofile.mp3"`.
@@ -189,64 +189,64 @@ There are many more methods in File that let you check for specific attributes o
 ## Reading from a File ##
 After obtaining a File, we can either pass it to a class that knows how to load content from the file (e.g. an image), or read it ourselves. The latter is done through any of the input methods in the File class. The following example illustrates how to load text from an internal file:
 
-```ruby
-# ruby
-text = NON.files.read "myfile.txt"
+```lua
+-- lua
+text = non.files.read("myfile.txt")
 ```
 
-```ruby
--- lua
-text = NON.files.read("myfile.txt")
+```moonscript
+-- moonscript
+text = non.files.read "myfile.txt"
 ```
 
 ## Writing to a File ##
 Similarly to reading files, File also provides methods to write to a file. Note that only the local, external and absolute file types support writing to a file. Writing a string to a file works as follows:
 
-```ruby
-# ruby
-NON.files.write "myfile.txt", "My god, it's full of stars", :local
-```
-
 ```lua
 -- lua
-NON.files.write("myfile.txt", "My god, it's full of stars", "local")
+non.files.write("myfile.txt", "My god, it's full of stars", "local")
+```
+
+```moonscript
+-- moonscript
+non.files.write "myfile.txt", "My god, it's full of stars", "local"
 ```
 
 And to append text to file, simply use append methods
 
-```ruby
-# ruby
-NON.files.append "myfile.txt", "My god, another stars", :local
-```
-
 ```lua
 -- lua
-NON.files.append("myfile.txt", "My god, another stars", "local")
+non.files.append("myfile.txt", "My god, another stars", "local")
+```
+
+```moonscript
+-- moonscript
+non.files.append "myfile.txt", "My god, another stars", "local"
 ```
 
 ## Deleting, Copying, Renaming and Moving Files/Directories ##
 These operations are again only possible for writable file types (local, external, absolute). Note however, that the source for a copying operation can also be a read only File. A few examples:
 
-```ruby
-# ruby
-from = NON.files.open "myresource.txt"
-from.copy_to NON.files.open("myexternalcopy.txt", :external)
-
-NON.files.open("myexternalcopy.txt").rename "mycopy.txt"
-NON.files.open("mycopy.txt").move_to NON.files.open("mylocalcopy.txt")
-
-NON.files.remove "mylocalcopy.txt"
-```
-
 ```lua
 -- lua
-from = NON.files.open "myresource.txt"
-from:copyTo(NON.files.open("myexternalcopy.txt", "external"))
+from = non.files.open("myresource.txt")
+from:copyTo(non.files.open("myexternalcopy.txt", "external"))
 
-NON.files.open("myexternalcopy.txt"):rename("mycopy.txt")
-NON.files.open("mycopy.txt"):moveTo(NON.files.open("mylocalcopy.txt"))
+non.files.open("myexternalcopy.txt"):rename("mycopy.txt")
+non.files.open("mycopy.txt"):moveTo(non.files.open("mylocalcopy.txt"))
 
-NON.files.remove("mylocalcopy.txt")
+non.files.remove("mylocalcopy.txt")
+```
+
+```moonscript
+-- moonscript
+from = non.files.open "myresource.txt"
+from\copyTo non.files.open("myexternalcopy.txt", "external")
+
+non.files.open("myexternalcopy.txt")\rename "mycopy.txt"
+non.files.open("mycopy.txt")\moveTo non.files.open("mylocalcopy.txt")
+
+non.files.remove "mylocalcopy.txt"
 ```
 
 Note that source and target can be files or directories.

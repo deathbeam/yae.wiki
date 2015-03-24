@@ -5,14 +5,14 @@ Acceleration is measured in meters per second per second (m/s²). If an axis is 
 ## Querying Current/Native Orientation ##
 If your game needs to know the current orientation of the device, the following method can be used:
 
-```ruby
-# ruby
-orientation = NON.accelerometer.orientation
-```
-
 ```lua
 -- lua
-orientation = NON.accelerometer.orientation()
+orientation = non.accelerometer.orientation()
+```
+
+```moonscript
+-- moonscript
+orientation = non.accelerometer.orientation!
 ```
 
 This will return a value of 0, 90, 180 or 270, giving you the angular difference between the current orientation and the native orientation.
@@ -21,22 +21,22 @@ This will return a value of 0, 90, 180 or 270, giving you the angular difference
 
 Accelerometer readings can be accessed via polling:
 
-```ruby
-# ruby
-x, y, z = NON.accelerometer.rotation
-
-x = NON.accelerometer.x
-y = NON.accelerometer.y
-z = NON.accelerometer.z
-```
-
 ```lua
 -- lua
-x, y, z = NON.accelerometer.rotation()
+x, y, z = non.accelerometer.rotation()
 
-x = NON.accelerometer.x()
-y = NON.accelerometer.y()
-z = NON.accelerometer.z()
+x = non.accelerometer.x()
+y = non.accelerometer.y()
+z = non.accelerometer.z()
+```
+
+```moonscript
+-- moonscript
+x, y, z = non.accelerometer.rotation!
+
+x = non.accelerometer.x!
+y = non.accelerometer.y!
+z = non.accelerometer.z!
 ```
 
 Platforms or devices that don't have accelerometer support will return zero.
