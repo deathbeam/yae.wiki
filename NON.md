@@ -146,5 +146,4 @@ end
 -- moonscript
 if something
   non.quit!
-end
 ```
