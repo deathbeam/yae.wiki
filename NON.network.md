@@ -84,7 +84,7 @@ end
 -- moonscript
 non.connected = (connection, data) ->
     buffer = non.network.buffer data
-    print buffer\readString
+    print buffer\readString!
 ```
 
 To receive data, we must start listening thread:
