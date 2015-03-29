@@ -23,4 +23,18 @@ jar cvfe bin/non.jar Main -C lib .
 
 Above commands will create `non.jar` executable in `bin/` directory.
 
-And we are done. Now add contents of `bin/` directory to your PATH variable and you are ready to use NÖN. Simple, right?
+## Building documentation ##
+
+To build documentation, you will need to have LDoc installed:
+
+```shell
+luarocks install ldoc
+```
+
+Then, navigate to `docs/` directory and run
+
+```shell
+ldoc .
+```
+
+Documentation will be then built to `docs/doc/` directory.
