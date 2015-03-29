@@ -2,7 +2,7 @@
 
 To install NÖN, you will need
 
-  * [RubyGems](https://www.rubygems.org/) or [LuaRocks](https://www.luarocks.org/)
+  * [LuaRocks](https://www.luarocks.org/)
 
 To target **Windows, Linux, Mac OS X and Android** you will need:
 
@@ -17,9 +17,10 @@ To **additionally target iOS** you will also need:
 
 Follow these simple steps to setup your first no nonsense game:
 
-  * Install NÖN CLI via `gem install non` or `luarocks install non` command
+  * Make sure you have LuaRocks and JDK installed (don't forget to restart your PC after finishing installation)
+  * Install NÖN CLI via `luarocks install non` command
   * From command line navigate to place where you want to have your project stored.
-  * Run `non hello ruby` to generate Hello World project in Ruby or `non hello lua` to generate Hello World project in Lua.
+  * Run `non hello lua` to generate Hello World project in Lua or `non hello moon` to generate Hello World project in MoonScript.
 
 ## Project layout ##
 
@@ -27,12 +28,13 @@ After successfully making above steps, your directory structure should now look 
 
   - path/
     - .non/
-    - data/
-      - main.rb/main.lua
+    - assets/
+      - main.moon/main.lua
     - config.yml
 
 All your application's assets should be stored in the project folder.
-__note__ .non/ is only temporary folder, don't worry about it or its contents.
+
+__note__ .non/ is only temporary folder, don't worry about it or its contents (but deleting it slows down build times, so try to avoid doing it).
 
 ## Configuration ##
 
@@ -53,4 +55,4 @@ And now, let's explain them:
   
 __note__ This is only very basic configuration file. config.yml have also more advanced configuration features, but that is story for another tutorial.
 
-And this should be everything for start. Now, you should navigate to [[Lifecycle callbacks]] tutorial to get some basic understanding of callbacks and application lifecycle.
+And this should be everything for start.

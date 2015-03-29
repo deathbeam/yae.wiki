@@ -9,10 +9,10 @@ This article will show you how you can run your application from the command lin
  * [Packaging Desktop](#packaging-for-the-desktop)
  * [Packaging Android](#packaging-for-android)
  * [Packaging iOS](#packaging-for-ios)
-* [**Common problems**](#common-problem)
+* [**Common problems**](#common-problems)
 
 ## Running the project ##
-Gradle let's you easily run a project from the commandline. Just use the gradlew command specify your target platform and the run command for that platform.
+NÖN let's you easily run a project from the commandline. Just use the non command specify your target platform and the run command for that platform.
 
 [**Desktop**](#running-the-desktop-project) - [**Android**](#running-the-android-project) - [**iOS**](#running-the-ios-project)
 
@@ -44,7 +44,7 @@ This will create a runnable JAR file located in the `build/desktop/` folder. It 
 ### Packaging for Android ###
 `non build android`
 
-This will create an unsigned APK file in the `build/android/` folder. You can install this APK file on any Android device that allows [installation from unknown sources](http://developer.android.com/distribute/open.html#unknown-sources). For distribution on the Google Play Store you have to [sign your APK](http://developer.android.com/tools/publishing/app-signing.html). The APK build by the above command is already in release mode, you you only need to follow the steps for keytool and jarsigner. 
+This will create an unsigned APK file in the `build/android/` folder. You can install this APK file on any Android device that allows [installation from unknown sources](http://developer.android.com/distribute/open.html#unknown-sources). For distribution on the Google Play Store you have to .sign your APK. See [[Signing your application]] guide.
 
 ### Packaging for iOS ###
 `non build ios`
@@ -53,5 +53,8 @@ This will create an IPA in the `build/ios/` folder that you distribute to the Ap
 
 ## Common problems ##
 
-* **Slow build for android** - It is because we are using multi-dexing what is slow and Ruby backend (JRuby) contains a lot of code. We cannot do anything to fix it, so you must just wait few minutes and wait till it compiles.
-* **AVG** - When running `build desktop` antivirus will cause this to fail. Add an exception to your antivirus to allow access.
+**Important**: If you are encountering any sort of problem, try running `non clean` to clean all temporary data, most of times this simple task can solve it.
+
+  * **Build failing with `moonc` error** - Can happen on Windows. Just run `luarocks remove moonscript` and download latest [MoonScript Windows binaries](http://moonscript.org).
+  * **AVG** - When running `build desktop` antivirus will cause this to fail. Add an exception to your antivirus to allow access.
+  * **Cannot build for iOS** - To make games for iOS you will need to own Mac (thanks to apple). See [[Getting started]] guide.
