@@ -37,4 +37,4 @@ Then, navigate to `docs/` directory and run
 ldoc .
 ```
 
-Documentation will be then built to `docs/doc/` directory.
+Documentation will be then built to `doc/doc/` directory.
