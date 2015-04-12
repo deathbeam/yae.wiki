@@ -6,35 +6,22 @@ First, you will need to have
 
 Then, if you sucesfully set your JAVA_HOME and added your Java installation to PATH variable, we can start compiling.
 
-## Compiling ##
+## Compiling and installing ##
 
-To compile NÖN, we must build `non.jar` executable. To do this, simply navigate to root of NÖN source code, what you can download using this command:
+At first, simply navigate to root of NÖN source code, what you can download using this command:
 
 ```shell
 git clone https://github.com/non2d/non.git
 ```
 
-then you can call these 2 commands from command-line:
+now you can
 
-```shell
-javac lib/*.java
-jar cvfe bin/non.jar Main -C lib .
-```
+* call `install` from command-line
+* or double-click "install" script if on Unix
+* or double-click "install.bat" script if on Windows
 
-Above commands will create `non.jar` executable in `bin/` directory.
+Above commands will
 
-## Building documentation ##
-
-To build documentation, you will need to have LDoc installed:
-
-```shell
-luarocks install ldoc
-```
-
-Then, navigate to `docs/` directory and run
-
-```shell
-ldoc .
-```
-
-Documentation will be then built to `doc/doc/` directory.
+* compile and create `non.jar` in `bin/` directory.
+* compile and install `io.nononsense.core` to your local Maven repository
+* install `non-dev-1` luarock
