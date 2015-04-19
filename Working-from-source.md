@@ -14,7 +14,7 @@ At first, simply navigate to root of NÖN source code, what you can download usi
 git clone https://github.com/non2d/non.git
 ```
 
-now you can
+now navigate into `tools/` directory. Then you can
 
 * call `install` from command-line
 * or double-click "install" script if on Unix
@@ -25,4 +25,4 @@ Above commands will
 * compile and create `non.jar` in `bin/` directory.
 * compile and install `io.nononsense.thirdparty` to your local Maven repository
 * compile and install `io.nononsense.core` to your local Maven repository
-* install `non-dev-1` luarock
+* install `non-dev-1` rock
