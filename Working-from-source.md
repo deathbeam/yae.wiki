@@ -7,11 +7,13 @@ First, you will need to have
 
 Then, if you sucesfully set your JAVA_HOME and added your Java installation to PATH variable, we can start compiling.
 
-## Installing latest development version from LuaRocks ##
+## Using LuaRocks server ##
 
 ```shell
 luarocks install --server=http://luarocks.org/dev non
 ```
+
+Above will install latest development version from this repository, so it is basically simplified version of what can be seen below.
 
 ## Manually compiling and installing ##
 
