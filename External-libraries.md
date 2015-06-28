@@ -21,14 +21,14 @@ We will use `java` module to load some dependency code. We will try to use Commo
 
 ```lua
 function non.ready()
-  fsu = java.bind("org.apache.commons.io.FileSystemUtils")
+  fsu = java.require("org.apache.commons.io.FileSystemUtils")
   freeSpace = fsu:freeSpaceKb()
 end
 ```
 
 ```moonscript
 non.ready = ->
-  fsu = java.bind "org.apache.commons.io.FileSystemUtils"
+  fsu = java.require "org.apache.commons.io.FileSystemUtils"
   freeSpace = fsu\freeSpaceKb!
 ```
 
