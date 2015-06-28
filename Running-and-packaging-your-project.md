@@ -17,17 +17,17 @@ NÖN let's you easily run a project from the commandline. Just use the non comma
 [**Desktop**](#running-the-desktop-project) - [**Android**](#running-the-android-project) - [**iOS**](#running-the-ios-project)
 
 ### Running the desktop project ###
-`non start desktop`
+`non run desktop`
 
 This compiles your core and desktop project, and runs the desktop starter. The working directory is the android project's assets folder!
 
 ### Running the Android project ###
-`non start android`
+`non run android`
 
 This task will create a debug APK of your application, install it on the first connected emulator or device and start the main activity.
 
 ### Running the iOS project ###
-`non start ios`
+`non run ios`
 
 This command will launch your app on an iPhone simulator. Note that the first time you run your iOS project, the compilation will take a long time. Compilation time will decrease significantly on subsequent runs!
 
@@ -37,17 +37,17 @@ Every platform has a different kind of distribution format. In this section we'l
 [**Desktop**](#packaging-for-the-desktop) - [**Android**](#packaging-for-android) - [**iOS**](#packaging-for-ios)
 
 ### Packaging for the desktop ###
-`non build desktop`
+`non pack desktop`
 
 This will create a runnable JAR file located in the `build/desktop/` folder. It contains all necessary code as well as all your art assets from the android/assets folder and can be run either by double clicking or on the command line via `java -jar jar-file-name.jar`. Your audience must have a JVM installed for this to work. The JAR will work on Windows, Linux and Mac OS X!
 
 ### Packaging for Android ###
-`non build android`
+`non pack android`
 
 This will create an unsigned APK file in the `build/android/` folder. You can install this APK file on any Android device that allows [installation from unknown sources](http://developer.android.com/distribute/open.html#unknown-sources). For distribution on the Google Play Store you have to .sign your APK. See [[Signing your application]] guide.
 
 ### Packaging for iOS ###
-`non build ios`
+`non pack ios`
 
 This will create an IPA in the `build/ios/` folder that you distribute to the Apple App Store. You can follow Apple's guide on [app store distribution](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/Introduction/Introduction.html)
 
@@ -55,7 +55,6 @@ This will create an IPA in the `build/ios/` folder that you distribute to the Ap
 
 **Important**: If you are encountering any sort of problem, try running `non clean` to clean all temporary data, most of times this simple task can solve it.
 
-  * **non.jar file not found or permission denied** - If you are facing this problem and you are running Linux, try to put `sudo` before your commands or login as superuser
   * **Build failing with `moonc` error** - Can happen on Windows. Just run `luarocks remove moonscript` and download latest [MoonScript Windows binaries](http://moonscript.org).
   * **Build failing without any message** - Just run your task again like this `non -d <task>` where -d is debug switch and <task> is your task name. For example to build your project with debugging enabled, simply run this `non -d build`
   * **AVG** - When running `build desktop` antivirus will cause this to fail. Add an exception to your antivirus to allow access.
