@@ -20,7 +20,7 @@ Follow these simple steps to setup your first no nonsense game:
   * Make sure you have LuaRocks and JDK installed (don't forget to restart your PC after finishing installation)
   * Install NÖN CLI via `luarocks install non` command
   * From command line navigate to place where you want to have your project stored.
-  * Run `non hello lua` to generate Hello World project in Lua or `non hello moon` to generate Hello World project in MoonScript.
+  * Run `non init lua` to generate Hello World project in Lua or `non init moon` to generate Hello World project in MoonScript.
 
 ## Project layout ##
 
@@ -30,6 +30,7 @@ After successfully making above steps, your directory structure should now look 
     - .non/
     - assets/
       - main.moon/main.lua
+      - lint_config.lua
     - config.yml
 
 All your application's assets should be stored in the project folder.
