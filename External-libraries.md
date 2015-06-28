@@ -17,18 +17,18 @@ Now, try to start your project. Message stating that engine is downloading "comm
 
 ## Using dependencies in Lua/MoonScript ##
 
-We will use `non.java` module to load some dependency code. We will try to use Commons IO to get us available storage space on our drive. So, let´s go.
+We will use `java` module to load some dependency code. We will try to use Commons IO to get us available storage space on our drive. So, let´s go.
 
 ```lua
 function non.ready()
-  fsu = non.java.bind("org.apache.commons.io.FileSystemUtils")
+  fsu = java.bind("org.apache.commons.io.FileSystemUtils")
   freeSpace = fsu:freeSpaceKb()
 end
 ```
 
 ```moonscript
 non.ready = ->
-  fsu = non.java.bind "org.apache.commons.io.FileSystemUtils"
+  fsu = java.bind "org.apache.commons.io.FileSystemUtils"
   freeSpace = fsu\freeSpaceKb!
 ```
 
