@@ -17,13 +17,13 @@ NÖN is using a lot of third party to provide its functionality:
 <table>
 
 <tr>
-<td><a href="http://libgdx.badlogicgames.com/"><img style="max-width:200px" src="http://libgdx.badlogicgames.com/img/logo.png"/></a></td>
-<td><a href="https://github.com/EsotericSoftware/kryonet/"><img style="max-width:200px" src="https://raw.github.com/wiki/EsotericSoftware/kryonet/images/logo.jpg"/></a></td>
+<td><a href="http://libgdx.badlogicgames.com/"><img width=200px src="http://libgdx.badlogicgames.com/img/logo.png"/></a></td>
+<td><a href="http://www.luaj.org/"><img width=200px src="https://bitbucket-assetroot.s3.amazonaws.com/c/photos/2014/Apr/08/luaj-logo-4092842714-3_avatar.png"/></a></td>
 </tr>
 
 <tr>
-<td><a href="http://www.luaj.org/"><img style="max-width:200px" src="https://bitbucket-assetroot.s3.amazonaws.com/c/photos/2014/Apr/08/luaj-logo-4092842714-3_avatar.png"/></a></td>
-<td><a href="http://www.jruby.org/"><img style="max-width:200px" src="http://jruby.org/images/jruby-logo.png"/></a></td>
+<td><a href="http://moonscript.org/"><img width=200px src="http://moonscript.org/images/logo.png"/></a></td>
+<td><a href="http://gradle.org/"><img width=200px src="https://gradle.org/wp-content/uploads/2015/03/GradleLogoReg.png"/></a></td>
 </tr>
 
 </table>
