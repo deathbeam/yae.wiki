@@ -2,7 +2,7 @@
 
 To install NÖN, you will need
 
-  * [LuaRocks](https://www.luarocks.org/)
+  * [LuaRocks](https://github.com/keplerproject/luarocks/wiki/Download)
 
 To target **Windows, Linux, Mac OS X and Android** you will need:
 
