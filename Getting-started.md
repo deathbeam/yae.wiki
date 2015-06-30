@@ -35,7 +35,7 @@ Choose directory, where your future project should reside and open it in console
 non init
 ```
 
-To initialize your project in current directory. You can use `non init lua` or `non init moon` to specify for which language will be project generated. Default is MoonScript.
+To initialize your project in current directory.
 
 ## Project layout ##
 
@@ -44,11 +44,11 @@ After successfully making above steps, your directory structure should now look 
   - path/
     - .non/
     - assets/
-      - main.moon/main.lua
+      - main.moon
       - lint_config.lua
     - config.yml
 
-All your application's assets should be stored in the project folder.
+All your application's assets should be stored in the assets folder.
 
 __note__ .non/ is only temporary folder, don't worry about it or its contents (but deleting it slows down build times, so try to avoid doing it).
 
