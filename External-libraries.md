@@ -15,16 +15,9 @@ As you can see, library names are delimited by `:`. First bit is dependency main
 
 Now, try to start your project. Message stating that engine is downloading "commons-io:commons-io:2.4" should appear. Your project should succesfully start. You do not see anything new? That´s fine.
 
-## Using dependencies in Lua/MoonScript ##
+## Using dependencies in MoonScript ##
 
 We will use `java` module to load some dependency code. We will try to use Commons IO to get us available storage space on our drive. So, let´s go.
-
-```lua
-function non.ready()
-  fsu = java.require("org.apache.commons.io.FileSystemUtils")
-  freeSpace = fsu:freeSpaceKb()
-end
-```
 
 ```moonscript
 non.ready = ->
