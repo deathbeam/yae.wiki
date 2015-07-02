@@ -7,5 +7,6 @@
  * [[Signing your application]]
  * [[External libraries]]
  * [Examples](https://github.com/nondev/non-examples)
+ * [[Sublime Text integration]]
  * [Documentation](http://nondev.io/doc/)
  * [[Working from source]]
