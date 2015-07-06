@@ -35,7 +35,7 @@ Choose directory, where your future project should reside and open it in console
 non init "My Project"
 ```
 
-To initialize your project in current directory. Replace "My Project" with anything you like to use as name for your game or application.
+To initialize your project in current directory. Replace `My Project` with anything you like to use as name for your game or application.
 
 ## Project layout ##
 
