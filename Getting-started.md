@@ -69,6 +69,6 @@ And now, let's explain them:
   * **package**: Project package used as unique identifier for your application.
   * **version**: Project version, used mainly internally.
   
-__note__ This is only very basic configuration file. config.yml have also more advanced configuration features, but that is story for another tutorial.
+**Note:** This is only very basic configuration file. config.yml have also more advanced configuration features, but that is story for another tutorial.
 
 And this should be everything for start.
