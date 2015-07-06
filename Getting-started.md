@@ -32,10 +32,10 @@ luarocks install --server=http://luarocks.org/dev non
 Choose directory, where your future project should reside and open it in console. Here, run this command:
 
 ```
-non init
+non init "My Project"
 ```
 
-To initialize your project in current directory.
+To initialize your project in current directory. Replace "My Project" with anything you like to use as name for your game or application.
 
 ## Project layout ##
 
@@ -48,9 +48,9 @@ After successfully making above steps, your directory structure should now look 
       - lint_config.lua
     - config.yml
 
-All your application's assets should be stored in the assets folder.
+All your application's resources should be stored in the `assets` folder.
 
-__note__ .non/ is only temporary folder, don't worry about it or its contents (but deleting it slows down build times, so try to avoid doing it).
+**Note:** `.non` is only temporary folder, don't worry about it or its contents (it contains cached data from previous builds to decrease build times, so when not needed, try to avoid removing it).
 
 ## Configuration ##
 
@@ -58,8 +58,8 @@ All configuration settings (and a lot more!) are stored in `config.yml`. So now,
 
 ```yaml
 ---
-  name: "Hello World"
-  package: "non.examples.helloworld"
+  name: "My Project"
+  package: "com.username.my_project"
   version: "1.0.0"
 ```
 
