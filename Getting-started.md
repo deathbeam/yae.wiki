@@ -71,4 +71,10 @@ And now, let's explain them:
   
 **Note:** This is only very basic configuration file. config.yml have also more advanced configuration features, but that is story for another tutorial.
 
-And this should be everything for start.
+And this should be everything for start. To test your project, simply run this command:
+
+```
+non run
+```
+
+in root of your project directory. You can read more about running and packaging in [this tutorial](https://github.com/nondev/non/wiki/Running-and-packaging-your-project).
