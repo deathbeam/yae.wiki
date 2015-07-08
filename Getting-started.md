@@ -45,7 +45,6 @@ After successfully making above steps, your directory structure should now look 
     - .non/
     - assets/
       - main.moon
-      - lint_config.lua
     - config.yml
 
 All your application's resources should be stored in the `assets` folder.
@@ -59,7 +58,7 @@ All configuration settings (and a lot more!) are stored in `config.yml`. So now,
 ```yaml
 ---
   name: "My Project"
-  package: "com.username.my_project"
+  package: "com.user_name.my_project"
   version: "1.0.0"
 ```
 
