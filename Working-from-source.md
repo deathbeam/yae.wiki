@@ -26,7 +26,7 @@ git clone https://github.com/non2d/non.git
 now navigate into the directory where you cloned non. Now all we need to do is call
 
 ```shell
-luarocks make non-dev-1.rockspec
+luarocks make
 ```
 
 ## What is actually happening ##
