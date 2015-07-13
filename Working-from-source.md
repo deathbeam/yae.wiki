@@ -33,7 +33,6 @@ luarocks make non-dev-1.rockspec
 
 Above commands will
 
-* compile and create `non.jar` in `bin/` directory.
-* compile and install `io.nononsense.thirdparty` to your local Maven repository
-* compile and install `io.nononsense.core` to your local Maven repository
+* precompile engine source code to Java bytecode
+* compile and create `non.jar` launcher in `bin/` directory
 * install `non-dev-1` rock
