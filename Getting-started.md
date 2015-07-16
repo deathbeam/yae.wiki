@@ -42,7 +42,7 @@ To initialize your project in current directory. Replace `My Project` with anyth
 After successfully making above steps, your directory structure should now look similar to this:
 
   - path/
-    - .non/
+    - *.non/*
     - assets/
       - main.moon
     - config.yml
