@@ -57,9 +57,9 @@ All configuration settings (and a lot more!) are stored in `config.yml`. So now,
 
 ```yaml
 ---
-  name: "My Project"
-  package: "com.username.myproject"
-  version: "1.0.0"
+  name: My Project
+  package: com.username.myproject
+  version: 1.0.0
 ```
 
 And now, let's explain them:
