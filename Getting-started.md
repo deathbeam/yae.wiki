@@ -1,12 +1,13 @@
 ## Prerequisites ##
 
-To install NÖN, you will need
+To install NÖN, you will need [LuaRocks](https://github.com/keplerproject/luarocks/wiki/Download). If you are on Windows, simply install it using this [installer](https://github.com/rjpcomputing/luaforwindows/releases/latest). If you are on Ubuntu, simply run this command:
 
-  * [LuaRocks](https://github.com/keplerproject/luarocks/wiki/Download)
+```shell
+sudo apt-get update
+sudo apt-get install build-essential luajit luarocks
+```
 
-To target **Windows, Linux, Mac OS X and Android** you will need:
-
-  * [Java Development Kit 7+ (JDK) (6 will not work!)](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+Now, you will need to install [Java Development Kit 7+ (JDK) (6 will not work!)](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
 
 To **additionally target iOS** you will also need:
 
