@@ -2,7 +2,7 @@
 
 To install NÖN, you will need [LuaRocks](https://github.com/keplerproject/luarocks/wiki/Download).
 
-If you are on **Windows**, simply install it using this [installer](https://github.com/rjpcomputing/luaforwindows/releases/latest).
+If you are on **Windows**, simply install it using [this installer](https://github.com/rjpcomputing/luaforwindows/releases/latest).
 
 If you are on **Ubuntu**, run this command:
 ```shell
@@ -16,7 +16,7 @@ brew update
 brew install lua
 ```
 
-Now, you will need to install [Java Development Kit 7+ (JDK) (6 will not work!)](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
+Now, you will need to install [Java Development Kit 7+ (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
 
 To **additionally target iOS** you will also need:
 
