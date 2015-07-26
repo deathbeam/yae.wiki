@@ -9,13 +9,11 @@ choco install lua
 
 If you are on **Ubuntu**, run this command:
 ```shell
-sudo apt-get update
-sudo apt-get install build-essential luarocks
+apt-get install build-essential luarocks
 ```
 
 And if you are on **Mac OS X**, you can install LuaRocks with this command:
 ```shell
-brew update
 brew install lua
 ```
 
