@@ -72,7 +72,7 @@ All configuration settings (and a lot more!) are stored in `config.yml`. So now,
 ---
   name: My Project
   package: com.username.myproject
-  version: 1.0.0
+  version: 1.0
 ```
 
 And now, let's explain them:
