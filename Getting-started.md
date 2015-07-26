@@ -2,7 +2,7 @@
 
 To install NÖN, you will need [LuaRocks](https://github.com/keplerproject/luarocks/wiki/Download).
 
-If you are on Windows, simply install it using this [installer(https://github.com/rjpcomputing/luaforwindows/releases/latest).
+If you are on Windows, simply install it using this [installer](https://github.com/rjpcomputing/luaforwindows/releases/latest).
 
 If you are on Ubuntu, run this command:
 ```shell
