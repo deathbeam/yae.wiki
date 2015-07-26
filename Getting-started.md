@@ -2,15 +2,15 @@
 
 To install NÖN, you will need [LuaRocks](https://github.com/keplerproject/luarocks/wiki/Download).
 
-If you are on Windows, simply install it using this [installer](https://github.com/rjpcomputing/luaforwindows/releases/latest).
+If you are on **Windows**, simply install it using this [installer](https://github.com/rjpcomputing/luaforwindows/releases/latest).
 
-If you are on Ubuntu, run this command:
+If you are on **Ubuntu**, run this command:
 ```shell
 sudo apt-get update
 sudo apt-get install build-essential luajit luarocks
 ```
 
-And if you are on Mac OS X, you can install LuaRocks with this command:
+And if you are on **Mac OS X**, you can install LuaRocks with this command:
 ```shell
 brew update
 brew install lua
