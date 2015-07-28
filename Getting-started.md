@@ -12,6 +12,11 @@ If you are on **Ubuntu**, run this command:
 apt-get install luarocks
 ```
 
+If you are on **Arch Linux**, run this:
+```shell
+pacman -S luarocks
+```
+
 And if you are on **Mac OS X**, you can install LuaRocks with this command:
 ```shell
 brew install lua
