@@ -56,6 +56,5 @@ This will create an IPA in the `build/ios/` folder that you distribute to the Ap
 **Important**: If you are encountering any sort of problem, try running `non clean` to clean all temporary data, most of times this simple task can solve it.
 
   * **Build failing with `moonc` error** - Can happen on Windows. Just run `luarocks remove moonscript --force` and download latest [MoonScript Windows binaries](http://moonscript.org).
-  * **Build failing without any message** - Just run your task again like this `non -d <task>` where -d is debug switch and <task> is your task name. For example to build your project with debugging enabled, simply run this `non -d build`
   * **AVG** - When running `non pack desktop` antivirus will cause this to fail. Add an exception to your antivirus to allow access.
   * **Cannot build for iOS** - To make games for iOS you will need to own Mac (thanks to apple). See [[Getting started]] guide.
