@@ -3,7 +3,7 @@
  * [[Introduction]]
  * [[Getting started]]
    * [[Running and packaging your project]]
-   * [[Changing your game icon and splash]]
+   * [[Changing your game icon and background]]
  * [[Signing your application]]
  * [[Using Java libraries]]
  * [Examples](https://github.com/nondev/non-examples)
