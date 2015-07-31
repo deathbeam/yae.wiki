@@ -9,5 +9,5 @@ So, to override them, simply put them in root of your project directory. Example
 
 | *Name* | *Default value* |
 | :----- | :-------------: |
-| splash.png | <img width="100%" src="https://raw.githubusercontent.com/nondev/non/master/res/splash.png"/> |
+| bg.png | <img width="100%" src="https://raw.githubusercontent.com/nondev/non/master/res/bg.png"/> |
 | icon.png | <img width="100%" src="https://raw.githubusercontent.com/nondev/non/master/res/icon.png"/> |
