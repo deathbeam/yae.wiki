@@ -69,7 +69,7 @@ All your application's resources should be stored in the `assets` folder.
 
 ## Configuration ##
 
-All configuration settings (and a lot more!) are stored in `config.yml`. So now, open it with your favorite text editor (I personally prefer Notepad++). Your `config.yml` should look like this:
+All configuration settings (and a lot more!) are stored in `config.yml`. So now, open it with your favorite text editor (I personally prefer Sublime Text). Your `config.yml` should look like this:
 
 ```yaml
 ---
