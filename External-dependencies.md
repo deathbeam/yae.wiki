@@ -20,9 +20,9 @@ As you can see, library names are delimited by `:`. First bit is dependency main
     - luaassert
 ```
 
-Lua dependencies are called "rocks" and including them is super simple as you can seem above.
+Lua dependencies are called `rocks` and including them is super simple as you can see above.
 
-Now, try to start your project. Message stating that engine is downloading "commons-io:commons-io:2.4" and installing "luaassert" should appear. Your project should succesfully start. You do not see anything new? That´s fine.
+Now, try to start your project. Message stating that engine is downloading `commons-io:commons-io:2.4` and installing `luaassert` should appear. Your project should succesfully start. You do not see anything new? That´s fine.
 
 ## Using dependencies ##
 
