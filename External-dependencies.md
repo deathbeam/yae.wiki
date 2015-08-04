@@ -36,7 +36,7 @@ import java from non
 FileSystemUtils = java.require "org.apache.commons.io.FileSystemUtils"
 
 non.ready = ->
-  freeSpace = fsu\freeSpaceKb!
+  freeSpace = FileSystemUtils\freeSpaceKb!
   print freeSpace
 ```
 
