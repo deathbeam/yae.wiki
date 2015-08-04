@@ -5,7 +5,7 @@
    * [[Running and packaging your project]]
    * [[Changing your game icon and background]]
  * [[Signing your application]]
- * [[Using Java libraries]]
+ * [[External dependencies]]
  * [Examples](https://github.com/nondev/non-examples)
  * [[Sublime Text integration]]
  * [Documentation](http://nondev.io/doc/)
