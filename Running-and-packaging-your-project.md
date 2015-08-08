@@ -37,17 +37,17 @@ Every platform has a different kind of distribution format. In this section we'l
 [**Desktop**](#packaging-for-the-desktop) - [**Android**](#packaging-for-android) - [**iOS**](#packaging-for-ios)
 
 ### Packaging for the desktop ###
-`non pack desktop`
+`non build desktop`
 
 This will create a runnable JAR file located in the `build/desktop/` folder. It contains all necessary code as well as all your art assets from the android/assets folder and can be run either by double clicking or on the command line via `java -jar jar-file-name.jar`. Your audience must have a JVM installed for this to work. The JAR will work on Windows, Linux and Mac OS X!
 
 ### Packaging for Android ###
-`non pack android`
+`non build android`
 
 This will create an unsigned APK file in the `build/android/` folder. You can install this APK file on any Android device that allows [installation from unknown sources](http://developer.android.com/distribute/open.html#unknown-sources). For distribution on the Google Play Store you have to .sign your APK. See [[Signing your application]] guide.
 
 ### Packaging for iOS ###
-`non pack ios`
+`non build ios`
 
 This will create an IPA in the `build/ios/` folder that you distribute to the Apple App Store. You can follow Apple's guide on [app store distribution](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/Introduction/Introduction.html)
 
@@ -56,5 +56,5 @@ This will create an IPA in the `build/ios/` folder that you distribute to the Ap
 **Important**: If you are encountering any sort of problem, try running `non clean` to clean all temporary data, most of times this simple task can solve it.
 
   * **Build failing with `moonc` error** - Can happen on Windows. Just run `luarocks remove moonscript --force` and download latest [MoonScript Windows binaries](http://moonscript.org).
-  * **AVG** - When running `non pack desktop` antivirus will cause this to fail. Add an exception to your antivirus to allow access.
+  * **AVG** - When running `non build desktop` antivirus will cause this to fail. Add an exception to your antivirus to allow access.
   * **Cannot build for iOS** - To make games for iOS you will need to own Mac (thanks to apple). See [[Getting started]] guide.

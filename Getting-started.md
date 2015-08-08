@@ -2,7 +2,7 @@
 
 To install NÖN, you will need [LuaRocks](https://github.com/keplerproject/luarocks/wiki/Download).
 
-If you are on **Windows**, yoi can install it using [this installer](https://github.com/rjpcomputing/luaforwindows/releases/latest) or via [Chocolatey](https://chocolatey.org):
+If you are on **Windows**, you can install it using [this installer](https://github.com/rjpcomputing/luaforwindows/releases/latest) or via [Chocolatey](https://chocolatey.org):
 ```shell
 choco install lua
 ```
@@ -48,7 +48,7 @@ luarocks install --server=http://luarocks.org/dev non
 Choose directory, where your future project should reside and open it in console. Here, run this command:
 
 ```
-non init "My Project"
+non new "My Project"
 ```
 
 To initialize your project in current directory. Replace `My Project` with anything you like to use as name for your game or application.
