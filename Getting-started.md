@@ -61,7 +61,7 @@ After successfully making above steps, your directory structure should now look 
     - *.non/*
     - assets/
       - main.moon
-    - config.yml
+    - project.yml
 
 All your application's resources should be stored in the `assets` folder.
 
@@ -69,13 +69,12 @@ All your application's resources should be stored in the `assets` folder.
 
 ## Configuration ##
 
-All configuration settings (and a lot more!) are stored in `config.yml`. So now, open it with your favorite text editor (I personally prefer Sublime Text). Your `config.yml` should look like this:
+All configuration settings (and a lot more!) are stored in `project.yml`. So now, open it with your favorite text editor (I personally prefer Sublime Text). Your `project.yml` should look like this:
 
 ```yaml
----
-  name: My Project
-  package: com.username.myproject
-  version: 1.0
+name: My Project
+package: com.username.myproject
+version: 1.0
 ```
 
 And now, let's explain them:
@@ -84,7 +83,7 @@ And now, let's explain them:
   * **package**: Project package used as unique identifier for your application.
   * **version**: Project version, used mainly internally.
   
-**Note:** This is only very basic configuration file. config.yml have also more advanced configuration features, but that is story for another tutorial.
+**Note:** This is only very basic configuration file. `project.yml` have also more advanced configuration features, but that is story for another tutorial.
 
 And this should be everything for start. To test your project, simply run this command:
 

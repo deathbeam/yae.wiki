@@ -2,13 +2,13 @@ This guide will be about adding and handling external Java libraries from http:/
 
 ## Adding dependencies ##
 
-To add Java library dependency to your project, we will use our awesome `config.yml`. In this guide we will be adding [Apache Commons IO](http://commons.apache.org/proper/commons-io/) Java dependency and [luaassert](https://luarocks.org/modules/olivine-labs/luassert) Lua dependency.
+To add Java library dependency to your project, we will use our awesome `project.yml`. In this guide we will be adding [Apache Commons IO](http://commons.apache.org/proper/commons-io/) Java dependency and [luaassert](https://luarocks.org/modules/olivine-labs/luassert) Lua dependency.
 
 ### Java dependencies ###
 
 ```yaml
-  libs:
-    - commons-io:commons-io:2.4
+libs:
+  - commons-io:commons-io:2.4
 ```
 
 As you can see, library names are delimited by `:`. First bit is dependency maintainer, second is dependency name and last one is dependency version.
@@ -16,8 +16,8 @@ As you can see, library names are delimited by `:`. First bit is dependency main
 ### Lua dependencies
 
 ```yaml
-  rocks:
-    - luaassert
+rocks:
+  - luaassert
 ```
 
 Lua dependencies are called `rocks` and including them is super simple as you can see above.
