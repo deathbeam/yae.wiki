@@ -17,7 +17,7 @@ As you can see, library names are delimited by `:`. First bit is dependency main
 
 ```yaml
 rocks:
-  - luaassert
+  - luassert
 ```
 
 Lua dependencies are called `rocks` and including them is super simple as you can see above.
@@ -45,7 +45,7 @@ non.ready = ->
 To use them, we will use built-in require function:
 
 ```moonscript
-assert = require "luaassert"
+assert = require "luassert"
 
 assert.True true
 assert.is.True true
