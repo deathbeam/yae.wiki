@@ -6,7 +6,7 @@
    * [[Changing your game icon and background]]
  * [[Signing your application]]
  * [[External dependencies]]
- * [Examples](https://github.com/nondev/non-examples)
+ * [Examples](https://github.com/yaedev/yae-examples)
  * [[Sublime Text integration]]
- * [Documentation](http://nondev.io/doc/)
+ * [Documentation](http://yae.io/doc/)
  * [[Working from source]]

@@ -1,6 +1,6 @@
-NÖN allows you to write your code once and deploy it to multiple platforms without modification.
+Yae allows you to write your code once and deploy it to multiple platforms without modification.
 
-NÖN is something between engine and framework, as it looks like library but Non provides it's own CLI and packager. Only thing required when using NÖN is to have operating system and Java installed. NÖN will take care of rest. Isn't that awesome?
+Yae is something between engine and framework, as it looks like library but yae provides it's own CLI and packager. Only thing required when using Yae is to have operating system and Java installed. Yae will take care of rest. Isn't that awesome?
 
 ## Features ##
 
@@ -12,7 +12,7 @@ NÖN is something between engine and framework, as it looks like library but Non
   * Fast and stable networking engine
 
 ## Thank you everyone ##
-NÖN is using a lot of third party to provide its functionality:
+Yae is using a lot of third party to provide its functionality:
 
 <table>
 

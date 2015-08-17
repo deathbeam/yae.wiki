@@ -1,6 +1,6 @@
 ## Prerequisites ##
 
-To install NÖN, you will need [LuaRocks](https://github.com/keplerproject/luarocks/wiki/Download).
+To install Yae, you will need [LuaRocks](https://github.com/keplerproject/luarocks/wiki/Download).
 
 If you are on **Windows**, you can install it using [this installer](https://github.com/rjpcomputing/luaforwindows/releases/latest) or via [Chocolatey](https://chocolatey.org):
 ```shell
@@ -34,13 +34,13 @@ To **additionally target iOS** you will also need:
 After you have done above steps, you can proceed to installation. It is really simple, just run this command from console to install latest stable version:
 
 ```
-luarocks install non
+luarocks install yae
 ```
 
 To install latest development version, use this command:
 
 ```
-luarocks install --server=http://luarocks.org/dev non
+luarocks install --server=http://luarocks.org/dev yae
 ```
 
 ## Project setup ##
@@ -48,7 +48,7 @@ luarocks install --server=http://luarocks.org/dev non
 Choose directory, where your future project should reside and open it in console. Here, run this command:
 
 ```
-non new "My Project"
+yae new "My Project"
 ```
 
 To initialize your project in current directory. Replace `My Project` with anything you like to use as name for your game or application.
@@ -58,14 +58,14 @@ To initialize your project in current directory. Replace `My Project` with anyth
 After successfully making above steps, your directory structure should now look similar to this:
 
   - path/
-    - *.non/*
+    - *.yae/*
     - assets/
       - main.moon
     - project.yml
 
 All your application's resources should be stored in the `assets` folder.
 
-**Note:** `.non` is only temporary folder, don't worry about it or its contents (it contains cached data from previous builds to decrease build times, so when not needed, try to avoid removing it).
+**Note:** `.yae` is only temporary folder, don't worry about it or its contents (it contains cached data from previous builds to decrease build times, so when not needed, try to avoid removing it).
 
 ## Configuration ##
 
@@ -82,13 +82,13 @@ And now, let's explain them:
   * **name**: This is your project's name, used for creating executables, displayed in desktop window title and in iOS and Android launcher and during installation.
   * **package**: Project package used as unique identifier for your application.
   * **version**: Project version, used mainly internally.
-  
+
 **Note:** This is only very basic configuration file. `project.yml` have also more advanced configuration features, but that is story for another tutorial.
 
 And this should be everything for start. To test your project, simply run this command:
 
 ```
-non run
+yae run
 ```
 
-in root of your project directory. You can read more about running and packaging in [this tutorial](https://github.com/nondev/non/wiki/Running-and-packaging-your-project).
+in root of your project directory. You can read more about running and packaging in [this tutorial](https://github.com/yaedev/yae/wiki/Running-and-packaging-your-project).

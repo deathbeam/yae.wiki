@@ -31,11 +31,11 @@ Now, try to start your project. Message stating that engine is downloading `comm
 We will use `java` module to load some dependency code. We will try to use Commons IO to get us available storage space on our drive. So, let´s go.
 
 ```moonscript
-import java from non
+import java from yae
 
 FileSystemUtils = java.require "org.apache.commons.io.FileSystemUtils"
 
-non.ready = ->
+yae.ready = ->
   freeSpace = FileSystemUtils\freeSpaceKb!
   print freeSpace
 ```
