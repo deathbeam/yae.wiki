@@ -8,5 +8,5 @@
  * [[External dependencies]]
  * [Examples](https://github.com/yaedev/yae-examples)
  * [[Sublime Text integration]]
- * [Documentation](http://yae.io/doc/)
+ * [Documentation](https://yae.io/doc/)
  * [[Working from source]]
