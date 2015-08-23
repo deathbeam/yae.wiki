@@ -43,6 +43,13 @@ To install latest development version, use this command:
 luarocks install --server=http://luarocks.org/dev yae
 ```
 
+If you are on Windows and installation is failing because of some weird error with MoonScript, then download [MoonScript windows binares](http://moonscript.org/#windows_binaries), place them to your `PATH` and then run
+
+```
+luarocks build --server=http://luarocks.org/dev yae
+```
+
+
 ## Project setup ##
 
 Choose directory, where your future project should reside and open it in console. Here, run this command:
